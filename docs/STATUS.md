@@ -6,11 +6,11 @@
 
 ## Estado Actual
 
-- **Fecha de última actualización:** 2026-12-09 (noche)
+- **Fecha de última actualización:** 2026-12-10
 - **Rama activa:** `master`
-- **Fase actual:** **Fase 1 — Fuente de la Verdad (`docs/`) COMPLETADA**
+- **Fase actual:** **Fase 2 en curso — Especificación `docs/specs/guias-rapidas/SPEC.md` creada (aprobada para ejecución)**
 - **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
-- **Directorio `estudio/`:** Aún sin generar (siguiendo SDD: no se genera nada en `estudio/` sin spec previa aprobada en `docs/specs/`).
+- **Directorio `estudio/`:** Aún sin generar; iniciando construcción de las 4 guías rápidas de defensa a partir de `docs/specs/guias-rapidas/SPEC.md`.
 
 ---
 
@@ -40,9 +40,9 @@
 
 ## Próximos Pasos Inmediatos
 
-1. Esperar validación del usuario sobre el diagnóstico crítico de Fase 1 y la propuesta de primera especificación.
-2. **Siguiente paso recomendado (Fase 2):** Crear la primera spec en `docs/specs/guias-rapidas/` para generar las **Guías Rápidas de Defensa y Blindaje Crítico** (`estudio/guias-rapidas/`) que permitan empezar a estudiar con máximo retorno desde el jueves 10/12.
-3. Continuar incrementalmente con Fase 3 (`apuntes` de brechas teóricas + Auditoría/Chiavenato/Molero), Fase 4 (`diagramas`), Fase 5 (`flashcards`) y Fase 6 (`simulacros` adaptados a pautas del 14/12).
+1. Generar las 4 Guías Rápidas de Defensa y Blindaje Crítico en `estudio/guias-rapidas/` siguiendo estrictamente `docs/specs/guias-rapidas/SPEC.md`.
+2. Verificar inmutabilidad de `material/`, cero fuentes externas, trazabilidad y actualizar `docs/04-plan-maestro.md` + `docs/STATUS.md`.
+3. Cerrar Fase 2 con commit en `master` y pasar a Fase 3 (`docs/specs/apuntes/` focalizados en brechas teóricas).
 
 ---
 
@@ -50,4 +50,5 @@
 
 | Fecha | Rama | Commit | Resumen |
 |---|---|---|---|
-| 2026-12-09 | `master` | *(este commit)* | Inicialización de repositorio y Fase 1 completa: Fuente de la Verdad en `docs/` (`00` a `04` y `STATUS.md`). |
+| 2026-12-09 | `master` | `67cf1a9` | Inicialización de repositorio y Fase 1 completa: Fuente de la Verdad en `docs/` (`00` a `04` y `STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `spec: definir especificación de guías rápidas de defensa` (`docs/specs/guias-rapidas/SPEC.md` + `docs/STATUS.md`). |

@@ -114,14 +114,21 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
     <input id="file-import" type="file" accept=".json,application/json" hidden>
   </div>
   <div class="side-foot">
-    <p class="kbd"><kbd>Espacio</kbd> dar vuelta · <kbd>←</kbd> <kbd>→</kbd> cambiar · <kbd>1</kbd> repasar · <kbd>2</kbd> la sé</p>
+    <p class="kbd"><kbd>Espacio</kbd> dar vuelta · <kbd>←</kbd> <kbd>→</kbd> cambiar · <kbd>1</kbd> repasar · <kbd>2</kbd> la sé · <kbd>M</kbd> mezclar</p>
     <span id="sync" class="sync" role="status">Guardando progreso en este navegador</span>
   </div>
 </aside>
 
 <style>
 .main{min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;height:100%;padding:20px 26px 16px;gap:10px}
-.deck-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:880px;width:100%;margin:0 auto}
+.deck-head{display:flex;flex-direction:column;gap:8px;max-width:880px;width:100%;margin:0 auto}
+.deck-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.deck-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font:600 .78rem/1.1 var(--body);color:var(--ink)}
+.pill-btn:hover{border-color:var(--accent)}
+.pill-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.pill-btn.subtle{color:var(--muted);font-weight:500}
+.pill-btn:disabled{opacity:.4;cursor:default}
 .counter{font:500 .85rem/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
 .pips{display:flex;gap:5px;flex-wrap:wrap}
 .pip{min-width:28px;height:28px;padding:0 5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font:500 .74rem/1 var(--mono);display:grid;place-items:center}
@@ -193,7 +200,20 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
 
 <main class="main">
   <div class="deck-head">
-    <span id="counter" class="counter"></span>
+    <div class="deck-bar">
+      <span id="counter" class="counter"></span>
+      <div class="deck-actions">
+        <button id="btn-shuffle-mode" class="pill-btn" type="button" aria-pressed="false" title="Mantener orden aleatorio al cambiar filtros o recargar">
+          <span aria-hidden="true">⇄</span> <span id="shuffle-mode-lbl">Aleatorio: OFF</span>
+        </button>
+        <button id="btn-reshuffle" class="pill-btn" type="button" title="Volver a mezclar el mazo actual (tecla M)">
+          <span aria-hidden="true">↻</span> Mezclar ahora
+        </button>
+        <button id="btn-unshuffle" class="pill-btn subtle" type="button" hidden title="Volver al orden secuencial original">
+          Orden original
+        </button>
+      </div>
+    </div>
     <div id="pips" class="pips" aria-label="Cartas del mazo"></div>
   </div>
   <article id="card" class="card" aria-live="polite" tabindex="-1">
@@ -279,6 +299,9 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
   .seg-btn .cnt{display:none}
   .rev-toggle{padding:6px 10px;font-size:.78rem}
   .main{flex:1;min-height:0;padding:8px 10px calc(10px + env(safe-area-inset-bottom));gap:8px}
+  .deck-head{gap:6px}
+  .counter{font-size:.78rem}
+  .pill-btn{padding:5px 9px;font-size:.74rem}
   .pips{gap:4px}
   .pip{min-width:26px;height:26px;font-size:.7rem}
   .card{border-radius:16px}
@@ -342,10 +365,9 @@ var TYPES = [
 
 var KEY = "asi-final-dvp-flashcards-v1";
 function blank(){
-  return {status:{}, qEdits:{}, aEdits:{}, custom:[], u:0, l:0, type:"all", onlyReview:false, pos:{}, updatedAt:0};
+  return {status:{}, qEdits:{}, aEdits:{}, custom:[], u:0, l:0, type:"all", onlyReview:false, shuffleMode:false, order:{}, pos:{}, updatedAt:0};
 }
 var state = blank();
-var order = {};
 var side = "front", editing = false, hintOpen = false;
 var $ = function(id){return document.getElementById(id);};
 
@@ -402,14 +424,35 @@ function filteredCards(u, type, l, onlyRev){
     return true;
   });
 }
+function shuffleArray(arr, avoidFirstId){
+  var a = arr.slice();
+  for(var i=a.length-1; i>0; i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  if(avoidFirstId && a.length > 1 && a[0] === avoidFirstId){
+    var swapIdx = 1 + Math.floor(Math.random()*(a.length-1));
+    var tmp = a[0]; a[0] = a[swapIdx]; a[swapIdx] = tmp;
+  }
+  return a;
+}
 function deckIds(){
   var base = filteredCards(state.u, state.type, state.l, state.onlyReview).map(function(c){return c.id;});
   var k = deckKey();
-  if(order[k]){
-    var kept = order[k].filter(function(id){return base.indexOf(id)>=0;});
-    base.forEach(function(id){if(kept.indexOf(id)<0) kept.push(id);});
-    order[k] = kept;
+  var saved = state.order && state.order[k];
+  if(Array.isArray(saved) && saved.length){
+    var kept = saved.filter(function(id){return base.indexOf(id)>=0;});
+    var extras = base.filter(function(id){return kept.indexOf(id)<0;});
+    if(extras.length && state.shuffleMode) extras = shuffleArray(extras);
+    kept = kept.concat(extras);
+    state.order[k] = kept;
     return kept.slice();
+  }
+  if(state.shuffleMode && base.length > 1){
+    var shuffled = shuffleArray(base);
+    state.order[k] = shuffled;
+    saveLocal();
+    return shuffled.slice();
   }
   return base;
 }
@@ -584,9 +627,17 @@ function renderDeck(){
   var ids = deckIds();
   var p = curPos();
   var c = ids.length ? byId(ids[p]) : null;
+  var k = deckKey();
+  var isShuffled = !!(state.order && Array.isArray(state.order[k]) && state.order[k].length);
   var hue = c ? (findUnit(c.u) ? findUnit(c.u).hue : "--u0") : (state.u ? findUnit(state.u).hue : "--u0");
   $("card").style.setProperty("--hue", "var(" + hue + ")");
-  $("counter").textContent = "Carta " + (ids.length ? p+1 : 0) + " de " + ids.length;
+  $("counter").textContent = "Carta " + (ids.length ? p+1 : 0) + " de " + ids.length + (isShuffled && ids.length > 1 ? " · Aleatorio" : "");
+  $("btn-shuffle-mode").setAttribute("aria-pressed", String(!!state.shuffleMode));
+  $("shuffle-mode-lbl").textContent = state.shuffleMode ? "Aleatorio: ON" : "Aleatorio: OFF";
+  $("btn-reshuffle").disabled = ids.length < 2;
+  $("shuffle").disabled = ids.length < 2;
+  $("m-shuffle").disabled = ids.length < 2;
+  $("btn-unshuffle").hidden = !!state.shuffleMode || !isShuffled || ids.length < 2;
   renderPips(ids, p);
   $("prev").disabled = p<=0 || !ids.length;
   $("next").disabled = p>=ids.length-1 || !ids.length;
@@ -738,15 +789,56 @@ $("btn-del").addEventListener("click", function(){
   side = "front"; touch(); render();
 });
 
-$("shuffle").addEventListener("click", function(){
-  var k = deckKey(); var ids = deckIds();
-  for(var i=ids.length-1; i>0; i--){
-    var j = Math.floor(Math.random()*(i+1));
-    var t = ids[i]; ids[i] = ids[j]; ids[j] = t;
+function shuffleCurrentDeck(){
+  var k = deckKey();
+  var base = filteredCards(state.u, state.type, state.l, state.onlyReview).map(function(c){return c.id;});
+  if(base.length < 2) return;
+  var cur = curCard();
+  var ids = shuffleArray(base, cur ? cur.id : null);
+  state.order[k] = ids;
+  state.pos[k] = 0;
+  side = "front"; editing = false; hintOpen = false;
+  saveLocal();
+  render();
+  $("sync").textContent = "Mazo mezclado (" + ids.length + " cartas)";
+  $("card").scrollTop = 0;
+  animate($("front"));
+}
+function toggleShuffleMode(){
+  var cur = curCard();
+  state.shuffleMode = !state.shuffleMode;
+  state.order = {};
+  state.pos = {};
+  var k = deckKey();
+  var base = filteredCards(state.u, state.type, state.l, state.onlyReview).map(function(c){return c.id;});
+  if(state.shuffleMode && base.length > 1){
+    state.order[k] = shuffleArray(base, cur ? cur.id : null);
   }
-  order[k] = ids; state.pos[k] = 0; side = "front"; editing = false; hintOpen = false;
-  render(); if(ids.length) animate($("front"));
-});
+  side = "front"; editing = false; hintOpen = false;
+  saveLocal();
+  render();
+  $("sync").textContent = state.shuffleMode
+    ? ("Modo aleatorio activado (" + base.length + " cartas)")
+    : "Modo aleatorio desactivado · orden original";
+  $("card").scrollTop = 0;
+  if(base.length) animate($("front"));
+}
+function restoreOriginalOrder(){
+  var k = deckKey();
+  delete state.order[k];
+  state.pos[k] = 0;
+  side = "front"; editing = false; hintOpen = false;
+  saveLocal();
+  render();
+  $("sync").textContent = "Orden original restaurado";
+  $("card").scrollTop = 0;
+  if(deckIds().length) animate($("front"));
+}
+
+$("shuffle").addEventListener("click", shuffleCurrentDeck);
+$("btn-reshuffle").addEventListener("click", shuffleCurrentDeck);
+$("btn-shuffle-mode").addEventListener("click", toggleShuffleMode);
+$("btn-unshuffle").addEventListener("click", restoreOriginalOrder);
 
 var lastFocus = null;
 $("add").addEventListener("click", function(){
@@ -804,7 +896,7 @@ $("file-import").addEventListener("change", function(e){
       if(Array.isArray(d.units)) UNITS = d.units;
       if(Array.isArray(d.levels)) LEVELS = d.levels;
       CARDS = d.cards;
-      order = {}; state.pos = {};
+      state.order = {}; state.pos = {}; saveLocal();
       $("sync").textContent = "JSON cargado en memoria (" + CARDS.length + " cartas)";
       render();
     }catch(err){
@@ -829,6 +921,9 @@ document.addEventListener("keydown", function(e){
   }
   else if(side==="back" && (e.key==="1" || e.key==="2")){
     e.preventDefault(); setStatus(e.key==="1" ? "review" : "know");
+  }
+  else if((e.key==="m" || e.key==="M") && !e.ctrlKey && !e.metaKey && !e.altKey){
+    e.preventDefault(); shuffleCurrentDeck();
   }
 });
 
@@ -867,13 +962,16 @@ $("btn-theme").addEventListener("click", function(){
   try{localStorage.setItem("asi-final-theme", theme);}catch(e){}
 });
 
-$("m-shuffle").addEventListener("click", function(){$("shuffle").click();});
+$("m-shuffle").addEventListener("click", shuffleCurrentDeck);
 $("m-add").addEventListener("click", function(){$("add").click();});
 
 loadLocal();
 if([0,1,3,6].indexOf(state.u)<0) state.u = 0;
 if([0,1,2,3].indexOf(state.l)<0) state.l = 0;
 if(["all","teoria","tpi"].indexOf(state.type)<0) state.type = "all";
+if(typeof state.shuffleMode !== "boolean") state.shuffleMode = false;
+if(!state.order || typeof state.order !== "object") state.order = {};
+if(!state.pos || typeof state.pos !== "object") state.pos = {};
 render();
 })();
 </script>

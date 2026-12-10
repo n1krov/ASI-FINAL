@@ -22,8 +22,8 @@
    - **48 tarjetas nuevas de Teoría Oficial** (`u1-t01..14`, `u3-t01..16`, `u6-t01..18`) cubriendo todas las brechas (Chiavenato U1/U3, Andreu/DOP/5 Reglas, Keen/Parker & Benson/Silk/Kendall & Kendall/IA, RUO Robson, Alles, Puigjaner/Molero, Delito Informático y Auditoría completa + Lardent vs. Piattini).
    - **36 tarjetas de TPI · DVP** (`u1-tp01..12`, `u3-tp01..12`, `u6-tp01..12`) cubriendo justificación de TP1/TP2, blindaje de los 10 flancos críticos y escenarios *"¿Y si...?"*.
 3. **Builder y App HTML autocontenida (`template.html` + `build.py` → `ASI-FINAL_Flashcards.html`):**
-   - Filtros por Unidad (`Todas`, `U1`, `U3`, `U6`), Tipo (`Todas`, `Teoría`, `TPI · DVP`), Nivel (`Todos`, `Conceptos`, `Aplicación`, `Casos y ¿Y si...?`), toggle `Solo para repasar`, tema Claro/Oscuro, Exportar/Cargar JSON y persistencia en `localStorage` compatible 100% con `file://`.
-4. **Verificación:** `build.py` validó 120 tarjetas (`U1=38, U3=40, U6=42 | Teoría=84, TPI=36`), sintaxis JS validada con Node, `material/` intacto y 0 marcos externos prohibidos.
+   - Filtros por Unidad (`Todas`, `U1`, `U3`, `U6`), Tipo (`Todas`, `Teoría`, `TPI · DVP`), Nivel (`Todos`, `Conceptos`, `Aplicación`, `Casos y ¿Y si...?`), toggle `Solo para repasar`, **Modo aleatorio persistente (`Aleatorio: ON/OFF`)** + barra visible (`Mezclar ahora`, `Orden original`, atajo `M`, persistencia de `state.shuffleMode` y `state.order` en `localStorage`), tema Claro/Oscuro, Exportar/Cargar JSON y compatibilidad 100% con `file://`.
+4. **Verificación:** `build.py` validó 120 tarjetas (`U1=38, U3=40, U6=42 | Teoría=84, TPI=36`), sintaxis JS validada con `node --check`, IDs HTML/JS consistentes, `material/` intacto y 0 marcos externos prohibidos.
 
 ---
 
@@ -108,4 +108,6 @@
 | 2026-12-10 | `master` | `8afff7e` | `spec: definir especificación de diagramas visuales de decisión (Fase 4)` (`docs/specs/diagramas/SPEC.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `1375b2a` | `estudio: generar 4 sets de diagramas visuales y árboles de decisión (Fase 4)` (`estudio/diagramas/01..04`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `fd9dbdf` | `spec: definir especificación de flashcards interactivas JSON + HTML (Fase 5)` (`docs/specs/flashcards/SPEC.md` y `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `estudio: generar mazo maestro JSON (120 cards), builder y app HTML de flashcards (Fase 5)` (`estudio/flashcards/`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `1cfce2c` | `estudio: generar mazo maestro JSON (120 cards), builder y app HTML de flashcards (Fase 5)` (`estudio/flashcards/`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `d774b6f` | `modif gitignore: add obsidian` (`.gitignore`). |
+| 2026-12-10 | `master` | *(este commit)* | `estudio: agregar modo aleatorio persistente y barra de mezcla en flashcards HTML` (`docs/specs/flashcards/SPEC.md`, `estudio/flashcards/template.html`, `estudio/flashcards/ASI-FINAL_Flashcards.html`, `docs/STATUS.md`). |

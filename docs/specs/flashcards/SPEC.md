@@ -11,7 +11,7 @@
 Proveer un **sistema de entrenamiento activo offline (desktop y móvil)** centrado exclusivamente en las **3 unidades evaluables** (**U1: Planificación Estratégica**, **U3: Aplicación**, **U6: Seguridad y Auditoría**) más su bajada y blindaje sobre el **TPI DVP Chaco**, desacoplando los **datos (`JSON`)** de la **interfaz (`HTML`)**:
 
 - **`flashcards-data.json`:** Fuente única de verdad del mazo (rescatando y corrigiendo las 36 tarjetas de U1/U3/U6 de `material/MAIN-TEORIA_Flashcards.html`, agregando **48 tarjetas nuevas de teoría oficial** y **36 tarjetas de TPI-DVP**, total **120 tarjetas**). Permite sumar o editar preguntas en JSON sin tocar el HTML.
-- **`template.html`:** Interfaz web evolucionada (sin modificar `material/`), con filtros por **Unidad (`Todas` / `U1` / `U3` / `U6`)**, **Tipo (`Todas` / `Teoría` / `TPI · DVP`)**, **Nivel (`Todos` / `Conceptos` / `Aplicación` / `Casos y ¿Y si...?`)**, toggle **`Solo para repasar`**, tema Claro/Oscuro, **Importar/Exportar JSON** y persistencia local (`localStorage`).
+- **`template.html`:** Interfaz web evolucionada (sin modificar `material/`), con filtros por **Unidad (`Todas` / `U1` / `U3` / `U6`)**, **Tipo (`Todas` / `Teoría` / `TPI · DVP`)**, **Nivel (`Todos` / `Conceptos` / `Aplicación` / `Casos y ¿Y si...?`)**, toggle **`Solo para repasar`**, **Modo aleatorio persistente (`Aleatorio: ON/OFF`)** que mezcla automáticamente cada filtro/sub-mazo y persiste tanto el modo como el orden mezclado en `localStorage`, controles visibles en la cabecera principal del mazo (`Aleatorio: ON/OFF`, `Mezclar ahora`, `Orden original`) más atajo de teclado `M` para re-mezclar sin recargar ni perder progreso, tema Claro/Oscuro y **Importar/Exportar JSON**.
 - **`build.py`:** Script validador y compilador que verifica el esquema del JSON (y ausencia de marcos externos prohibidos) e inyecta los datos en `template.html` para generar **`ASI-FINAL_Flashcards.html`** 100% autocontenido (funciona abriendo directo por `file://` sin servidor ni errores CORS).
 
 ---
@@ -70,5 +70,5 @@ Proveer un **sistema de entrenamiento activo offline (desktop y móvil)** centra
 
 - **Cero fuentes externas:** `grep` de `Luftman|Venkatraman|COBIT|NIST|ITIL|COSO|TOGAF` en `estudio/flashcards/` devuelve 0 coincidencias.
 - **Inmutabilidad de `material/`:** `git diff --name-only material/` vacío.
-- **Validaciones técnicas:** `python3 estudio/flashcards/build.py` termina con código 0, valida 120 tarjetas (84 `teoria` + 36 `tpi`; U1=38, U3=40, U6=42) y genera `ASI-FINAL_Flashcards.html` sin errores de sintaxis JS ni referencias residuales a `UNITS[state.u-1]` o `window.claude`.
+- **Validaciones técnicas:** `python3 estudio/flashcards/build.py` termina con código 0, valida 120 tarjetas (84 `teoria` + 36 `tpi`; U1=38, U3=40, U6=42) y genera `ASI-FINAL_Flashcards.html` sin errores de sintaxis JS ni referencias residuales a `UNITS[state.u-1]` o `window.claude`, verificando además la persistencia del modo/orden aleatorio (`state.shuffleMode` y `state.order`) en `localStorage`.
 - `docs/STATUS.md` y `docs/04-plan-maestro.md` actualizados antes del commit final en `master` (sin `git push`).

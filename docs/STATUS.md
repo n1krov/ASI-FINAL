@@ -8,9 +8,9 @@
 
 - **Fecha de última actualización:** 2026-12-10
 - **Rama activa:** `master`
-- **Fase actual:** **Fase 2 — Guías Rápidas de Defensa y Blindaje Crítico (`estudio/guias-rapidas/`) COMPLETADA**
+- **Fase actual:** **Fase 3 — Apuntes Explicativos TPI + Teoría (`estudio/apuntes/`) EN PROGRESO (Spec aprobada)**
 - **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
-- **Directorio `estudio/`:** Contiene el bloque `guias-rapidas/` (4 entregables verificados contra `docs/specs/guias-rapidas/SPEC.md`).
+- **Directorio `estudio/`:** Contiene el bloque `guias-rapidas/` (4 entregables de Fase 2). Iniciando Fase 3 con `docs/specs/apuntes/SPEC.md`.
 
 ---
 
@@ -64,4 +64,5 @@
 |---|---|---|---|
 | 2026-12-09 | `master` | `67cf1a9` | Inicialización de repositorio y Fase 1 completa: Fuente de la Verdad en `docs/` (`00` a `04` y `STATUS.md`). |
 | 2026-12-10 | `master` | `89fb318` | `spec: definir especificación de guías rápidas de defensa` (`docs/specs/guias-rapidas/SPEC.md` + `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `estudio: generar 4 guías rápidas de defensa y blindaje (Fase 2)` (`estudio/guias-rapidas/01..04`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `1c0ba62` | `estudio: generar 4 guías rápidas de defensa y blindaje (Fase 2)` (`estudio/guias-rapidas/01..04`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `spec: definir especificación de apuntes explicativos TPI + teoría` (`docs/specs/apuntes/SPEC.md` y `docs/STATUS.md`). |

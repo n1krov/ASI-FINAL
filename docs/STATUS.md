@@ -8,17 +8,18 @@
 
 - **Fecha de última actualización:** 2026-12-10
 - **Rama activa:** `master`
-- **Fase actual:** **Fase 3 — Apuntes Explicativos TPI + Teoría (`estudio/apuntes/`) EN PROGRESO (Spec + Bloque A completados)**
+- **Fase actual:** **Fase 3 — Apuntes Explicativos TPI + Teoría (`estudio/apuntes/`) EN PROGRESO (Spec + Bloques A y B completados)**
 - **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
-- **Directorio `estudio/`:** Contiene `guias-rapidas/` (4 entregables de Fase 2) y `apuntes/01-apunte-bloque-a-unidad-i-tp1.md` (Fase 3 — Bloque A).
+- **Directorio `estudio/`:** Contiene `guias-rapidas/` (4 entregables de Fase 2) y `apuntes/01..02` (Fase 3 — Bloques A y B).
 
 ---
 
 ## En Progreso — Fase 3 (10/12/2026)
 
 1. **Especificación SDD aprobada:** `docs/specs/apuntes/SPEC.md` (commit `1909241`).
-2. **Apunte Bloque A generado y verificado:** `estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` (272 líneas en prosa explicativa con patrón de 5 pasos: *¿Qué es? → ¿Por qué y para qué? → ¿Cómo funciona? → Fundamentación/corrección TP1 DVP → Defensa/"¿Y si...?"*, incluyendo detalle por fase de Andreu con integrantes clave, entradas, puntos clave y salidas), cubriendo Unidad I completa (Chiavenato, Andreu/Porter/Hax y Majluf/Gibson & Nolan, Palom Izquierdo, Edwards/McFarlan/Parsons/Parker, Robson/Parker & Benson/Keen/Hochstrasser & Griffiths/Clarke McKee/Silk + Kendall & Kendall + IA) y TP1 (`TP1-01`..`TP1-10` + flancos críticos).
-3. **Pendiente en Fase 3:** Validar Bloque A con el usuario y continuar con `02-apunte-bloque-b-unidad-iii-tp2.md` y `03-apunte-bloque-c-unidad-vi-tp2.md`.
+2. **Apunte Bloque A generado y ampliado:** `estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` (272 líneas en prosa explicativa con patrón de 5 pasos, incluyendo detalle de integrantes clave, entradas, puntos clave y salidas en las 4 fases de Andreu), cubriendo Unidad I completa y TP1 (`TP1-01`..`TP1-10` + flancos críticos).
+3. **Apunte Bloque B generado y verificado:** `estudio/apuntes/02-apunte-bloque-b-unidad-iii-tp2.md` (178 líneas en prosa explicativa), cubriendo Subsistema de Aplicación espejo y bidireccionalidad con Provisión, modelo **RUO de Robson** explicado desde cero + reconciliación V2→V3 de TP2, **Chiavenato RRHH completo** (socialización, roles/4 discrepancias, diseño situacional V-A-S-I-R, DyAC intrínseco/extrínseco 16 factores/métodos/etapas, equipos multiculturales, evaluación APO/360°/métodos) + puente con **Martha Alles**, y **Puigjaner/Molero** (rendimiento vs. prestaciones, 5 opciones mejora, 6 niveles 0–5, UPN 3 eslabones, 3 técnicas de predicción + flancos TP2).
+4. **Pendiente en Fase 3:** Redactar `estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md` (Seguridad, Delito Informático y Auditoría de SI/TI completa).
 
 ---
 
@@ -60,8 +61,8 @@
 
 ## Próximos Pasos Inmediatos
 
-1. Validar con el usuario el tono y nivel de detalle de `estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` (Bloque A).
-2. **Continuar Fase 3:** Redactar `estudio/apuntes/02-apunte-bloque-b-unidad-iii-tp2.md` (RUO de Robson, Chiavenato RRHH + Alles, Puigjaner + Molero) y `estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md` (Seguridad, Delito Informático y Auditoría de SI/TI completa).
+1. Validar con el usuario `estudio/apuntes/02-apunte-bloque-b-unidad-iii-tp2.md` (Bloque B).
+2. **Cerrar Fase 3:** Redactar `estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md` (Seguridad, Delito Informático y Auditoría de SI/TI completa).
 3. Continuar incrementalmente con Fase 4 (`diagramas`), Fase 5 (`flashcards`) y Fase 6 (`simulacros` post-pautas del 14/12).
 
 ---
@@ -75,4 +76,5 @@
 | 2026-12-10 | `master` | `1c0ba62` | `estudio: generar 4 guías rápidas de defensa y blindaje (Fase 2)` (`estudio/guias-rapidas/01..04`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `1909241` | `spec: definir especificación de apuntes explicativos TPI + teoría` (`docs/specs/apuntes/SPEC.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `a215e20` | `estudio: generar apunte explicativo Bloque A (Unidad I + TP1)` (`estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `estudio: detallar integrantes, entradas, puntos clave y salidas de las 4 fases de Andreu en Bloque A` (`estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `188c68c` | `estudio: detallar integrantes, entradas, puntos clave y salidas de las 4 fases de Andreu en Bloque A` (`estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `estudio: generar apunte explicativo Bloque B (Unidad III + TP2 RRHH/RUO/HW-SW)` (`estudio/apuntes/02-apunte-bloque-b-unidad-iii-tp2.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |

@@ -1,0 +1,304 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# ==============================================================================
+# SCRIPT: mkrelease (toolchain/bin/mkrelease)
+# DESCRIPCIÓN:
+#   Empaqueta el árbol compilado en build/ por carpeta de estudio
+#   (flashcards, guias-rapidas, apuntes, diagramas, simulacros) + un ZIP
+#   integrador completo, genera el índice Markdown con enlaces 1-clic a cada
+#   PDF / EPUB / HTML / ZIP y publica/actualiza atómicamente el GitHub Release.
+#
+# USO:
+#   toolchain/bin/mkrelease [opciones]
+#     --build-dir <dir>        Carpeta de entrada (defecto: <repo>/build)
+#     --repo <owner/repo>      Repositorio GitHub (defecto: $GITHUB_REPOSITORY o n1krov/ASI-FINAL)
+#     --tag <tag>              Tag del Release (defecto: estudio-al-dia)
+#     --sha <commit>           SHA del commit (defecto: $GITHUB_SHA o HEAD)
+#     --historical             Publicar como Snapshot Histórico (--latest=false)
+#     --dry-run <carpeta_out>  Generar assets y notas.md localmente sin llamar a gh
+# ==============================================================================
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd -P)"
+
+BUILD_DIR="$REPO_ROOT/build"
+REPO="${GITHUB_REPOSITORY:-n1krov/ASI-FINAL}"
+TAG="estudio-al-dia"
+SHA="${GITHUB_SHA:-}"
+HISTORICAL=0
+DRY_RUN_DIR=""
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --build-dir)   BUILD_DIR="$2"; shift 2 ;;
+    --repo)        REPO="$2"; shift 2 ;;
+    --tag)         TAG="$2"; shift 2 ;;
+    --sha)         SHA="$2"; shift 2 ;;
+    --historical)  HISTORICAL=1; shift ;;
+    --dry-run)     DRY_RUN_DIR="$2"; shift 2 ;;
+    -h|--help)
+      sed -n '4,21p' "$0" | sed 's/^# \{0,1\}//'
+      exit 0 ;;
+    *)
+      echo "❌ Opción desconocida en mkrelease: $1" >&2
+      exit 1 ;;
+  esac
+done
+
+if [[ -z "$SHA" ]]; then
+  SHA="$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || echo "local")"
+fi
+
+if [[ ! -d "$BUILD_DIR" ]]; then
+  echo "❌ Error: no existe el directorio de compilación '$BUILD_DIR'." >&2
+  exit 1
+fi
+
+crear_zip() {
+  local out_zip="$1" src_dir="$2"
+  shift 2
+  if command -v zip >/dev/null 2>&1; then
+    local pat_args=()
+    for ext in "$@"; do
+      pat_args+=("*.${ext}")
+    done
+    (cd "$src_dir" && zip -r -q "$out_zip" . -i "${pat_args[@]}")
+  else
+    python3 - "$out_zip" "$src_dir" "$@" <<'PY'
+import pathlib, sys, zipfile
+out_zip, src_dir = sys.argv[1], pathlib.Path(sys.argv[2])
+exts = {f".{e.lower()}" for e in sys.argv[3:]}
+files = sorted(p for p in src_dir.rglob("*") if p.is_file() and p.suffix.lower() in exts)
+if files:
+    with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for p in files:
+            zf.write(p, p.relative_to(src_dir))
+PY
+  fi
+}
+
+slugify() {
+  perl -CSDA -MUnicode::Normalize -e '
+    my $s = NFKD($ARGV[0]);
+    $s =~ s/\p{NonspacingMark}//g;
+    $s =~ s/\s+-\s+/_-_/g;
+    $s =~ s/[^A-Za-z0-9._-]+/-/g;
+    $s =~ s/-{2,}/-/g;
+    $s =~ s/^[-_]+|[-_]+$//g;
+    print $s;
+  ' "$1"
+}
+
+titulo_desde_md() {
+  local md_path="$1" fallback="$2"
+  if [[ -f "$md_path" ]]; then
+    local h1
+    h1="$(awk '/^#\s+/{sub(/^#\s+/,""); gsub(/`|\*\*/,""); print; exit}' "$md_path" || true)"
+    if [[ -n "$h1" ]]; then
+      printf '%s\n' "$h1"
+      return
+    fi
+  fi
+  printf '%s\n' "$fallback"
+}
+
+TMP_WORK="$(mktemp -d)"
+trap 'rm -rf "$TMP_WORK"' EXIT
+
+if [[ -n "$DRY_RUN_DIR" ]]; then
+  rm -rf "$DRY_RUN_DIR"
+  mkdir -p "$DRY_RUN_DIR/assets"
+  STAGE_DIR="$DRY_RUN_DIR/assets"
+  NOTAS="$DRY_RUN_DIR/notas.md"
+else
+  STAGE_DIR="$TMP_WORK/assets"
+  mkdir -p "$STAGE_DIR"
+  NOTAS="$TMP_WORK/notas.md"
+fi
+
+BASE_URL="https://github.com/${REPO}/releases/download/${TAG}"
+
+if (( HISTORICAL )); then
+  TITULO="📚 Snapshot Histórico de Estudio — ${TAG}"
+  LATEST_FLAG="false"
+else
+  FECHA_ACTUAL="$(git -C "$REPO_ROOT" log -1 --format='%cd' --date=format:'%d/%m/%Y %H:%M' "$SHA" 2>/dev/null || true)"
+  [[ -z "$FECHA_ACTUAL" ]] && FECHA_ACTUAL="$(date +'%d/%m/%Y %H:%M')"
+  TITULO="📚 ASI-FINAL — Material de Estudio Compilado (${FECHA_ACTUAL})"
+  LATEST_FLAG="true"
+fi
+
+# 1. Paquete Maestro completo (si hay archivos generados)
+MASTER_ZIP="ASI-FINAL-Completo.zip"
+crear_zip "$STAGE_DIR/$MASTER_ZIP" "$BUILD_DIR" pdf epub html || true
+
+# Encabezado de notas.md
+{
+  if (( HISTORICAL )); then
+    printf '> 📌 **Versión histórica congelada (`%s`)** — commit `%s`.\n' "$TAG" "${SHA:0:7}"
+    printf '> Para ir a la versión continua más reciente, visitá **[Última Versión (/releases/latest)](https://github.com/%s/releases/latest)**.\n' "$REPO"
+  else
+    printf '> ✅ **Actualizado automáticamente:** %s (commit `%s`).\n' "$FECHA_ACTUAL" "${SHA:0:7}"
+    printf '%s\n' '> Elegí **`[📄 PDF]`**, **`[📱 EPUB]`** o **`[🌐 HTML]`** por documento, bajá el **`.zip`** de la sección que estés estudiando, o descargá todo junto.'
+  fi
+  echo ""
+  if [[ -s "$STAGE_DIR/$MASTER_ZIP" ]]; then
+    echo "📦 **[Descargar TODO el estudio completo (${MASTER_ZIP})](${BASE_URL}/${MASTER_ZIP})**"
+    echo ""
+  fi
+} > "$NOTAS"
+
+total_bloques=0
+
+# 2. Flashcards HTML interactivas (build/flashcards/ o estudio/flashcards/)
+FC_HTML=""
+if [[ -f "$BUILD_DIR/flashcards/ASI-FINAL_Flashcards.html" ]]; then
+  FC_HTML="$BUILD_DIR/flashcards/ASI-FINAL_Flashcards.html"
+elif [[ -f "$REPO_ROOT/estudio/flashcards/ASI-FINAL_Flashcards.html" ]]; then
+  FC_HTML="$REPO_ROOT/estudio/flashcards/ASI-FINAL_Flashcards.html"
+fi
+
+if [[ -n "$FC_HTML" ]]; then
+  total_bloques=$(( total_bloques + 1 ))
+  cp "$FC_HTML" "$STAGE_DIR/ASI-FINAL_Flashcards.html"
+  crear_zip "$STAGE_DIR/Flashcards-Interactivas.zip" "$(dirname "$FC_HTML")" html
+  {
+    echo "---"
+    echo ""
+    echo "## 🃏 Flashcards Interactivas (120 tarjetas U1, U3, U6 + DVP)"
+    echo ""
+    echo "📦 **[Descargar paquete ZIP (Flashcards-Interactivas.zip)](${BASE_URL}/Flashcards-Interactivas.zip)**"
+    echo ""
+    echo "| Recurso | Descarga directa |"
+    echo "| :--- | :---: |"
+    echo "| **ASI-FINAL_Flashcards.html** *(app offline, abrir en navegador)* | [🌐 HTML Interactivo](${BASE_URL}/ASI-FINAL_Flashcards.html) |"
+    echo ""
+  } >> "$NOTAS"
+fi
+
+# 3. Bloques Markdown compilados: "prefijo|titulo|subcarpeta|zip"
+bloques=(
+  "GUIA|⚡ Guías Rápidas de Defensa y Blindaje Crítico|guias-rapidas|Guias-Rapidas-Completas.zip"
+  "APUNTE|📘 Apuntes Explicativos (Teoría Oficial + DVP)|apuntes|Apuntes-Completos.zip"
+  "DIAGRAMA|🗺️ Diagramas Visuales y Árboles de Decisión|diagramas|Diagramas-Completos.zip"
+  "SIMULACRO|🎯 Simulacros de Defensa y Pautas del Examen|simulacros|Simulacros-Completos.zip"
+)
+
+for entrada in "${bloques[@]}"; do
+  IFS='|' read -r prefijo titulo_sec rel_dir zip_name <<< "$entrada"
+  carpeta="$BUILD_DIR/$rel_dir"
+  [[ -d "$carpeta" ]] || continue
+
+  mapfile -d '' archivos_bloque < <(find "$carpeta" -type f \( -name "*.pdf" -o -name "*.epub" \) -print0 | sort -z)
+  (( ${#archivos_bloque[@]} > 0 )) || continue
+
+  total_bloques=$(( total_bloques + 1 ))
+
+  crear_zip "$STAGE_DIR/$zip_name" "$carpeta" pdf epub
+
+  mapfile -t bases_ordenadas < <(
+    for f in "${archivos_bloque[@]}"; do
+      rel="${f#"$carpeta"/}"
+      printf '%s\n' "${rel%.*}"
+    done | LC_ALL=C sort -u
+  )
+
+  {
+    echo "---"
+    echo ""
+    echo "## ${titulo_sec}"
+    echo ""
+    echo "📦 **[Descargar carpeta completa (${zip_name})](${BASE_URL}/${zip_name})**"
+    echo ""
+    echo "| Documento | Descarga directa |"
+    echo "| :--- | :---: |"
+  } >> "$NOTAS"
+
+  for base_rel in "${bases_ordenadas[@]}"; do
+    nombre_archivo="$(basename "$base_rel")"
+    md_origen="$REPO_ROOT/estudio/$rel_dir/${base_rel}.md"
+    nombre_mostrar="$(titulo_desde_md "$md_origen" "$nombre_archivo")"
+    slug_base="$(slugify "$nombre_archivo")"
+    slug_final="${prefijo}_-_${slug_base}"
+
+    celdas_links=()
+    if [[ -f "$carpeta/${base_rel}.pdf" ]]; then
+      cp "$carpeta/${base_rel}.pdf" "$STAGE_DIR/${slug_final}.pdf"
+      celdas_links+=("[📄 PDF](${BASE_URL}/${slug_final}.pdf)")
+    fi
+    if [[ -f "$carpeta/${base_rel}.epub" ]]; then
+      cp "$carpeta/${base_rel}.epub" "$STAGE_DIR/${slug_final}.epub"
+      celdas_links+=("[📱 EPUB](${BASE_URL}/${slug_final}.epub)")
+    fi
+
+    if (( ${#celdas_links[@]} == 2 )); then
+      links_str="${celdas_links[0]} · ${celdas_links[1]}"
+    else
+      links_str="${celdas_links[0]:--}"
+    fi
+
+    echo "| **${nombre_mostrar}** | ${links_str} |" >> "$NOTAS"
+  done
+
+  echo "" >> "$NOTAS"
+done
+
+if (( total_bloques == 0 )); then
+  echo "❌ Error: no se encontraron artefactos para publicar en '$BUILD_DIR'." >&2
+  exit 1
+fi
+
+if [[ -n "$DRY_RUN_DIR" ]]; then
+  echo "✔ Simulación (--dry-run) completada en: $DRY_RUN_DIR"
+  echo "  - Bloques procesados: $total_bloques"
+  echo "  - Assets en $STAGE_DIR: $(find "$STAGE_DIR" -maxdepth 1 -type f | wc -l)"
+  exit 0
+fi
+
+# --- 4. Publicación / actualización atómica en GitHub Releases ----------------
+shopt -s nullglob
+staged_files=("$STAGE_DIR"/*)
+shopt -u nullglob
+
+if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+  echo "🔄 Actualizando Release '$TAG' ($TITULO)..."
+  if (( ! HISTORICAL )); then
+    gh api --method PATCH "repos/${REPO}/git/refs/tags/${TAG}" \
+      -f sha="${SHA}" -F force=true >/dev/null 2>&1 || true
+  fi
+
+  gh release upload "$TAG" "${staged_files[@]}" --repo "$REPO" --clobber
+
+  declare -A actuales_map=()
+  for sf in "${staged_files[@]}"; do
+    actuales_map["$(basename "$sf")"]=1
+  done
+
+  while IFS= read -r existente; do
+    [[ -n "$existente" ]] || continue
+    if [[ -z "${actuales_map[$existente]:-}" ]]; then
+      echo "🧹 Eliminando asset obsoleto del Release: $existente"
+      gh release delete-asset "$TAG" "$existente" --repo "$REPO" --yes || true
+    fi
+  done < <(gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name')
+
+  gh release edit "$TAG" \
+    --repo "$REPO" \
+    --target "$SHA" \
+    --title "$TITULO" \
+    --notes-file "$NOTAS" \
+    --latest="$LATEST_FLAG"
+else
+  echo "✨ Creando Release '$TAG' ($TITULO)..."
+  gh release create "$TAG" "${staged_files[@]}" \
+    --repo "$REPO" \
+    --target "$SHA" \
+    --title "$TITULO" \
+    --notes-file "$NOTAS" \
+    --latest="$LATEST_FLAG"
+fi
+
+echo "✅ Release '$TAG' publicado en https://github.com/${REPO}/releases/tag/${TAG}"

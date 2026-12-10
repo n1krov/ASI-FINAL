@@ -32,14 +32,17 @@ ASI-FINAL/
 │       ├── flashcards/           # Spec para evolución del mazo interactivo (Teoría + TPI + ¿Y si...?)
 │       ├── diagramas/            # Spec para diagramas Mermaid / árboles de decisión
 │       ├── guias-rapidas/        # Spec para hojas de repaso rápido y defensa de flancos débiles
-│       └── simulacros/           # Spec para simulacros de defensa oral, preguntas trampa y pautas 14/12
-└── estudio/                      # [ENTREGABLES GENERADOS] Construidos exclusivamente desde docs/specs/
-    ├── apuntes/
-    ├── flashcards/
-    ├── diagramas/
-    ├── guias-rapidas/
-    ├── simulacros/
-    └── assets/
+│       ├── simulacros/           # Spec para simulacros de defensa oral, preguntas trampa y pautas 14/12
+│       └── toolchain/            # Spec del pipeline editorial y publicación en GitHub Releases
+├── estudio/                      # [ENTREGABLES GENERADOS] Construidos exclusivamente desde docs/specs/
+│   ├── apuntes/
+│   ├── flashcards/
+│   ├── diagramas/
+│   ├── guias-rapidas/
+│   ├── simulacros/
+│   └── assets/
+├── toolchain/                    # [INFRAESTRUCTURA EDITORIAL] Conversor MD->TeX/PDF/EPUB + mkrelease
+└── .github/workflows/            # CI/CD: publica PDF, EPUB, HTML y ZIPs en GitHub Releases
 ```
 
 *(Las subcarpetas de `docs/specs/` y `estudio/` se crean progresivamente a medida que se aprueban y ejecutan sus respectivas fases, evitando carpetas vacías innecesarias en Fase 1).*

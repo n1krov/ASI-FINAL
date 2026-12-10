@@ -8,9 +8,23 @@
 
 - **Fecha de última actualización:** 2026-12-10
 - **Rama activa:** `master`
-- **Fase actual:** **Infraestructura Editorial en curso — `docs/specs/toolchain/SPEC.md` aprobada** (Fases 1–5 de estudio ya completadas; Fase 6 post-14/12)
+- **Fase actual:** **Infraestructura Editorial COMPLETADA (`toolchain/` + CI/CD GitHub Releases) | Fases 1–5 de estudio listas** (Fase 6 post-14/12)
 - **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
 - **Directorio `estudio/`:** Contiene `guias-rapidas/` (Fase 2), `apuntes/` (Fase 3), `diagramas/` (Fase 4) y `flashcards/` (Fase 5 — JSON maestro de 120 tarjetas + builder + app HTML offline).
+- **Directorio `build/`:** Ignorado en `.gitignore` y eliminado localmente tras verificar pruebas (0 bytes en disco; la compilación automática se ejecuta en GitHub Actions y publica en Releases `estudio-al-dia`).
+
+---
+
+## Completado en Infraestructura Editorial (10/12/2026)
+
+1. **Especificación SDD aprobada:** `docs/specs/toolchain/SPEC.md` (commit `ff952c8`).
+2. **Pipeline Pandoc + LuaLaTeX + EPUB3 + Mermaid (`toolchain/`):**
+   - `toolchain/bin/md2doc` — compilador autocontenido (`--pdf`, `--epub`, `--tex`, `--all`, `--guia`, `--strict-pdf`, `--strict-mermaid`) con extracción automática del `# H1` como título, TOC automático en `estudio/apuntes/`, perfil compacto automático en `estudio/guias-rapidas/` y control de calidad PDF.
+   - `toolchain/bin/mkrelease` — empaquetador y publicador atómico en GitHub Releases (`estudio-al-dia`, descarga individual PDF/EPUB/HTML + `.zip` por carpeta + `ASI-FINAL-Completo.zip`; soporte `zip` o fallback Python `zipfile`).
+   - Filtros Lua (`toolchain/pandoc/filters/`): `preambulo.lua`, `mermaid.lua` (`--pdfFit` para PDF / PNG 2x para EPUB con fallback limpio local), `cortar-formulas.lua` (ecuaciones largas en bloque e inline `\text{...}`), `centrar-imagenes.lua`, `tablas-prolijas.lua` (`<br>` → salto nativo + ajuste inteligente de tablas anchas), `tablas-listas.lua`, `tablas-matriz.lua`.
+   - Fuentes embebidas (`Libertinus Serif`, `Inter`, `JetBrains Mono`) y cascada `Noto Color Emoji` + `DejaVu Sans` (`estilo.tex` / `estilo-epub.css`).
+3. **Workflow CI/CD:** `.github/workflows/publicar-estudio.yml` (sin Docker, en `ubuntu-24.04`) — valida higiene de `estudio/` (respetando `material/*.pdf`), recompila flashcards, renderiza Mermaid con `mmdc` + Chrome del sistema y actualiza el Release `estudio-al-dia` ante cada push a `master`.
+4. **Verificación local y limpieza:** Validados `build.py` (120 tarjetas), `md2doc --all --strict-pdf` en los 3 apuntes y 4 guías rápidas (0 avisos de maquetación tras ajustar `tablas-prolijas.lua` y `cortar-formulas.lua`), exportación `--tex`, compilación de los 4 sets de diagramas (fallback limpio sin `mmdc` local) y `mkrelease --dry-run` (28 assets en 4 bloques + `ASI-FINAL-Completo.zip`). Se eliminó `build/` completo para no consumir disco local y se confirmó `material/` intacto.
 
 ---
 
@@ -115,4 +129,5 @@
 | 2026-12-10 | `master` | `7a9ca58` | `estudio: ampliar justificación de tarjeta u1-tp12 (Kendall, Andreu y Tavistock) y recompilar flashcards` (`estudio/flashcards/flashcards-data.json`, `estudio/flashcards/ASI-FINAL_Flashcards.html`, `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `07d1ed5` | `estudio: mejorar claridad y justificación teórica de las 120 flashcards y recompilar HTML` (`estudio/flashcards/flashcards-data.json`, `estudio/flashcards/ASI-FINAL_Flashcards.html`, `docs/STATUS.md` — 120 tarjetas con justificación teórica explícita, 0 asteriscos simples y sintaxis JS validada). |
 | 2026-12-10 | `master` | `c477328` | `chore: ignorar directorio ASI-test/ en .gitignore` (`.gitignore` y `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `spec: definir especificación de toolchain editorial y publicación en Releases` (`docs/specs/toolchain/SPEC.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `ff952c8` | `spec: definir especificación de toolchain editorial y publicación en Releases` (`docs/specs/toolchain/SPEC.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `feat: agregar toolchain editorial (MD->LaTeX/PDF/EPUB + Mermaid) y publicación automática en GitHub Releases` (`.gitignore`, `.github/workflows/publicar-estudio.yml`, `toolchain/`, `docs/01-arquitectura-repo.md` y `docs/STATUS.md`). |

@@ -1,0 +1,21 @@
+# ==============================================================================
+# pdf.yaml — Archivo de "defaults" de Pandoc para compilación a PDF (LuaLaTeX)
+# ==============================================================================
+
+pdf-engine: lualatex
+
+highlight-style: tango
+
+from: markdown+hard_line_breaks
+
+metadata-files:
+  - ${.}/metadatos.yaml
+
+filters:
+  - ${.}/../filters/preambulo.lua
+  - ${.}/../filters/mermaid.lua
+  - ${.}/../filters/cortar-formulas.lua
+  - ${.}/../filters/centrar-imagenes.lua
+  - ${.}/../filters/tablas-prolijas.lua
+  - ${.}/../filters/tablas-listas.lua
+  - ${.}/../filters/tablas-matriz.lua

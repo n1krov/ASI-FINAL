@@ -1,0 +1,115 @@
+name: Publicar Material de Estudio (PDF, EPUB, Flashcards)
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "estudio/**"
+      - "toolchain/**"
+      - ".github/workflows/publicar-estudio.yml"
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - master
+    paths:
+      - "estudio/**"
+      - "toolchain/**"
+      - ".github/workflows/publicar-estudio.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-publish:
+    name: Compilar Estudio (PDF / EPUB / Mermaid / Flashcards)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ startsWith(github.ref, 'refs/tags/v') && 0 || 1 }}
+
+      - name: Verificar higiene de estudio/ y validar Flashcards
+        shell: bash
+        run: |
+          set -euo pipefail
+          binarios_estudio="$(git ls-files 'estudio/*.pdf' 'estudio/*.epub' 'estudio/**/*.pdf' 'estudio/**/*.epub')"
+          if [[ -n "$binarios_estudio" ]]; then
+            echo "❌ Se encontraron binarios .pdf/.epub versionados dentro de estudio/:"
+            echo "$binarios_estudio"
+            exit 1
+          fi
+          echo "✔ estudio/ limpio de binarios compilados (material/ intacto)."
+
+          python3 estudio/flashcards/build.py
+          mkdir -p build/flashcards
+          cp estudio/flashcards/ASI-FINAL_Flashcards.html build/flashcards/
+
+      - name: Instalar dependencias editoriales (Pandoc, LuaLaTeX, Mermaid CLI)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            pandoc poppler-utils zip perl \
+            texlive-luatex texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-lang-spanish \
+            fonts-noto-color-emoji fonts-dejavu-core fonts-dejavu-mono
+
+          CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [[ -z "$CHROME_PATH" ]]; then
+            echo "❌ No se encontró Chrome/Chromium en el runner para Mermaid CLI."
+            exit 1
+          fi
+          echo "PUPPETEER_EXECUTABLE_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
+          PUPPETEER_SKIP_DOWNLOAD=true sudo npm install -g @mermaid-js/mermaid-cli
+
+      - name: Compilar apuntes, guías rápidas, diagramas y simulacros (PDF y EPUB3)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' archivos_compilar < <(
+            find estudio/apuntes estudio/guias-rapidas estudio/diagramas estudio/simulacros \
+              -type f -name "*.md" ! -name "README.md" -print0 2>/dev/null | sort -z
+          )
+          if (( ${#archivos_compilar[@]} == 0 )); then
+            echo "❌ No se encontraron archivos Markdown en estudio/."
+            exit 1
+          fi
+          ./toolchain/bin/md2doc -y --all --strict-mermaid "${archivos_compilar[@]}"
+          echo "=== Artefactos generados en build/ ==="
+          find build -maxdepth 3 -type f ! -path 'build/.mermaid-cache/*' | sort
+
+      - name: Publicar GitHub Release (estudio-al-dia / tags v*)
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v'))
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF:-}" == refs/tags/v* ]]; then
+            ./toolchain/bin/mkrelease \
+              --repo "${GITHUB_REPOSITORY}" \
+              --tag "${GITHUB_REF_NAME}" \
+              --sha "${GITHUB_SHA}" \
+              --historical
+          else
+            ./toolchain/bin/mkrelease \
+              --repo "${GITHUB_REPOSITORY}" \
+              --tag "estudio-al-dia" \
+              --sha "${GITHUB_SHA}"
+          fi
+
+      - name: Subir artefactos de vista previa (Pull Requests)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: estudio-preview-pdf-epub-flashcards
+          path: |
+            build/**/*.pdf
+            build/**/*.epub
+            build/flashcards/*.html
+          if-no-files-found: error
+          retention-days: 5

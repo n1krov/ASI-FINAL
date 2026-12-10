@@ -8,9 +8,21 @@
 
 - **Fecha de última actualización:** 2026-12-10
 - **Rama activa:** `master`
-- **Fase actual:** **Fase 4 — Diagramas Visuales de Decisión (`estudio/diagramas/`) EN PROGRESO (Spec aprobada)**
+- **Fase actual:** **Fase 4 — Diagramas Visuales de Decisión (`estudio/diagramas/`) COMPLETADA**
 - **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
-- **Directorio `estudio/`:** Contiene `guias-rapidas/` (Fase 2) y `apuntes/` (Fase 3). Iniciando Fase 4 con `docs/specs/diagramas/SPEC.md`.
+- **Directorio `estudio/`:** Contiene `guias-rapidas/` (Fase 2), `apuntes/` (Fase 3) y `diagramas/` (Fase 4 — 4 archivos con 19 diagramas Mermaid listos para Obsidian).
+
+---
+
+## Completado en Fase 4 (10/12/2026)
+
+1. **Especificación SDD aprobada:** `docs/specs/diagramas/SPEC.md` (commit `8afff7e`).
+2. **4 Sets de Diagramas Visuales generados y verificados en `estudio/diagramas/` (19 diagramas Mermaid en total):**
+   - `estudio/diagramas/01-diagramas-bloque-a-unidad-i-tp1.md` (6 diagramas) — Mapa conceptual U.I, flujo Andreu (3 grupos × 4 fases + 5 reglas), árbol Silk/Regla 1 a 1 + Keen/Parker & Benson, Cartera McFarlan/Parsons + `stateDiagram-v2` de migraciones, árbol Conversión Técnica (Kendall & Kendall) + IA.
+   - `estudio/diagramas/02-diagramas-bloque-b-unidad-iii-tp2.md` (5 diagramas) — Mapa Espejo Aplicación RRHH ↔ SI/TI, RUO Robson + Organigrama V3 válido (vs. V2), RRHH Chiavenato + 4 discrepancias + puente Alles, árbol Mejora Puigjaner (5 opciones), árbol Predicción Molero + 3 eslabones UPN + escalera 0–5.
+   - `estudio/diagramas/03-diagramas-bloque-c-unidad-vi-tp2.md` (5 diagramas) — Flujo 4 etapas Riesgos (A-V-A + 3 líneas + DRP), pirámide normativa 5 niveles + Prohibitiva/Permisiva, mapa Delito Informático en DVP (7 artífices + 9 técnicas), árbol Auditoría (CII/Int/Ext, ISACA, Pruebas, 3 Riesgos, Informes) y comparativa Auditoría Desarrollo `ERP Vial` (Lardent vs. Piattini + Independencia).
+   - `estudio/diagramas/04-mapa-maestro-transversal-dvp.md` (3 diagramas) — Gran mapa integrador Escenario → Bloque A → B → C, mapa anti-confusión de autores oficiales ↔ temas y `sequenceDiagram` cross-bloque de incidente real en DVP (Día 28 cierre de certificaciones).
+3. **Verificación:** Validación automatizada de los 19 bloques Mermaid (0 errores de sintaxis, 0 etiquetas HTML, compatibilidad Obsidian), inmutabilidad de `material/` y 0 marcos externos prohibidos.
 
 ---
 
@@ -62,9 +74,9 @@
 
 ## Próximos Pasos Inmediatos
 
-1. Repasar los 3 apuntes explicativos de `estudio/apuntes/01..03` junto con las guías de `estudio/guias-rapidas/`.
-2. **Siguiente paso recomendado (Fase 4 — Diagramas Visuales de Decisión *"¿Y si...?"*):** Definir `docs/specs/diagramas/SPEC.md` y construir diagramas Mermaid de flujo y decisión (Alineamiento + Cartera/Migraciones, RUO + Molero Predicción/Capacidad, Riesgos A-V-A/3 Líneas + Mapa de Auditoría Lardent vs. Piattini).
-3. Continuar con **Fase 5 (`flashcards`)** (evolucionando el HTML interactivo U1/U3/U6 + DVP + *"¿Y si...?"*) y **Fase 6 (`simulacros`)** post-pautas del 14/12.
+1. Repasar visualmente los 4 archivos de diagramas en Obsidian (`estudio/diagramas/01..04`).
+2. **Siguiente paso recomendado (Fase 5 — Flashcards Interactivas Evolucionadas):** Definir junto al usuario cómo estructurar y filtrar el mazo en `docs/specs/flashcards/SPEC.md` → `estudio/flashcards/` (evolucionando el motor de `material/MAIN-TEORIA_Flashcards.html`, sin tocar `material/`).
+3. **Fase 6 (`simulacros`):** Esperar pautas oficiales del **lunes 14/12 al mediodía** para alinear la recta final.
 
 ---
 
@@ -80,4 +92,5 @@
 | 2026-12-10 | `master` | `188c68c` | `estudio: detallar integrantes, entradas, puntos clave y salidas de las 4 fases de Andreu en Bloque A` (`estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `a564a19` | `estudio: generar apunte explicativo Bloque B (Unidad III + TP2 RRHH/RUO/HW-SW)` (`estudio/apuntes/02-apunte-bloque-b-unidad-iii-tp2.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `209632f` | `estudio: generar apunte explicativo Bloque C (Unidad VI + TP2) y cerrar Fase 3` (`estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `spec: definir especificación de diagramas visuales de decisión (Fase 4)` (`docs/specs/diagramas/SPEC.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `8afff7e` | `spec: definir especificación de diagramas visuales de decisión (Fase 4)` (`docs/specs/diagramas/SPEC.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `estudio: generar 4 sets de diagramas visuales y árboles de decisión (Fase 4)` (`estudio/diagramas/01..04`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |

@@ -8,18 +8,19 @@
 
 - **Fecha de última actualización:** 2026-12-10
 - **Rama activa:** `master`
-- **Fase actual:** **Fase 3 — Apuntes Explicativos TPI + Teoría (`estudio/apuntes/`) EN PROGRESO (Spec + Bloques A y B completados)**
+- **Fase actual:** **Fase 3 — Apuntes Explicativos TPI + Teoría (`estudio/apuntes/`) COMPLETADA**
 - **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
-- **Directorio `estudio/`:** Contiene `guias-rapidas/` (4 entregables de Fase 2) y `apuntes/01..02` (Fase 3 — Bloques A y B).
+- **Directorio `estudio/`:** Contiene `guias-rapidas/` (4 entregables de Fase 2) y `apuntes/` (3 apuntes explicativos completos de Fase 3: Bloques A, B y C).
 
 ---
 
-## En Progreso — Fase 3 (10/12/2026)
+## Completado en Fase 3 (10/12/2026)
 
 1. **Especificación SDD aprobada:** `docs/specs/apuntes/SPEC.md` (commit `1909241`).
 2. **Apunte Bloque A generado y ampliado:** `estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` (272 líneas en prosa explicativa con patrón de 5 pasos, incluyendo detalle de integrantes clave, entradas, puntos clave y salidas en las 4 fases de Andreu), cubriendo Unidad I completa y TP1 (`TP1-01`..`TP1-10` + flancos críticos).
 3. **Apunte Bloque B generado y verificado:** `estudio/apuntes/02-apunte-bloque-b-unidad-iii-tp2.md` (178 líneas en prosa explicativa), cubriendo Subsistema de Aplicación espejo y bidireccionalidad con Provisión, modelo **RUO de Robson** explicado desde cero + reconciliación V2→V3 de TP2, **Chiavenato RRHH completo** (socialización, roles/4 discrepancias, diseño situacional V-A-S-I-R, DyAC intrínseco/extrínseco 16 factores/métodos/etapas, equipos multiculturales, evaluación APO/360°/métodos) + puente con **Martha Alles**, y **Puigjaner/Molero** (rendimiento vs. prestaciones, 5 opciones mejora, 6 niveles 0–5, UPN 3 eslabones, 3 técnicas de predicción + flancos TP2).
-4. **Pendiente en Fase 3:** Redactar `estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md` (Seguridad, Delito Informático y Auditoría de SI/TI completa).
+4. **Apunte Bloque C generado y verificado:** `estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md` (167 líneas en prosa explicativa), cubriendo Seguridad/Management Seguro/Pérdida de Seguridad, las **4 Etapas de Administración de Riesgos** (A-V-A, ALE, Portfolio/3 Líneas, DRP 3 situaciones/10 pasos/8 funciones auditor) + blindaje TP2 Sec. 3, **Políticas de Seguridad y Pirámide de 5 niveles** (corrigiendo *"obligatorias"*), **Delito Informático** (7 artífices + 9 técnicas bajadas a DVP) y **Auditoría de SI/TI completa** (CII vs. Interna vs. Externa, 3 etapas ISACA ↔ 6 pasos, Evidencia vs. Pruebas, 3 Riesgos, Deontología, Informes, 5 Áreas y comparativa de 6 criterios **Lardent vs. Piattini & Del Peso** sobre `ERP Vial` y `Fondo Vial`).
+5. **Verificación Fase 3:** `material/` 100% intacto y 0 coincidencias de marcos externos prohibidos en `estudio/apuntes/`.
 
 ---
 
@@ -61,9 +62,9 @@
 
 ## Próximos Pasos Inmediatos
 
-1. Validar con el usuario `estudio/apuntes/02-apunte-bloque-b-unidad-iii-tp2.md` (Bloque B).
-2. **Cerrar Fase 3:** Redactar `estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md` (Seguridad, Delito Informático y Auditoría de SI/TI completa).
-3. Continuar incrementalmente con Fase 4 (`diagramas`), Fase 5 (`flashcards`) y Fase 6 (`simulacros` post-pautas del 14/12).
+1. Repasar los 3 apuntes explicativos de `estudio/apuntes/01..03` junto con las guías de `estudio/guias-rapidas/`.
+2. **Siguiente paso recomendado (Fase 4 — Diagramas Visuales de Decisión *"¿Y si...?"*):** Definir `docs/specs/diagramas/SPEC.md` y construir diagramas Mermaid de flujo y decisión (Alineamiento + Cartera/Migraciones, RUO + Molero Predicción/Capacidad, Riesgos A-V-A/3 Líneas + Mapa de Auditoría Lardent vs. Piattini).
+3. Continuar con **Fase 5 (`flashcards`)** (evolucionando el HTML interactivo U1/U3/U6 + DVP + *"¿Y si...?"*) y **Fase 6 (`simulacros`)** post-pautas del 14/12.
 
 ---
 
@@ -77,4 +78,5 @@
 | 2026-12-10 | `master` | `1909241` | `spec: definir especificación de apuntes explicativos TPI + teoría` (`docs/specs/apuntes/SPEC.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `a215e20` | `estudio: generar apunte explicativo Bloque A (Unidad I + TP1)` (`estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `188c68c` | `estudio: detallar integrantes, entradas, puntos clave y salidas de las 4 fases de Andreu en Bloque A` (`estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` y `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `estudio: generar apunte explicativo Bloque B (Unidad III + TP2 RRHH/RUO/HW-SW)` (`estudio/apuntes/02-apunte-bloque-b-unidad-iii-tp2.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `a564a19` | `estudio: generar apunte explicativo Bloque B (Unidad III + TP2 RRHH/RUO/HW-SW)` (`estudio/apuntes/02-apunte-bloque-b-unidad-iii-tp2.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `estudio: generar apunte explicativo Bloque C (Unidad VI + TP2) y cerrar Fase 3` (`estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |

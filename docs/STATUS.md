@@ -8,9 +8,21 @@
 
 - **Fecha de última actualización:** 2026-12-10
 - **Rama activa:** `master`
-- **Fase actual:** **Fase 2 en curso — Especificación `docs/specs/guias-rapidas/SPEC.md` creada (aprobada para ejecución)**
+- **Fase actual:** **Fase 2 — Guías Rápidas de Defensa y Blindaje Crítico (`estudio/guias-rapidas/`) COMPLETADA**
 - **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
-- **Directorio `estudio/`:** Aún sin generar; iniciando construcción de las 4 guías rápidas de defensa a partir de `docs/specs/guias-rapidas/SPEC.md`.
+- **Directorio `estudio/`:** Contiene el bloque `guias-rapidas/` (4 entregables verificados contra `docs/specs/guias-rapidas/SPEC.md`).
+
+---
+
+## Completado en Fase 2 (10/12/2026)
+
+1. **Especificación SDD aprobada:** `docs/specs/guias-rapidas/SPEC.md` (commit `89fb318`).
+2. **4 Guías Rápidas de Defensa generadas y verificadas en `estudio/guias-rapidas/`:**
+   - `estudio/guias-rapidas/01-guia-bloque-a-tp1-unidad-i.md` (72 líneas) — TPI Parte 1 ↔ Unidad I, 8 ejes + `GesTaller`, cuadros comparativos, fórmulas, brechas (Tavistock, Racionalidades, Economía Info, Keen, IA) y 5 escenarios *"¿Y si...?"*.
+   - `estudio/guias-rapidas/02-guia-bloque-b-tp2-unidad-iii.md` (82 líneas) — TPI Parte 2 Sec. 1–2 ↔ Unidad III, organigrama V3 bajo RUO (Robson), puente Martha Alles ↔ Chiavenato, Puigjaner + Molero (niveles 0–5, 3 técnicas, 3 UPN) y 5 escenarios *"¿Y si...?"*.
+   - `estudio/guias-rapidas/03-guia-bloque-c-tp2-unidad-vi.md` (99 líneas) — TPI Parte 2 Sec. 3 ↔ Unidad VI completa (Seguridad/Riesgos/DRP + Delito Informático + Auditoría de SI/TI + Lardent vs. Piattini en 6 criterios) y 5 escenarios *"¿Y si...?"*.
+   - `estudio/guias-rapidas/04-blindaje-flancos-y-trampas.md` (54 líneas) — Guion de defensa del Top 10 de flancos críticos, reconciliación V2→V3 de TP2 y detector rápido de 14 trampas clásicas de cátedra.
+3. **Verificación:** Confirmada inmutabilidad de `material/`, cero fuentes externas en `estudio/guias-rapidas/` y actualización de `docs/04-plan-maestro.md`.
 
 ---
 
@@ -40,9 +52,9 @@
 
 ## Próximos Pasos Inmediatos
 
-1. Generar las 4 Guías Rápidas de Defensa y Blindaje Crítico en `estudio/guias-rapidas/` siguiendo estrictamente `docs/specs/guias-rapidas/SPEC.md`.
-2. Verificar inmutabilidad de `material/`, cero fuentes externas, trazabilidad y actualizar `docs/04-plan-maestro.md` + `docs/STATUS.md`.
-3. Cerrar Fase 2 con commit en `master` y pasar a Fase 3 (`docs/specs/apuntes/` focalizados en brechas teóricas).
+1. Validar las 4 guías rápidas de `estudio/guias-rapidas/` en una lectura ágil de repaso.
+2. **Siguiente paso recomendado (Fase 3):** Definir `docs/specs/apuntes/SPEC.md` para redactar apuntes focalizados en las **brechas teóricas ausentes en los TPs** aterrizadas al caso DVP (Auditoría de SI/TI + Delito Informático, Chiavenato RRHH, Puigjaner/Molero y Tavistock/Racionalidad/Kendall & Kendall).
+3. Continuar incrementalmente con Fase 4 (`diagramas`), Fase 5 (`flashcards`) y Fase 6 (`simulacros` post-pautas del 14/12).
 
 ---
 
@@ -51,4 +63,5 @@
 | Fecha | Rama | Commit | Resumen |
 |---|---|---|---|
 | 2026-12-09 | `master` | `67cf1a9` | Inicialización de repositorio y Fase 1 completa: Fuente de la Verdad en `docs/` (`00` a `04` y `STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `spec: definir especificación de guías rápidas de defensa` (`docs/specs/guias-rapidas/SPEC.md` + `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `89fb318` | `spec: definir especificación de guías rápidas de defensa` (`docs/specs/guias-rapidas/SPEC.md` + `docs/STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `estudio: generar 4 guías rápidas de defensa y blindaje (Fase 2)` (`estudio/guias-rapidas/01..04`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |

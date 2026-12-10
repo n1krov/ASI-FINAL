@@ -8,9 +8,17 @@
 
 - **Fecha de última actualización:** 2026-12-10
 - **Rama activa:** `master`
-- **Fase actual:** **Fase 3 — Apuntes Explicativos TPI + Teoría (`estudio/apuntes/`) EN PROGRESO (Spec aprobada)**
+- **Fase actual:** **Fase 3 — Apuntes Explicativos TPI + Teoría (`estudio/apuntes/`) EN PROGRESO (Spec + Bloque A completados)**
 - **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
-- **Directorio `estudio/`:** Contiene el bloque `guias-rapidas/` (4 entregables de Fase 2). Iniciando Fase 3 con `docs/specs/apuntes/SPEC.md`.
+- **Directorio `estudio/`:** Contiene `guias-rapidas/` (4 entregables de Fase 2) y `apuntes/01-apunte-bloque-a-unidad-i-tp1.md` (Fase 3 — Bloque A).
+
+---
+
+## En Progreso — Fase 3 (10/12/2026)
+
+1. **Especificación SDD aprobada:** `docs/specs/apuntes/SPEC.md` (commit `1909241`).
+2. **Apunte Bloque A generado y verificado:** `estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` (252 líneas en prosa explicativa con patrón de 5 pasos: *¿Qué es? → ¿Por qué y para qué? → ¿Cómo funciona? → Fundamentación/corrección TP1 DVP → Defensa/"¿Y si...?"*), cubriendo Unidad I completa (Chiavenato, Andreu/Porter/Hax y Majluf/Gibson & Nolan, Palom Izquierdo, Edwards/McFarlan/Parsons/Parker, Robson/Parker & Benson/Keen/Hochstrasser & Griffiths/Clarke McKee/Silk + Kendall & Kendall + IA) y TP1 (`TP1-01`..`TP1-10` + flancos críticos).
+3. **Pendiente en Fase 3:** Validar Bloque A con el usuario y continuar con `02-apunte-bloque-b-unidad-iii-tp2.md` y `03-apunte-bloque-c-unidad-vi-tp2.md`.
 
 ---
 
@@ -52,8 +60,8 @@
 
 ## Próximos Pasos Inmediatos
 
-1. Validar las 4 guías rápidas de `estudio/guias-rapidas/` en una lectura ágil de repaso.
-2. **Siguiente paso recomendado (Fase 3):** Definir `docs/specs/apuntes/SPEC.md` para redactar apuntes focalizados en las **brechas teóricas ausentes en los TPs** aterrizadas al caso DVP (Auditoría de SI/TI + Delito Informático, Chiavenato RRHH, Puigjaner/Molero y Tavistock/Racionalidad/Kendall & Kendall).
+1. Validar con el usuario el tono y nivel de detalle de `estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` (Bloque A).
+2. **Continuar Fase 3:** Redactar `estudio/apuntes/02-apunte-bloque-b-unidad-iii-tp2.md` (RUO de Robson, Chiavenato RRHH + Alles, Puigjaner + Molero) y `estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md` (Seguridad, Delito Informático y Auditoría de SI/TI completa).
 3. Continuar incrementalmente con Fase 4 (`diagramas`), Fase 5 (`flashcards`) y Fase 6 (`simulacros` post-pautas del 14/12).
 
 ---
@@ -65,4 +73,5 @@
 | 2026-12-09 | `master` | `67cf1a9` | Inicialización de repositorio y Fase 1 completa: Fuente de la Verdad en `docs/` (`00` a `04` y `STATUS.md`). |
 | 2026-12-10 | `master` | `89fb318` | `spec: definir especificación de guías rápidas de defensa` (`docs/specs/guias-rapidas/SPEC.md` + `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `1c0ba62` | `estudio: generar 4 guías rápidas de defensa y blindaje (Fase 2)` (`estudio/guias-rapidas/01..04`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `spec: definir especificación de apuntes explicativos TPI + teoría` (`docs/specs/apuntes/SPEC.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `1909241` | `spec: definir especificación de apuntes explicativos TPI + teoría` (`docs/specs/apuntes/SPEC.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `estudio: generar apunte explicativo Bloque A (Unidad I + TP1)` (`estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |

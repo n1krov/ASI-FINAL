@@ -13,3 +13,6 @@ __pycache__/
 tmp/
 
 .obsidian/
+
+# Repositorios auxiliares de análisis / referencia
+ASI-test/

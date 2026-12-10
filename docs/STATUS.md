@@ -8,9 +8,9 @@
 
 - **Fecha de última actualización:** 2026-12-10
 - **Rama activa:** `master`
-- **Fase actual:** **Fase 3 — Apuntes Explicativos TPI + Teoría (`estudio/apuntes/`) COMPLETADA**
+- **Fase actual:** **Fase 4 — Diagramas Visuales de Decisión (`estudio/diagramas/`) EN PROGRESO (Spec aprobada)**
 - **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
-- **Directorio `estudio/`:** Contiene `guias-rapidas/` (4 entregables de Fase 2) y `apuntes/` (3 apuntes explicativos completos de Fase 3: Bloques A, B y C).
+- **Directorio `estudio/`:** Contiene `guias-rapidas/` (Fase 2) y `apuntes/` (Fase 3). Iniciando Fase 4 con `docs/specs/diagramas/SPEC.md`.
 
 ---
 
@@ -79,4 +79,5 @@
 | 2026-12-10 | `master` | `a215e20` | `estudio: generar apunte explicativo Bloque A (Unidad I + TP1)` (`estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `188c68c` | `estudio: detallar integrantes, entradas, puntos clave y salidas de las 4 fases de Andreu en Bloque A` (`estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `a564a19` | `estudio: generar apunte explicativo Bloque B (Unidad III + TP2 RRHH/RUO/HW-SW)` (`estudio/apuntes/02-apunte-bloque-b-unidad-iii-tp2.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `estudio: generar apunte explicativo Bloque C (Unidad VI + TP2) y cerrar Fase 3` (`estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `209632f` | `estudio: generar apunte explicativo Bloque C (Unidad VI + TP2) y cerrar Fase 3` (`estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `spec: definir especificación de diagramas visuales de decisión (Fase 4)` (`docs/specs/diagramas/SPEC.md` y `docs/STATUS.md`). |

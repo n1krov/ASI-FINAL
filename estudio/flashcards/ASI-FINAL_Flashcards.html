@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f5;--grid:#dfe5ee;--surface:#fff;--side:#f8f9fc;--ink:#141c2e;--muted:#566177;--line:#d3dae5;--accent:#2f4bd8;--accent-ink:#fff;--accent-soft:#e5eaff;--rule:#e3e8f1;--ok:#17734e;--ok-soft:#dcf2e6;--warn:#a8520c;--warn-soft:#fbead6;--tpi:#b45309;--tpi-soft:#fef3c7;--u0:#2f4bd8;--u1:#2f4bd8;--u3:#7a4fe0;--u6:#557a12;--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--fs:1rem;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--grid:#151c2c;--surface:#161d2c;--side:#121927;--ink:#e7ebf4;--muted:#9aa5bb;--line:#2a3449;--accent:#8ea2ff;--accent-ink:#0e1320;--accent-soft:#1f2850;--rule:#222b3d;--ok:#5fd29b;--ok-soft:#173a2a;--warn:#f0a35e;--warn-soft:#3d2a15;--tpi:#fbbf24;--tpi-soft:#3d2d0f;--u0:#8ea2ff;--u1:#8ea2ff;--u3:#b69cff;--u6:#a6d65a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1320;--grid:#151c2c;--surface:#161d2c;--side:#121927;--ink:#e7ebf4;--muted:#9aa5bb;--line:#2a3449;--accent:#8ea2ff;--accent-ink:#0e1320;--accent-soft:#1f2850;--rule:#222b3d;--ok:#5fd29b;--ok-soft:#173a2a;--warn:#f0a35e;--warn-soft:#3d2a15;--tpi:#fbbf24;--tpi-soft:#3d2d0f;--u0:#8ea2ff;--u1:#8ea2ff;--u3:#b69cff;--u6:#a6d65a;color-scheme:dark}
+:root{--bg:#eef1f5;--grid:#dfe5ee;--surface:#fff;--side:#f8f9fc;--ink:#141c2e;--muted:#566177;--line:#d3dae5;--accent:#2f4bd8;--accent-ink:#fff;--accent-soft:#e5eaff;--rule:#e3e8f1;--ok:#17734e;--ok-soft:#dcf2e6;--warn:#a8520c;--warn-soft:#fbead6;--bad:#c22d3a;--bad-soft:#fde8ea;--tpi:#b45309;--tpi-soft:#fef3c7;--u0:#2f4bd8;--u1:#2f4bd8;--u3:#7a4fe0;--u6:#557a12;--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--fs:1rem;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--grid:#151c2c;--surface:#161d2c;--side:#121927;--ink:#e7ebf4;--muted:#9aa5bb;--line:#2a3449;--accent:#8ea2ff;--accent-ink:#0e1320;--accent-soft:#1f2850;--rule:#222b3d;--ok:#5fd29b;--ok-soft:#173a2a;--warn:#f0a35e;--warn-soft:#3d2a15;--bad:#f87171;--bad-soft:#3d1a20;--tpi:#fbbf24;--tpi-soft:#3d2d0f;--u0:#8ea2ff;--u1:#8ea2ff;--u3:#b69cff;--u6:#a6d65a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1320;--grid:#151c2c;--surface:#161d2c;--side:#121927;--ink:#e7ebf4;--muted:#9aa5bb;--line:#2a3449;--accent:#8ea2ff;--accent-ink:#0e1320;--accent-soft:#1f2850;--rule:#222b3d;--ok:#5fd29b;--ok-soft:#173a2a;--warn:#f0a35e;--warn-soft:#3d2a15;--bad:#f87171;--bad-soft:#3d1a20;--tpi:#fbbf24;--tpi-soft:#3d2d0f;--u0:#8ea2ff;--u1:#8ea2ff;--u3:#b69cff;--u6:#a6d65a;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 html{-webkit-text-size-adjust:100%}
@@ -37,7 +37,7 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
 .prog-row b{color:var(--ink);font-variant-numeric:tabular-nums}
 .bar{height:6px;border-radius:99px;background:var(--rule);overflow:hidden;display:flex}
 .bar i{display:block;height:100%}
-.bar .k{background:var(--ok)}.bar .r{background:var(--warn)}
+.bar .k{background:var(--ok)}.bar .r{background:var(--warn)}.bar .b{background:var(--bad);opacity:.45}
 .sec-t{font:600 .7rem/1 var(--mono);letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
 .units{display:grid;gap:5px}
 .unit{--hue:var(--u1);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:3px 9px;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:7px 9px;min-width:0}
@@ -84,8 +84,8 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
     </div>
   </div>
   <div class="prog" aria-label="Progreso general">
-    <div class="prog-row"><span><b id="t-know">0</b>/<b id="t-all">0</b> la sé</span><span><b id="t-rev">0</b> para repasar</span></div>
-    <div class="bar" aria-hidden="true"><i id="t-bar-k" class="k" style="width:0"></i><i id="t-bar-r" class="r" style="width:0"></i></div>
+    <div class="prog-row"><span><b id="t-know">0</b>/<b id="t-all">0</b> me la sé</span><span><b id="t-rev">0</b> repasar · <b id="t-bad">0</b> no la sé</span></div>
+    <div class="bar" aria-hidden="true"><i id="t-bar-k" class="k" style="width:0"></i><i id="t-bar-r" class="r" style="width:0"></i><i id="t-bar-b" class="b" style="width:0"></i></div>
   </div>
   <div>
     <p class="sec-t">UNIDAD</p>
@@ -114,7 +114,7 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
     <input id="file-import" type="file" accept=".json,application/json" hidden>
   </div>
   <div class="side-foot">
-    <p class="kbd"><kbd>Espacio</kbd> dar vuelta · <kbd>←</kbd> <kbd>→</kbd> cambiar · <kbd>1</kbd> repasar · <kbd>2</kbd> la sé · <kbd>M</kbd> mezclar</p>
+    <p class="kbd"><kbd>Espacio</kbd> dar vuelta · <kbd>1</kbd> no la sé · <kbd>2</kbd> repasar · <kbd>3</kbd> la sé · <kbd>M</kbd> mezclar · <kbd>I</kbd> inteligente</p>
     <span id="sync" class="sync" role="status">Guardando progreso en este navegador</span>
   </div>
 </aside>
@@ -127,8 +127,21 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
 .pill-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font:600 .78rem/1.1 var(--body);color:var(--ink)}
 .pill-btn:hover{border-color:var(--accent)}
 .pill-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.pill-btn.smart-pill[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.pill-btn.armed{border-color:var(--bad);background:var(--bad);color:var(--surface)}
 .pill-btn.subtle{color:var(--muted);font-weight:500}
 .pill-btn:disabled{opacity:.4;cursor:default}
+.smart-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 11px}
+.smart-stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.78rem;color:var(--muted)}
+.st-pill{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+.st-pill b{color:var(--ink)}
+.st-pill .dot{width:8px;height:8px;border-radius:99px;display:inline-block}
+.st-pill.bad .dot{background:var(--bad)}
+.st-pill.rev .dot{background:var(--warn)}
+.st-pill.ok .dot{background:var(--ok)}
+.sm-pct{font:600 .76rem/1 var(--mono);color:var(--ok);background:var(--ok-soft);padding:3px 7px;border-radius:999px}
+.smart-strip-right{display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end;min-width:160px}
+.smart-bar{flex:1;min-width:70px;max-width:160px}
 .counter{font:500 .85rem/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
 .pips{display:flex;gap:5px;flex-wrap:wrap}
 .pip{min-width:28px;height:28px;padding:0 5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font:500 .74rem/1 var(--mono);display:grid;place-items:center}
@@ -148,6 +161,9 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
 .chip.tpi-chip{color:var(--tpi);border-color:var(--tpi);background:var(--tpi-soft);font-weight:600}
 .chip.teoria-chip{color:var(--accent);border-color:var(--line)}
 .chip.custom{color:var(--accent);border-color:var(--accent)}
+.chip.stage-bad{color:var(--bad);border-color:var(--bad);background:var(--bad-soft);font-weight:600}
+.chip.stage-rev{color:var(--warn);border-color:var(--warn);background:var(--warn-soft);font-weight:600}
+.chip.stage-ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft);font-weight:600}
 .src{font:500 .72rem/1.4 var(--mono);color:var(--muted)}
 .src summary{cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:4px 9px;list-style:none}
 .src summary::-webkit-details-marker{display:none}
@@ -192,6 +208,8 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
 .nav-btn:disabled{opacity:.35;cursor:default}
 .big{height:48px;border-radius:14px;font-weight:600;font-size:.98rem;border:1.5px solid var(--line);background:var(--surface)}
 .big.flip{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.big.bad{color:var(--bad);border-color:var(--bad)}
+.big.bad[aria-pressed="true"]{background:var(--bad);color:var(--surface)}
 .big.review{color:var(--warn);border-color:var(--warn)}
 .big.know{color:var(--ok);border-color:var(--ok)}
 .big.review[aria-pressed="true"]{background:var(--warn);color:var(--surface)}
@@ -203,6 +221,9 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
     <div class="deck-bar">
       <span id="counter" class="counter"></span>
       <div class="deck-actions">
+        <button id="btn-smart-mode" class="pill-btn smart-pill" type="button" aria-pressed="false" title="Modo Estudio Inteligente: progresión No la sé → Para repasar → Me la sé (tecla I)">
+          <span aria-hidden="true">✦</span> <span id="smart-mode-lbl">Estudio inteligente</span>
+        </button>
         <button id="btn-shuffle-mode" class="pill-btn" type="button" aria-pressed="false" title="Mantener orden aleatorio al cambiar filtros o recargar">
           <span aria-hidden="true">⇄</span> <span id="shuffle-mode-lbl">Aleatorio: OFF</span>
         </button>
@@ -212,6 +233,18 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
         <button id="btn-unshuffle" class="pill-btn subtle" type="button" hidden title="Volver al orden secuencial original">
           Orden original
         </button>
+      </div>
+    </div>
+    <div id="smart-strip" class="smart-strip" hidden>
+      <div class="smart-stats">
+        <span class="st-pill bad"><i class="dot"></i><b id="sm-bad">0</b> No la sé</span>
+        <span class="st-pill rev"><i class="dot"></i><b id="sm-rev">0</b> Repasar</span>
+        <span class="st-pill ok"><i class="dot"></i><b id="sm-ok">0</b> Me la sé</span>
+        <span id="sm-pct" class="sm-pct">0%</span>
+      </div>
+      <div class="smart-strip-right">
+        <div class="bar smart-bar" aria-hidden="true"><i id="sm-bar-k" class="k" style="width:0"></i><i id="sm-bar-r" class="r" style="width:0"></i><i id="sm-bar-b" class="b" style="width:0"></i></div>
+        <button id="btn-smart-reset" class="pill-btn subtle" type="button" title="Reiniciar todas las cartas de este filtro a «No la sé»">Reiniciar mazo</button>
       </div>
     </div>
     <div id="pips" class="pips" aria-label="Cartas del mazo"></div>
@@ -224,11 +257,20 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
         <button id="btn-reset-filters" class="primary" type="button">Restablecer filtros</button>
       </div>
     </div>
+    <div id="smart-done" class="empty-deck" hidden>
+      <h2>¡Dominaste este mazo!</h2>
+      <p id="smart-done-msg">Todas las cartas de este filtro están en «Me la sé».</p>
+      <div class="row" style="justify-content:center">
+        <button id="btn-smart-restart" class="primary" type="button">Estudiar de nuevo (todo a «No la sé»)</button>
+        <button id="btn-smart-exit" class="ghost" type="button">Volver a modo libre</button>
+      </div>
+    </div>
     <div id="front" class="face show">
       <div class="meta">
         <span id="meta-unit" class="chip unit-chip"></span>
         <span id="meta-type" class="chip"></span>
         <span id="meta-level" class="chip"></span>
+        <span id="meta-stage" class="chip"></span>
         <span id="meta-tag" class="chip" hidden></span>
         <details id="src" class="src"><summary id="src-sum"></summary><div id="src-list" class="src-list"></div></details>
         <span id="meta-custom" class="chip custom" hidden>Agregada por vos</span>
@@ -267,8 +309,9 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
     <button id="prev" class="nav-btn" type="button" aria-label="Carta anterior">←</button>
     <div class="dock-mid">
       <button id="btn-flip" class="big flip" type="button">Ver respuesta</button>
+      <button id="btn-bad" class="big bad" type="button" aria-pressed="false" hidden>No la sé</button>
       <button id="btn-review" class="big review" type="button" aria-pressed="false" hidden>Para repasar</button>
-      <button id="btn-know" class="big know" type="button" aria-pressed="false" hidden>La sé</button>
+      <button id="btn-know" class="big know" type="button" aria-pressed="false" hidden>Me la sé</button>
     </div>
     <button id="next" class="nav-btn" type="button" aria-label="Carta siguiente">→</button>
   </div>
@@ -302,6 +345,8 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
   .deck-head{gap:6px}
   .counter{font-size:.78rem}
   .pill-btn{padding:5px 9px;font-size:.74rem}
+  .smart-strip{padding:6px 9px;gap:6px}
+  .smart-stats{gap:7px;font-size:.72rem}
   .pips{gap:4px}
   .pip{min-width:26px;height:26px;font-size:.7rem}
   .card{border-radius:16px}
@@ -310,7 +355,7 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
   .dock{gap:8px}
   .dock-mid{gap:8px}
   .nav-btn{min-width:48px;height:52px}
-  .big{height:52px}
+  .big{height:52px;font-size:.82rem;padding:0 6px;line-height:1.15}
 }
 @media (max-width:860px) and (max-height:600px){.prog{display:none}}
 @media (min-width:1400px){.app{grid-template-columns:340px minmax(0,1fr)}.main{padding:28px 44px 20px}.face{padding:30px 36px}}
@@ -365,7 +410,7 @@ var TYPES = [
 
 var KEY = "asi-final-dvp-flashcards-v1";
 function blank(){
-  return {status:{}, qEdits:{}, aEdits:{}, custom:[], u:0, l:0, type:"all", onlyReview:false, shuffleMode:false, order:{}, pos:{}, updatedAt:0};
+  return {status:{}, qEdits:{}, aEdits:{}, custom:[], u:0, l:0, type:"all", onlyReview:false, shuffleMode:false, smartMode:false, order:{}, smartQueues:{}, pos:{}, updatedAt:0};
 }
 var state = blank();
 var side = "front", editing = false, hintOpen = false;
@@ -436,7 +481,66 @@ function shuffleArray(arr, avoidFirstId){
   }
   return a;
 }
+function cardStage(id){
+  var s = state.status[id];
+  return s==="know" ? "know" : s==="review" ? "review" : "dontknow";
+}
+function smartKey(){return [state.u, state.type, state.l].join("|");}
+function buildSmartQueue(baseCards, avoidFirstId){
+  var bad = [], rev = [];
+  baseCards.forEach(function(c){
+    var st = cardStage(c.id);
+    if(st==="dontknow") bad.push(c.id);
+    else if(st==="review") rev.push(c.id);
+  });
+  bad = shuffleArray(bad);
+  rev = shuffleArray(rev);
+  var out = [], bi = 0, ri = 0;
+  while(bi < bad.length || ri < rev.length){
+    if(bi < bad.length) out.push(bad[bi++]);
+    if(bi < bad.length) out.push(bad[bi++]);
+    if(ri < rev.length) out.push(rev[ri++]);
+  }
+  if(avoidFirstId && out.length > 1 && out[0] === avoidFirstId){
+    var swapIdx = 1 + Math.floor(Math.random() * (out.length - 1));
+    var tmp = out[0]; out[0] = out[swapIdx]; out[swapIdx] = tmp;
+  }
+  return out;
+}
+function syncSmartQueue(){
+  if(!state.smartQueues || typeof state.smartQueues !== "object") state.smartQueues = {};
+  var sk = smartKey();
+  var baseCards = filteredCards(state.u, state.type, state.l, false);
+  var pendingMap = {};
+  var pendingIds = [];
+  baseCards.forEach(function(c){
+    if(cardStage(c.id) !== "know"){
+      pendingMap[c.id] = true;
+      pendingIds.push(c.id);
+    }
+  });
+  var existing = state.smartQueues[sk];
+  if(!Array.isArray(existing)){
+    var built = buildSmartQueue(baseCards);
+    state.smartQueues[sk] = built;
+    saveLocal();
+    return built.slice();
+  }
+  var seen = {};
+  var kept = [];
+  existing.forEach(function(id){
+    if(pendingMap[id] && !seen[id]){
+      seen[id] = true;
+      kept.push(id);
+    }
+  });
+  var extras = pendingIds.filter(function(id){return !seen[id];});
+  if(extras.length) kept = kept.concat(shuffleArray(extras));
+  state.smartQueues[sk] = kept;
+  return kept.slice();
+}
 function deckIds(){
+  if(state.smartMode) return syncSmartQueue();
   var base = filteredCards(state.u, state.type, state.l, state.onlyReview).map(function(c){return c.id;});
   var k = deckKey();
   var saved = state.order && state.order[k];
@@ -457,6 +561,7 @@ function deckIds(){
   return base;
 }
 function curPos(){
+  if(state.smartMode) return 0;
   var n = deckIds().length;
   var p = state.pos[deckKey()] || 0;
   if(p >= n) p = Math.max(0, n-1);
@@ -624,6 +729,7 @@ function renderPips(ids, p){
 }
 
 function renderDeck(){
+  var baseCards = filteredCards(state.u, state.type, state.l, state.smartMode ? false : state.onlyReview);
   var ids = deckIds();
   var p = curPos();
   var c = ids.length ? byId(ids[p]) : null;
@@ -631,33 +737,84 @@ function renderDeck(){
   var isShuffled = !!(state.order && Array.isArray(state.order[k]) && state.order[k].length);
   var hue = c ? (findUnit(c.u) ? findUnit(c.u).hue : "--u0") : (state.u ? findUnit(state.u).hue : "--u0");
   $("card").style.setProperty("--hue", "var(" + hue + ")");
-  $("counter").textContent = "Carta " + (ids.length ? p+1 : 0) + " de " + ids.length + (isShuffled && ids.length > 1 ? " · Aleatorio" : "");
-  $("btn-shuffle-mode").setAttribute("aria-pressed", String(!!state.shuffleMode));
-  $("shuffle-mode-lbl").textContent = state.shuffleMode ? "Aleatorio: ON" : "Aleatorio: OFF";
+
+  $("btn-smart-mode").setAttribute("aria-pressed", String(!!state.smartMode));
+  $("smart-mode-lbl").textContent = state.smartMode ? "Estudio inteligente: ON" : "Estudio inteligente";
+  var rstBtn = $("btn-smart-reset");
+  rstBtn.classList.remove("armed");
+  rstBtn.textContent = "Reiniciar mazo";
+
   $("btn-reshuffle").disabled = ids.length < 2;
   $("shuffle").disabled = ids.length < 2;
   $("m-shuffle").disabled = ids.length < 2;
-  $("btn-unshuffle").hidden = !!state.shuffleMode || !isShuffled || ids.length < 2;
-  renderPips(ids, p);
-  $("prev").disabled = p<=0 || !ids.length;
-  $("next").disabled = p>=ids.length-1 || !ids.length;
+
+  if(state.smartMode){
+    var badCnt = 0, revCnt = 0, okCnt = 0;
+    baseCards.forEach(function(item){
+      var stg = cardStage(item.id);
+      if(stg==="know") okCnt++;
+      else if(stg==="review") revCnt++;
+      else badCnt++;
+    });
+    var tot = baseCards.length;
+    var pct = tot ? Math.round(okCnt / tot * 100) : 0;
+    $("sm-bad").textContent = String(badCnt);
+    $("sm-rev").textContent = String(revCnt);
+    $("sm-ok").textContent = String(okCnt);
+    $("sm-pct").textContent = pct + "%";
+    $("sm-bar-k").style.width = (tot ? okCnt / tot * 100 : 0) + "%";
+    $("sm-bar-r").style.width = (tot ? revCnt / tot * 100 : 0) + "%";
+    $("sm-bar-b").style.width = (tot ? badCnt / tot * 100 : 0) + "%";
+    $("smart-strip").hidden = !tot;
+    $("pips").hidden = true;
+    $("counter").textContent = "Pendientes: " + ids.length + " de " + tot + " · Inteligente";
+    $("btn-shuffle-mode").hidden = true;
+    $("btn-unshuffle").hidden = true;
+    $("prev").disabled = true;
+    $("next").disabled = ids.length < 2;
+    $("next").setAttribute("aria-label", "Saltar carta");
+  }else{
+    $("smart-strip").hidden = true;
+    $("pips").hidden = false;
+    $("btn-shuffle-mode").hidden = false;
+    $("counter").textContent = "Carta " + (ids.length ? p+1 : 0) + " de " + ids.length + (isShuffled && ids.length > 1 ? " · Aleatorio" : "");
+    $("btn-shuffle-mode").setAttribute("aria-pressed", String(!!state.shuffleMode));
+    $("shuffle-mode-lbl").textContent = state.shuffleMode ? "Aleatorio: ON" : "Aleatorio: OFF";
+    $("btn-unshuffle").hidden = !!state.shuffleMode || !isShuffled || ids.length < 2;
+    renderPips(ids, p);
+    $("prev").disabled = p<=0 || !ids.length;
+    $("next").disabled = p>=ids.length-1 || !ids.length;
+    $("next").setAttribute("aria-label", "Carta siguiente");
+  }
 
   if(!c){
-    $("empty-deck").hidden = false;
+    if(state.smartMode && baseCards.length > 0){
+      $("smart-done").hidden = false;
+      $("empty-deck").hidden = true;
+      $("smart-done-msg").textContent = "Todas las " + baseCards.length + " cartas de este filtro están en «Me la sé».";
+    }else{
+      $("empty-deck").hidden = false;
+      $("smart-done").hidden = true;
+    }
     $("front").hidden = true;
     $("back").hidden = true;
     $("btn-flip").hidden = true;
+    $("btn-bad").hidden = true;
     $("btn-review").hidden = true;
     $("btn-know").hidden = true;
     return;
   }
   $("empty-deck").hidden = true;
+  $("smart-done").hidden = true;
   var unit = findUnit(c.u);
   var level = findLevel(c.l);
   $("meta-unit").textContent = "U" + c.u + (unit ? " · " + unit.name : "");
   $("meta-type").textContent = c.type === "tpi" ? "TPI · DVP" : "Teoría";
   $("meta-type").className = "chip " + (c.type === "tpi" ? "tpi-chip" : "teoria-chip");
   $("meta-level").textContent = "Nivel " + c.l + (level ? " · " + level.name : "");
+  var st = cardStage(c.id);
+  $("meta-stage").textContent = st==="know" ? "Me la sé" : st==="review" ? "Para repasar" : "No la sé";
+  $("meta-stage").className = "chip " + (st==="know" ? "stage-ok" : st==="review" ? "stage-rev" : "stage-bad");
   $("meta-tag").hidden = !c.tag;
   $("meta-tag").textContent = c.tag || "";
 
@@ -688,12 +845,30 @@ function renderDeck(){
   del.classList.remove("armed");
   del.textContent = "Eliminar";
 
-  var st = state.status[c.id];
-  $("btn-review").setAttribute("aria-pressed", String(st==="review"));
-  $("btn-know").setAttribute("aria-pressed", String(st==="know"));
+  if(state.smartMode){
+    $("btn-bad").setAttribute("aria-pressed", "false");
+    $("btn-review").setAttribute("aria-pressed", "false");
+    $("btn-know").setAttribute("aria-pressed", "false");
+    $("btn-bad").textContent = "No la sé";
+    if(st === "dontknow"){
+      $("btn-review").textContent = "Bien → Repasar";
+      $("btn-know").textContent = "Ya me la sé";
+    }else{
+      $("btn-review").textContent = "Seguir repasando";
+      $("btn-know").textContent = "Dominada → Me la sé";
+    }
+  }else{
+    $("btn-bad").setAttribute("aria-pressed", String(st==="dontknow"));
+    $("btn-review").setAttribute("aria-pressed", String(st==="review"));
+    $("btn-know").setAttribute("aria-pressed", String(st==="know"));
+    $("btn-bad").textContent = "No la sé";
+    $("btn-review").textContent = "Para repasar";
+    $("btn-know").textContent = "Me la sé";
+  }
   $("front").hidden = side !== "front";
   $("back").hidden = side !== "back";
   $("btn-flip").hidden = side !== "front";
+  $("btn-bad").hidden = side !== "back" || editing;
   $("btn-review").hidden = side !== "back" || editing;
   $("btn-know").hidden = side !== "back" || editing;
 }
@@ -706,11 +881,14 @@ function renderTotals(){
     if(s==="know") k++;
     else if(s==="review") r++;
   });
+  var b = a.length - k - r;
   $("t-know").textContent = k;
   $("t-all").textContent = a.length;
   $("t-rev").textContent = r;
+  $("t-bad").textContent = b;
   $("t-bar-k").style.width = (a.length ? k/a.length*100 : 0) + "%";
   $("t-bar-r").style.width = (a.length ? r/a.length*100 : 0) + "%";
+  $("t-bar-b").style.width = (a.length ? b/a.length*100 : 0) + "%";
 }
 
 function render(){
@@ -735,22 +913,103 @@ function flip(to){
   animate(to==="back" ? $("back") : $("front"));
   try{$("card").focus({preventScroll:true});}catch(e){}
 }
-function setStatus(val){
+function toggleSmartMode(){
+  state.smartMode = !state.smartMode;
+  if(state.smartMode){
+    state.onlyReview = false;
+    syncSmartQueue();
+  }
+  side = "front"; editing = false; hintOpen = false;
+  saveLocal();
+  render();
+  $("sync").textContent = state.smartMode ? "Modo Estudio Inteligente activado" : "Modo libre activado";
+  $("card").scrollTop = 0;
+  if(curCard()) animate($("front"));
+}
+function gradeSmart(action){
   var c = curCard(); if(!c) return;
-  if(state.status[c.id] === val) delete state.status[c.id];
+  var prev = cardStage(c.id);
+  var sk = smartKey();
+  var q = syncSmartQueue().filter(function(id){return id !== c.id;});
+  var msg = "";
+  if(action === "dontknow"){
+    delete state.status[c.id];
+    var insBad = Math.min(q.length, 2 + Math.floor(Math.random() * 2));
+    q.splice(insBad, 0, c.id);
+    msg = q.length === 1 ? "Última pendiente · sigue en «No la sé»" : ("«No la sé» · vuelve en " + insBad + " cartas");
+  }else if(action === "review"){
+    state.status[c.id] = "review";
+    var dist = (prev === "dontknow" ? 6 : 5) + Math.floor(Math.random() * 4);
+    var insRev = Math.min(q.length, dist);
+    q.splice(insRev, 0, c.id);
+    msg = (prev === "dontknow" ? "Subió a «Para repasar»" : "Sigue en «Para repasar»") + (q.length === 1 ? " (última pendiente)" : (" · vuelve en " + insRev + " cartas"));
+  }else{
+    state.status[c.id] = "know";
+    msg = "¡Dominada! Pasó a «Me la sé» (" + q.length + " pendientes)";
+  }
+  state.smartQueues[sk] = q;
+  side = "front"; editing = false; hintOpen = false;
+  touch();
+  render();
+  $("sync").textContent = msg;
+  $("card").scrollTop = 0;
+  if(q.length) animate($("front"));
+}
+function skipSmartCard(){
+  if(!state.smartMode){go(curPos()+1); return;}
+  var sk = smartKey();
+  var q = syncSmartQueue();
+  if(q.length < 2) return;
+  var first = q.shift();
+  q.splice(Math.min(q.length, 4), 0, first);
+  state.smartQueues[sk] = q;
+  side = "front"; editing = false; hintOpen = false;
+  saveLocal();
+  renderDeck();
+  $("card").scrollTop = 0;
+  animate($("front"));
+}
+function resetCurrentSmartDeck(){
+  var baseCards = filteredCards(state.u, state.type, state.l, false);
+  baseCards.forEach(function(c){delete state.status[c.id];});
+  if(!state.smartQueues || typeof state.smartQueues !== "object") state.smartQueues = {};
+  state.smartQueues[smartKey()] = buildSmartQueue(baseCards);
+  side = "front"; editing = false; hintOpen = false;
+  touch();
+  render();
+  $("sync").textContent = "Mazo reiniciado (" + baseCards.length + " cartas en «No la sé»)";
+  $("card").scrollTop = 0;
+  if(baseCards.length) animate($("front"));
+}
+function setStatus(val){
+  if(state.smartMode){gradeSmart(val); return;}
+  var c = curCard(); if(!c) return;
+  if(val === "dontknow") delete state.status[c.id];
+  else if(state.status[c.id] === val) delete state.status[c.id];
   else state.status[c.id] = val;
   touch(); render();
 }
 
-$("prev").addEventListener("click", function(){go(curPos()-1);});
-$("next").addEventListener("click", function(){go(curPos()+1);});
+$("prev").addEventListener("click", function(){if(!state.smartMode) go(curPos()-1);});
+$("next").addEventListener("click", function(){state.smartMode ? skipSmartCard() : go(curPos()+1);});
 $("btn-flip").addEventListener("click", function(){flip("back");});
 $("btn-unflip").addEventListener("click", function(){flip("front");});
 $("btn-hint").addEventListener("click", function(){hintOpen=!hintOpen; renderDeck();});
+$("btn-bad").addEventListener("click", function(){setStatus("dontknow");});
 $("btn-review").addEventListener("click", function(){setStatus("review");});
 $("btn-know").addEventListener("click", function(){setStatus("know");});
+$("btn-smart-mode").addEventListener("click", toggleSmartMode);
+$("btn-smart-restart").addEventListener("click", resetCurrentSmartDeck);
+$("btn-smart-exit").addEventListener("click", function(){if(state.smartMode) toggleSmartMode();});
+$("btn-smart-reset").addEventListener("click", function(){
+  var b = $("btn-smart-reset");
+  if(!b.classList.contains("armed")){b.classList.add("armed"); b.textContent = "¿Confirmar reinicio?"; return;}
+  resetCurrentSmartDeck();
+});
 $("btn-only-rev").addEventListener("click", function(){
-  state.onlyReview = !state.onlyReview; side = "front"; editing = false; hintOpen = false;
+  state.onlyReview = !state.onlyReview;
+  if(state.onlyReview) state.smartMode = false;
+  side = "front"; editing = false; hintOpen = false;
   saveLocal(); render();
 });
 $("btn-reset-filters").addEventListener("click", function(){
@@ -790,6 +1049,22 @@ $("btn-del").addEventListener("click", function(){
 });
 
 function shuffleCurrentDeck(){
+  if(state.smartMode){
+    var baseCards = filteredCards(state.u, state.type, state.l, false);
+    var curS = curCard();
+    var sk = smartKey();
+    var q = buildSmartQueue(baseCards, curS ? curS.id : null);
+    if(q.length < 2) return;
+    if(!state.smartQueues || typeof state.smartQueues !== "object") state.smartQueues = {};
+    state.smartQueues[sk] = q;
+    side = "front"; editing = false; hintOpen = false;
+    saveLocal();
+    render();
+    $("sync").textContent = "Cola inteligente re-mezclada (" + q.length + " pendientes)";
+    $("card").scrollTop = 0;
+    animate($("front"));
+    return;
+  }
   var k = deckKey();
   var base = filteredCards(state.u, state.type, state.l, state.onlyReview).map(function(c){return c.id;});
   if(base.length < 2) return;
@@ -861,7 +1136,14 @@ $("add-save").addEventListener("click", function(){
   var id = "c-" + Date.now().toString(36);
   state.custom.push({id:id, u:u, l:l, type:tp, tag:tag, q:q, a:$("add-a").value.replace(/\s+$/,""), h:"", s:[]});
   state.u = u; state.l = l; state.type = tp; state.onlyReview = false;
-  state.pos[deckKey()] = deckIds().indexOf(id);
+  if(state.smartMode){
+    var skAdd = smartKey();
+    var qAdd = syncSmartQueue().filter(function(x){return x !== id;});
+    qAdd.unshift(id);
+    state.smartQueues[skAdd] = qAdd;
+  }else{
+    state.pos[deckKey()] = deckIds().indexOf(id);
+  }
   side = "front"; editing = false; hintOpen = false;
   touch(); $("modal-add").hidden = true; render(); $("btn-flip").focus();
 });
@@ -896,7 +1178,7 @@ $("file-import").addEventListener("change", function(e){
       if(Array.isArray(d.units)) UNITS = d.units;
       if(Array.isArray(d.levels)) LEVELS = d.levels;
       CARDS = d.cards;
-      state.order = {}; state.pos = {}; saveLocal();
+      state.order = {}; state.smartQueues = {}; state.pos = {}; saveLocal();
       $("sync").textContent = "JSON cargado en memoria (" + CARDS.length + " cartas)";
       render();
     }catch(err){
@@ -914,16 +1196,19 @@ document.addEventListener("keydown", function(e){
   }
   var tag = (e.target && e.target.tagName) || "";
   if(tag==="TEXTAREA" || tag==="INPUT" || tag==="SELECT" || !$("modal-add").hidden || editing) return;
-  if(e.key==="ArrowRight"){e.preventDefault(); go(curPos()+1);}
-  else if(e.key==="ArrowLeft"){e.preventDefault(); go(curPos()-1);}
+  if(e.key==="ArrowRight"){e.preventDefault(); state.smartMode ? skipSmartCard() : go(curPos()+1);}
+  else if(e.key==="ArrowLeft"){e.preventDefault(); if(!state.smartMode) go(curPos()-1);}
   else if(e.key===" " && (tag!=="BUTTON" || e.target.id==="btn-flip" || e.target.id==="btn-unflip")){
     e.preventDefault(); if(curCard()) flip(side==="front" ? "back" : "front");
   }
-  else if(side==="back" && (e.key==="1" || e.key==="2")){
-    e.preventDefault(); setStatus(e.key==="1" ? "review" : "know");
+  else if(side==="back" && (e.key==="1" || e.key==="2" || e.key==="3")){
+    e.preventDefault(); setStatus(e.key==="1" ? "dontknow" : e.key==="2" ? "review" : "know");
   }
   else if((e.key==="m" || e.key==="M") && !e.ctrlKey && !e.metaKey && !e.altKey){
     e.preventDefault(); shuffleCurrentDeck();
+  }
+  else if((e.key==="i" || e.key==="I") && !e.ctrlKey && !e.metaKey && !e.altKey){
+    e.preventDefault(); toggleSmartMode();
   }
 });
 
@@ -937,7 +1222,10 @@ $("front").addEventListener("click", function(e){
   card.addEventListener("touchend", function(e){
     if(!on) return; on=false;
     var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
-    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.6 && Date.now()-st<700) go(curPos()+(dx<0?1:-1));
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.6 && Date.now()-st<700){
+      if(dx<0) state.smartMode ? skipSmartCard() : go(curPos()+1);
+      else if(!state.smartMode) go(curPos()-1);
+    }
   }, {passive:true});
 })();
 
@@ -970,7 +1258,9 @@ if([0,1,3,6].indexOf(state.u)<0) state.u = 0;
 if([0,1,2,3].indexOf(state.l)<0) state.l = 0;
 if(["all","teoria","tpi"].indexOf(state.type)<0) state.type = "all";
 if(typeof state.shuffleMode !== "boolean") state.shuffleMode = false;
+if(typeof state.smartMode !== "boolean") state.smartMode = false;
 if(!state.order || typeof state.order !== "object") state.order = {};
+if(!state.smartQueues || typeof state.smartQueues !== "object") state.smartQueues = {};
 if(!state.pos || typeof state.pos !== "object") state.pos = {};
 render();
 })();

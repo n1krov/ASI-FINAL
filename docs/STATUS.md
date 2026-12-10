@@ -8,9 +8,9 @@
 
 - **Fecha de última actualización:** 2026-12-10
 - **Rama activa:** `master`
-- **Fase actual:** **Fase 4 — Diagramas Visuales de Decisión (`estudio/diagramas/`) COMPLETADA**
+- **Fase actual:** **Fase 5 — Flashcards Interactivas JSON + HTML (`estudio/flashcards/`) EN PROGRESO (Spec aprobada)**
 - **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
-- **Directorio `estudio/`:** Contiene `guias-rapidas/` (Fase 2), `apuntes/` (Fase 3) y `diagramas/` (Fase 4 — 4 archivos con 19 diagramas Mermaid listos para Obsidian).
+- **Directorio `estudio/`:** Contiene `guias-rapidas/` (Fase 2), `apuntes/` (Fase 3) y `diagramas/` (Fase 4). Iniciando Fase 5 con `docs/specs/flashcards/SPEC.md`.
 
 ---
 
@@ -93,4 +93,5 @@
 | 2026-12-10 | `master` | `a564a19` | `estudio: generar apunte explicativo Bloque B (Unidad III + TP2 RRHH/RUO/HW-SW)` (`estudio/apuntes/02-apunte-bloque-b-unidad-iii-tp2.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `209632f` | `estudio: generar apunte explicativo Bloque C (Unidad VI + TP2) y cerrar Fase 3` (`estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `8afff7e` | `spec: definir especificación de diagramas visuales de decisión (Fase 4)` (`docs/specs/diagramas/SPEC.md` y `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `estudio: generar 4 sets de diagramas visuales y árboles de decisión (Fase 4)` (`estudio/diagramas/01..04`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `1375b2a` | `estudio: generar 4 sets de diagramas visuales y árboles de decisión (Fase 4)` (`estudio/diagramas/01..04`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `spec: definir especificación de flashcards interactivas JSON + HTML (Fase 5)` (`docs/specs/flashcards/SPEC.md` y `docs/STATUS.md`). |

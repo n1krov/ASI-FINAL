@@ -17,7 +17,7 @@
 ## En Progreso — Fase 3 (10/12/2026)
 
 1. **Especificación SDD aprobada:** `docs/specs/apuntes/SPEC.md` (commit `1909241`).
-2. **Apunte Bloque A generado y verificado:** `estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` (252 líneas en prosa explicativa con patrón de 5 pasos: *¿Qué es? → ¿Por qué y para qué? → ¿Cómo funciona? → Fundamentación/corrección TP1 DVP → Defensa/"¿Y si...?"*), cubriendo Unidad I completa (Chiavenato, Andreu/Porter/Hax y Majluf/Gibson & Nolan, Palom Izquierdo, Edwards/McFarlan/Parsons/Parker, Robson/Parker & Benson/Keen/Hochstrasser & Griffiths/Clarke McKee/Silk + Kendall & Kendall + IA) y TP1 (`TP1-01`..`TP1-10` + flancos críticos).
+2. **Apunte Bloque A generado y verificado:** `estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` (272 líneas en prosa explicativa con patrón de 5 pasos: *¿Qué es? → ¿Por qué y para qué? → ¿Cómo funciona? → Fundamentación/corrección TP1 DVP → Defensa/"¿Y si...?"*, incluyendo detalle por fase de Andreu con integrantes clave, entradas, puntos clave y salidas), cubriendo Unidad I completa (Chiavenato, Andreu/Porter/Hax y Majluf/Gibson & Nolan, Palom Izquierdo, Edwards/McFarlan/Parsons/Parker, Robson/Parker & Benson/Keen/Hochstrasser & Griffiths/Clarke McKee/Silk + Kendall & Kendall + IA) y TP1 (`TP1-01`..`TP1-10` + flancos críticos).
 3. **Pendiente en Fase 3:** Validar Bloque A con el usuario y continuar con `02-apunte-bloque-b-unidad-iii-tp2.md` y `03-apunte-bloque-c-unidad-vi-tp2.md`.
 
 ---
@@ -74,4 +74,5 @@
 | 2026-12-10 | `master` | `89fb318` | `spec: definir especificación de guías rápidas de defensa` (`docs/specs/guias-rapidas/SPEC.md` + `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `1c0ba62` | `estudio: generar 4 guías rápidas de defensa y blindaje (Fase 2)` (`estudio/guias-rapidas/01..04`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `1909241` | `spec: definir especificación de apuntes explicativos TPI + teoría` (`docs/specs/apuntes/SPEC.md` y `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `estudio: generar apunte explicativo Bloque A (Unidad I + TP1)` (`estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `a215e20` | `estudio: generar apunte explicativo Bloque A (Unidad I + TP1)` (`estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `estudio: detallar integrantes, entradas, puntos clave y salidas de las 4 fases de Andreu en Bloque A` (`estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md` y `docs/STATUS.md`). |

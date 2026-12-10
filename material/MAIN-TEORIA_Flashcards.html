@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cele - admin (Copy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: app de una pantalla. Compu: barra lateral + carta a toda altura. Celu: chips arriba, carta, dock fijo abajo para el pulgar. */
+:root{--bg:#eef1f5;--grid:#dfe5ee;--surface:#fff;--side:#f8f9fc;--ink:#141c2e;--muted:#566177;--line:#d3dae5;--accent:#2f4bd8;--accent-ink:#fff;--accent-soft:#e5eaff;--rule:#e3e8f1;--ok:#17734e;--ok-soft:#dcf2e6;--warn:#a8520c;--warn-soft:#fbead6;--u1:#2f4bd8;--u2:#0f7f71;--u3:#7a4fe0;--u4:#c2410c;--u5:#b3245e;--u6:#557a12;--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--fs:1rem;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--grid:#151c2c;--surface:#161d2c;--side:#121927;--ink:#e7ebf4;--muted:#9aa5bb;--line:#2a3449;--accent:#8ea2ff;--accent-ink:#0e1320;--accent-soft:#1f2850;--rule:#222b3d;--ok:#5fd29b;--ok-soft:#173a2a;--warn:#f0a35e;--warn-soft:#3d2a15;--u1:#8ea2ff;--u2:#4fd1bf;--u3:#b69cff;--u4:#ff9a66;--u5:#ff7fb0;--u6:#a6d65a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1320;--grid:#151c2c;--surface:#161d2c;--side:#121927;--ink:#e7ebf4;--muted:#9aa5bb;--line:#2a3449;--accent:#8ea2ff;--accent-ink:#0e1320;--accent-soft:#1f2850;--rule:#222b3d;--ok:#5fd29b;--ok-soft:#173a2a;--warn:#f0a35e;--warn-soft:#3d2a15;--u1:#8ea2ff;--u2:#4fd1bf;--u3:#b69cff;--u4:#ff9a66;--u5:#ff7fb0;--u6:#a6d65a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:400 16px/1.55 var(--body);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.app{height:100%;display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.side{background:var(--side);border-right:1px solid var(--line);overflow-y:auto;padding:22px 18px 18px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.brand h1{font:800 1.45rem/1.08 var(--display);margin:0;text-wrap:balance}
+.brand .sub{margin:6px 0 0;color:var(--muted);font-size:.86rem;line-height:1.45}
+.icon-btn{flex:none;min-width:40px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:10px;font:600 .9rem/1 var(--body);display:grid;place-items:center;padding:0 8px}
+.icon-btn:hover{border-color:var(--accent)}
+.prog{display:grid;gap:6px}
+.prog-row{display:flex;justify-content:space-between;gap:8px;font-size:.84rem;color:var(--muted)}
+.prog-row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:99px;background:var(--rule);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .k{background:var(--ok)}.bar .r{background:var(--warn)}
+.sec-t{font:600 .72rem/1 var(--mono);letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+.units{display:grid;gap:6px}
+.unit{--hue:var(--u1);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:9px 10px;min-width:0}
+.unit:hover{background:var(--surface);border-color:var(--line)}
+.unit[aria-pressed="true"]{background:var(--surface);border-color:var(--hue);box-shadow:inset 4px 0 0 var(--hue)}
+.unit .n{font:600 .78rem/1 var(--mono);color:var(--hue);width:24px}
+.unit .nm{font-weight:500;font-size:.92rem;line-height:1.25;min-width:0}
+.unit .nm-s{display:none}
+.unit .pg{font:400 .74rem/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.unit .mini{grid-column:2/4;height:3px;border-radius:9px;background:var(--rule);overflow:hidden}
+.unit .mini i{display:block;height:100%;background:var(--ok)}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--rule);padding:4px;border-radius:12px}
+.level{border:0;background:transparent;border-radius:9px;padding:8px 4px;display:grid;justify-items:center;gap:5px;min-width:0}
+.level[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(20,28,46,.18)}
+.level .lname{font-weight:600;font-size:.86rem}
+.level .dots{display:flex;gap:3px}
+.level .dots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--muted);opacity:.6}
+.level .dots i.k{background:var(--ok);border-color:var(--ok);opacity:1}
+.level .dots i.r{background:var(--warn);border-color:var(--warn);opacity:1}
+.level-desc{margin:8px 2px 0;color:var(--muted);font-size:.84rem;line-height:1.45}
+.side-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+.sync{font:500 .74rem/1.3 var(--mono);color:var(--muted)}
+.sync.ok{color:var(--ok)}
+.kbd{color:var(--muted);font-size:.8rem;margin:0;line-height:1.9}
+.kbd kbd{font:500 .74rem/1 var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--surface)}
+.m-only{display:none}
+.side-foot{margin-top:auto;display:grid;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+</style>
+<aside class="side" aria-label="Unidades y niveles">
+  <div class="brand">
+    <div>
+      <h1><span class="h-d">Finales de Administración de Recursos</span><span class="h-m">Admin. de Recursos</span></h1>
+      <p class="sub">Respondé en voz alta, dá vuelta la carta y comparala con la teoría.</p>
+    </div>
+    <div class="row" style="flex-wrap:nowrap">
+      <button id="m-shuffle" class="icon-btn m-only" type="button" aria-label="Mezclar el mazo">⤮</button>
+      <button id="m-add" class="icon-btn m-only" type="button" aria-label="Agregar pregunta">+</button>
+      <button id="btn-font" class="icon-btn" type="button" aria-label="Tamaño de letra">Aa</button>
+    </div>
+  </div>
+  <div class="prog" aria-label="Progreso general">
+    <div class="prog-row"><span><b id="t-know">0</b>/<b id="t-all">72</b> la sé</span><span><b id="t-rev">0</b> para repasar</span></div>
+    <div class="bar" aria-hidden="true"><i id="t-bar-k" class="k" style="width:0"></i><i id="t-bar-r" class="r" style="width:0"></i></div>
+  </div>
+  <div>
+    <p class="sec-t">UNIDAD</p>
+    <nav id="units" class="units" aria-label="Unidades"></nav>
+  </div>
+  <div class="lv-wrap">
+    <p class="sec-t">NIVEL</p>
+    <div id="levels" class="levels" aria-label="Niveles"></div>
+    <p id="level-desc" class="level-desc"></p>
+  </div>
+  <div class="side-tools">
+    <button id="shuffle" class="btn" type="button">Mezclar</button>
+    <button id="add" class="btn" type="button">+ Pregunta</button>
+  </div>
+  <div class="side-foot">
+    <p class="kbd"><kbd>Espacio</kbd> dar vuelta · <kbd>←</kbd> <kbd>→</kbd> cambiar · <kbd>1</kbd> repasar · <kbd>2</kbd> la sé</p>
+    <span id="sync" class="sync" role="status">Guardando en este navegador</span>
+  </div>
+</aside>
+
+<style>
+.main{min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;height:100%;padding:22px 28px 18px;gap:12px}
+.deck-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:860px;width:100%;margin:0 auto}
+.counter{font:500 .85rem/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.pips{display:flex;gap:6px;flex-wrap:wrap}
+.pip{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font:500 .78rem/1 var(--mono);display:grid;place-items:center;padding:0}
+.pip.k{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pip.r{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.pip[aria-current="true"]{outline:2px solid var(--accent);outline-offset:1px}
+.card{--hue:var(--u1);flex:1;min-height:0;max-width:860px;width:100%;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--hue);border-radius:18px;box-shadow:0 1px 0 var(--line),0 18px 40px -30px rgba(20,28,46,.55);overflow-y:auto;overscroll-behavior:contain;font-size:var(--fs)}
+.face{min-height:100%;padding:26px 30px;display:flex;flex-direction:column;gap:16px}
+.face.show{animation:rise .22s ease-out}
+@keyframes rise{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+#front{cursor:pointer}
+.card:focus{outline:none}
+.card:focus-visible{outline:none}
+.t-m,.h-m{display:none}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font:500 .74rem/1 var(--mono);border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--muted);background:var(--surface)}
+.chip.unit-chip{color:var(--hue);border-color:var(--hue)}
+.chip.custom{color:var(--accent);border-color:var(--accent)}
+.src{font:500 .74rem/1.4 var(--mono);color:var(--muted)}
+.src summary{cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 10px;list-style:none}
+.src summary::-webkit-details-marker{display:none}
+.src[open] summary{border-color:var(--accent);color:var(--accent)}
+.src-list{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.src-list span{background:var(--rule);border-radius:6px;padding:3px 7px;color:var(--ink)}
+.q-zone{flex:1;display:flex;align-items:center;padding:12px 0}
+.q{font:600 1.45em/1.4 var(--body);margin:0;max-width:34ch;text-wrap:pretty}
+.front-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tap-tip{color:var(--muted);font-size:.84rem}
+.hint{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.95em;max-width:64ch}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 13px;color:var(--ink)}
+.ghost:hover{border-color:var(--accent)}
+.danger{color:var(--warn)}
+.danger.armed{background:var(--warn);border-color:var(--warn);color:var(--surface)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.q-small{margin:0;color:var(--muted);font-size:.95em;max-width:70ch;border-bottom:1px dashed var(--line);padding-bottom:12px}
+.ans-label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font:600 .78rem/1 var(--mono);letter-spacing:.06em;color:var(--hue)}
+.ans-label span{font-weight:400;letter-spacing:0;color:var(--muted)}
+.ans{max-width:68ch;font-size:1.02em;line-height:1.65;display:grid;gap:8px}
+.ans p{margin:0}
+.ans ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.ans ul ul{margin-top:6px;padding-left:1.1em;list-style:circle}
+.ans li::marker{color:var(--hue)}
+.ans strong{font-weight:600}
+.ans .empty{color:var(--muted);font-style:italic}
+.edit{display:grid;gap:8px}
+.edit label{font-weight:600;font-size:.9rem}
+.edit textarea,.sheet textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--surface);resize:vertical}
+.edit .a-in,.sheet .a-in{min-height:220px}
+.tip{margin:0;color:var(--muted);font-size:.84rem}
+.primary{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:10px;padding:10px 16px;font-weight:600}
+.back-tools{margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.dock{max-width:860px;width:100%;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.dock-mid{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+.nav-btn{height:50px;min-width:56px;border:1px solid var(--line);background:var(--surface);border-radius:14px;font-size:1.2rem;display:grid;place-items:center}
+.nav-btn:hover{border-color:var(--accent)}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.big{height:50px;border-radius:14px;font-weight:600;font-size:1rem;border:1.5px solid var(--line);background:var(--surface)}
+.big.flip{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.big.review{color:var(--warn);border-color:var(--warn)}
+.big.know{color:var(--ok);border-color:var(--ok)}
+.big.review[aria-pressed="true"]{background:var(--warn);color:var(--surface)}
+.big.know[aria-pressed="true"]{background:var(--ok);color:var(--surface)}
+</style>
+<main class="main">
+  <div class="deck-head">
+    <span id="counter" class="counter"></span>
+    <div id="pips" class="pips" aria-label="Cartas del mazo"></div>
+  </div>
+  <article id="card" class="card" aria-live="polite" tabindex="-1">
+    <div id="front" class="face show">
+      <div class="meta">
+        <span id="meta-unit" class="chip unit-chip"></span>
+        <span id="meta-level" class="chip"></span>
+        <details id="src" class="src"><summary id="src-sum"></summary><div id="src-list" class="src-list"></div></details>
+        <span id="meta-custom" class="chip custom" hidden>Agregada por vos</span>
+      </div>
+      <div class="q-zone"><p id="q" class="q"></p></div>
+      <div id="hint" class="hint" hidden></div>
+      <div class="front-foot">
+        <button id="btn-hint" class="ghost" type="button" aria-expanded="false">Ver pista</button>
+        <span class="tap-tip"><span class="t-d">Hacé clic en la carta para ver la respuesta</span><span class="t-m">Tocá para dar vuelta · deslizá para cambiar</span></span>
+      </div>
+    </div>
+    <div id="back" class="face" hidden>
+      <p id="q-small" class="q-small"></p>
+      <div class="ans-label">RESPUESTA <span id="ans-src">según el apunte</span></div>
+      <div id="ans" class="ans"></div>
+      <div id="edit" class="edit" hidden>
+        <label for="q-input">Pregunta</label>
+        <textarea id="q-input"></textarea>
+        <label for="a-input">Respuesta</label>
+        <textarea id="a-input" class="a-in"></textarea>
+        <p class="tip">Formato: una línea que empieza con «- » es una viñeta y con «· » una sub-viñeta; **texto** va en negrita.</p>
+        <div class="row">
+          <button id="e-save" class="primary" type="button">Guardar cambios</button>
+          <button id="e-cancel" class="ghost" type="button">Cancelar</button>
+          <button id="e-restore" class="ghost" type="button">Volver al texto original</button>
+        </div>
+      </div>
+      <div id="back-actions" class="row back-tools">
+        <button id="btn-unflip" class="ghost" type="button">Volver a la pregunta</button>
+        <button id="btn-edit" class="ghost" type="button">Editar</button>
+        <button id="btn-del" class="ghost danger" type="button" hidden>Eliminar</button>
+      </div>
+    </div>
+  </article>
+  <div class="dock">
+    <button id="prev" class="nav-btn" type="button" aria-label="Carta anterior">←</button>
+    <div class="dock-mid">
+      <button id="btn-flip" class="big flip" type="button">Ver respuesta</button>
+      <button id="btn-review" class="big review" type="button" aria-pressed="false" hidden>Para repasar</button>
+      <button id="btn-know" class="big know" type="button" aria-pressed="false" hidden>La sé</button>
+    </div>
+    <button id="next" class="nav-btn" type="button" aria-label="Carta siguiente">→</button>
+  </div>
+</main>
+
+<style>
+/* Celular y tablets angostas */
+@media (max-width:820px){
+  body{background-image:none}
+  .app{display:flex;flex-direction:column;height:100%}
+  .side{border-right:0;border-bottom:1px solid var(--line);overflow:visible;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;gap:10px;flex:none}
+  .brand h1{font-size:1.15rem;align-self:center}
+  .brand{align-items:center}
+  .h-d,.t-d,.level .dots,#meta-unit{display:none!important}
+  .h-m,.t-m{display:inline}
+  .icon-btn{height:38px;min-width:38px}
+  .brand .sub,.side-tools,.side-foot,.sec-t,.level-desc,.lv-wrap .sec-t{display:none}
+  .prog-row{font-size:.78rem}
+  .units{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;scroll-snap-type:x proximity;gap:6px;margin:0 -14px;padding:2px 14px;scrollbar-width:none}
+  .units::-webkit-scrollbar{display:none}
+  .unit{grid-template-columns:auto auto;padding:7px 12px;border-color:var(--line);background:var(--surface);border-radius:999px;scroll-snap-align:start;gap:6px}
+  .unit[aria-pressed="true"]{box-shadow:none;background:var(--hue);border-color:var(--hue)}
+  .unit[aria-pressed="true"] .n,.unit[aria-pressed="true"] .nm{color:var(--surface)}
+  .unit .nm-l,.unit .pg,.unit .mini{display:none}
+  .unit .nm-s{display:inline}
+  .m-only{display:grid}
+  .unit .n{width:auto}
+  .level{padding:7px 4px}
+  .main{flex:1;min-height:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+  .deck-head{gap:8px}
+  .pips{gap:5px}
+  .pip{width:28px;height:28px}
+  .card{border-radius:16px}
+  .face{padding:18px 18px 16px}
+  .q{font-size:1.32em}
+  .dock{gap:8px}
+  .dock-mid{gap:8px}
+  .nav-btn{min-width:50px;height:54px}
+  .big{height:54px}
+}
+@media (max-width:820px) and (max-height:600px){.prog{display:none}}
+@media (min-width:1400px){.app{grid-template-columns:340px minmax(0,1fr)}.main{padding:32px 48px 24px}.face{padding:34px 40px}}
+</style>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(10,14,24,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.sheet{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(720px,100%);max-height:calc(100% - 32px);overflow:auto;padding:20px 22px;display:grid;gap:10px}
+.sheet h2{font:800 1.3rem/1.2 var(--display);margin:0}
+.sheet p{margin:0;color:var(--muted);font-size:.92rem}
+.sheet label{font-weight:600;font-size:.9rem}
+@media (max-width:820px){.modal{place-items:end stretch;padding:0}.sheet{border-radius:18px 18px 0 0;max-height:92%;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
+</style>
+<div id="modal-add" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="add-title">
+  <div class="sheet">
+    <h2 id="add-title">Agregar pregunta</h2>
+    <p id="add-where"></p>
+    <label for="add-q">Pregunta</label>
+    <textarea id="add-q" placeholder="Ej.: ¿Qué es la administración por excepción y cómo se aplica al seguimiento?"></textarea>
+    <label for="add-a">Respuesta</label>
+    <textarea id="add-a" class="a-in" placeholder="Escribí o pegá la respuesta. «- » al principio de una línea arma una viñeta."></textarea>
+    <div class="row" style="justify-content:flex-end">
+      <button id="add-save" class="primary" type="button">Agregar al mazo</button>
+      <button id="add-close" class="ghost" type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var UNITS=[
+ {n:1,name:"Planificación y estrategia de SI/TI",short:"Planificación",hue:"--u1"},
+ {n:2,name:"Provisión",short:"Provisión",hue:"--u2"},
+ {n:3,name:"Aplicación",short:"Aplicación",hue:"--u3"},
+ {n:4,name:"Desarrollo y mantenimiento",short:"Desarrollo",hue:"--u4"},
+ {n:5,name:"Seguimiento",short:"Seguimiento",hue:"--u5"},
+ {n:6,name:"Seguridad y auditoría",short:"Seguridad",hue:"--u6"}
+];
+var LEVELS=[
+ {n:1,name:"Conceptos",desc:"Definir y explicar con tus palabras: lo que aparece en V/F, completar y preguntas cortas de desarrollo."},
+ {n:2,name:"Aplicación",desc:"Cuadros, clasificaciones, relaciones y cálculos, como en la parte objetiva de las mesas."},
+ {n:3,name:"Casos",desc:"Escenarios de mesas anteriores: aplicar la teoría al caso y justificar todo, aunque no lo pidan."}
+];
+
+var CARDS=[
+/* ===== UNIDAD 1 ===== */
+{id:"u1-01",u:1,l:1,q:"¿Por qué se dice que la estrategia de SI es el QUÉ y la estrategia de TI es el CÓMO? ¿Qué consecuencias tiene para la organización armarlas al revés, arrancando por la tecnología?",h:"Primero está la necesidad de información de la empresa; la tecnología es una forma de satisfacerla. Si arrancás por la herramienta, ¿con qué criterio sabés si resuelve algo?",s:["26/02/2020","04/03/2020","31/07/2024","05/08/2026","20/10/2026"]},
+{id:"u1-02",u:1,l:1,q:"Enfoque de Tavistock: ¿cuáles son los tres subsistemas del sistema socio-técnico? Describí una interacción de ida y vuelta entre dos de ellos.",h:"Interacción es de dos vías: ¿cómo condiciona la tecnología a las personas que la empresa necesita, y cómo las capacidades y relaciones de las personas condicionan a la tecnología?",s:["01/11/2012","18/12/2013","24/06/2015","09/02/2022","08/06/2022","21/02/2024","06/11/2024"]},
+{id:"u1-03",u:1,l:1,q:"¿Qué es el entorno externo de los SI/TI según Edwards? ¿Qué dos aspectos tiene que entender la organización?",h:"Uno mira lo que ofrece el mercado tecnológico; el otro, cómo usan la tecnología los demás (en tu industria y en otras).",s:["05/08/2026","09/09/2026","20/10/2026"]},
+{id:"u1-04",u:1,l:1,q:"Cadena de valor de Porter: diferenciá un sistema de información básico de un sistema circunscripto.",h:"Preguntate a cuántas actividades de la cadena le da soporte cada uno y si forma parte del SI de toda la empresa.",s:["Mesa Paladini","31/07/2013","19/02/2020","05/08/2026","20/10/2026"]},
+{id:"u1-05",u:1,l:2,q:"Describí las 4 fases del alineamiento / plan de SI/TI: nombre de la fase, dos aspectos importantes y la salida de cada una.",h:"Armalo como cuadro fase / aspectos / salida. La salida de una fase es la entrada de la siguiente.",s:["04/12/2013","19/02/2014","08/04/2015","11/12/2019","29/07/2020","13/11/2024","26/02/2025","05/08/2026","20/10/2026"]},
+{id:"u1-06",u:1,l:2,q:"Relacioná cada cuadrante de la cartera de aplicaciones con su estrategia genérica (planificación centralizada, hilo conductor, monopolio, recurso escaso / mal necesario, mercado libre) y con el compromiso del comité de SI/TI. ¿Por qué no sirve cualquier estrategia para cualquier aplicación?",h:"Primero clasificás la aplicación en la cartera; de ahí salen las alternativas. Pensá cuánto valor le da cada tipo de aplicación a la empresa.",s:["08/04/2015","07/12/2016","06/09/2017","26/02/2020","13/12/2023"]},
+{id:"u1-07",u:1,l:2,q:"Diferenciá beneficio genérico de tipo de inversión. Ejemplificá con un sistema de gestión de pedidos para una pyme.",h:"Una cosa es qué le aporta el sistema a la empresa (eficiencia, eficacia, ventaja competitiva); la otra, a qué nivel estás invirtiendo y por qué.",s:["09/12/2015","02/03/2016","07/12/2016","20/12/2023","31/07/2024","16/04/2025"]},
+{id:"u1-08",u:1,l:2,q:"Fase III del plan de SI/TI (elaboración del plan): ¿quién documenta las necesidades, quién formula las propuestas alternativas y determina su costo y beneficio, y quién aprueba el plan?",h:"Separá tres verbos: elaborar, proponer y aprobar. ¿Quién conoce la tecnología y quién tiene la responsabilidad última?",s:["05/08/2026","20/10/2026"]},
+{id:"u1-09",u:1,l:3,q:"Illusion Studios (renderizado de animaciones; HW Dell/Intel, SW ToonBoom/Autodesk; un solo responsable de IT; consultores de Dell e Intel). Armá el Comité de SI/TI, el Equipo de trabajo y el Grupo base para el alineamiento.",h:"¿Quién representa a la actividad principal de la empresa, aunque el escenario no lo nombre? ¿En qué grupo van los consultores externos?",s:["19/02/2013","10/07/2013","05/03/2014","03/08/2022","04/10/2023"]},
+{id:"u1-10",u:1,l:3,q:"Universidad de Chile implementa un sistema corporativo que unifica sistemas aislados. Ubicalo en la cadena de valor y en la cartera de aplicaciones, definí estrategia genérica y beneficio genérico, justificando cada punto con el escenario.",h:"Cada ubicación se justifica con una frase del escenario, no solo con la definición. Puede haber más de un beneficio: decí a qué nivel corresponde cada uno.",s:["01/11/2012","31/07/2013","24/06/2015","09/02/2022","21/02/2024","06/11/2024","18/02/2026"]},
+{id:"u1-11",u:1,l:3,q:"Afianzadora virtualiza sus servidores (pólizas e impresión 7x24, intercambio con AFIP, VMware recomendado por MANAS TI). Armá el alineamiento de Robson (necesidad empresarial → necesidad de aplicación → software → hardware) justificando cada ítem con el texto.",h:"En software nombrá la herramienta elegida. En la mesa del 10/06/2026 pidieron sumar también el software de sistemas de SI/TI.",s:["11/12/2019","15/04/2026","10/06/2026"]},
+{id:"u1-12",u:1,l:3,q:"Linear (pyme de materiales eléctricos, sin área de sistemas, casa central y depósito cercano; estrategia: mejorar la toma de pedidos y el despacho con menos errores). Proponé ubicación del área de SI, estrategia de SI, una aplicación y su cuadrante, beneficio genérico y tipo de inversión.",h:"Detallá cómo la aplicación resuelve la estrategia. Justificá incluso lo que no te piden explícitamente.",s:["08/08/2012","19/06/2013","03/07/2014","09/12/2015","12/10/2016"]},
+
+/* ===== UNIDAD 2 ===== */
+{id:"u2-01",u:2,l:1,q:"¿Cuál es la diferencia principal entre la provisión de SW y la adquisición de HW? ¿Qué se decide en cada una y en qué orden?",h:"Pensá en el enfoque (interno o externo), la fuente y el momento en que se define el esquema de conversión: ¿antes o después de elegir la fuente?",s:["05/12/2012","05/03/2014","24/06/2015","12/07/2017","09/09/2026"]},
+{id:"u2-02",u:2,l:1,q:"¿Cómo se relacionan el reclutamiento y la selección? ¿En qué instancias interviene el gerente o jefe del área?",h:"Uno atrae candidatos y el otro elige entre ellos. ¿Quién conoce mejor lo que exige el cargo?",s:["18/12/2013","24/06/2015","15/02/2017","02/10/2024"]},
+{id:"u2-03",u:2,l:1,q:"Diferenciá mercado laboral y mercado de RRHH. Si el escenario dice «cuesta conseguir candidatos con experiencia para los cargos gerenciales», ¿de cuál habla y por qué?",h:"Fijate quién ofrece y quién demanda en cada mercado, y cómo uno es el espejo del otro.",s:["05/12/2012","12/07/2017"]},
+{id:"u2-04",u:2,l:1,q:"Grados de libertad para elegir paquetes (libertad total, intercambio de datos, lista, normas fijas): concepto y riesgo principal de cada uno.",h:"Ordenalos de máxima autonomía de las áreas usuarias a máxima centralización. ¿Qué se gana y qué se arriesga en cada extremo?",s:["19/02/2013","19/02/2014","05/03/2014","04/03/2020","31/07/2024"]},
+{id:"u2-05",u:2,l:2,q:"Diferenciá «paquete estándar» de «solución de un fabricante adaptada a medida» y recorré el diagrama de flujo de Robson (el que empieza con «¿sistema común?») para llegar a cada fuente.",h:"Probalo con dos ejemplos: un sistema común y una aplicación de impacto estratégico. ¿Adónde te lleva el diagrama en cada caso?",s:["08/08/2012","13/11/2013","10/12/2014","08/04/2015","04/03/2020","30/08/2023","31/07/2024"]},
+{id:"u2-06",u:2,l:2,q:"Outsourcing: ¿qué tipos hay (tiempo compartido, agencia de servicios, management completo)? Dá un ejemplo de cada uno y los aspectos que la empresa debe analizar antes de tercerizar.",h:"Distinguilos por cuánto del servicio cede la organización. Un SaaS, ¿en cuál entra?",s:["11/07/2012","13/11/2013","19/02/2014","12/12/2018","04/06/2024"]},
+{id:"u2-07",u:2,l:2,q:"Completá el cuadro: criterio (disponibilidad, escalabilidad, requerimiento de HW) → frase del escenario que lo origina → parámetro cualitativo o cuantitativo. ¿Qué errores son comunes al separar criterio de parámetro?",h:"El criterio es algo que la fuente tiene que cumplir; el parámetro es de la solución. Un resultado que depende de otros factores (ej. «reducir tiempos un 35%») no es parámetro de la solución.",s:["06/12/2017","11/12/2019","29/07/2020","17/02/2021","13/11/2024","15/04/2026","10/06/2026"]},
+{id:"u2-08",u:2,l:2,q:"Redactá una política de reclutamiento sobre los medios para el cargo de Supervisor de Sistemas de una empresa de cable. ¿Por qué no hay que confundir medio con fuente de reclutamiento?",h:"La fuente es interna, externa o mixta; el medio es el canal por el que llegás a los candidatos. Una política guía decisiones, no es una acción puntual.",s:["08/08/2012","19/06/2013","09/12/2015","13/07/2016","16/04/2025"]},
+{id:"u2-09",u:2,l:3,q:"Fotter (e-commerce de ropa que también guarda stock de otras tiendas) evaluó 3 WMS: uno carísimo pensado para depósitos enormes, otro con una adaptación muy lenta y uno pensado para e-commerce que solo hubo que traducir y adaptar. Tipificá todas las fuentes, la estrategia genérica, los criterios usados y cómo cubrirías las discrepancias.",h:"Clasificá primero la aplicación en la cartera: de ahí sale la estrategia genérica. Para las discrepancias, usá el plano de discrepancia.",s:["03/08/2016","06/09/2017","04/03/2020","26/02/2025"]},
+{id:"u2-10",u:2,l:3,q:"Hospital Italiano cambia su correo (desarrollo propio → Exchange → Google Apps): prueba piloto, plan de migrar en fases y al final migración de golpe en una semana. ¿Qué enfoque de conversión se ve y por qué? ¿Fue exitoso el proceso de provisión?",h:"Evaluá contra los criterios que la propia organización priorizó (costo, especificidad). ¿Hizo falta un segundo proceso de provisión?",s:["11/12/2019","13/12/2023"]},
+{id:"u2-11",u:2,l:3,q:"Illusion Studios compró todo el HW a Dell/Intel sin comparar otros proveedores y usa ToonBoom y Autodesk en todas las estaciones. ¿Qué grado de libertad aplicó con HW y SW y qué estrategia genérica sigue?",h:"Decir «tienen relación exclusiva con Dell» no justifica: es consecuencia de la política elegida. ¿Qué necesita el proceso de producción para integrarse y rendir? Nombrá también las ventajas de esa estrategia para el caso.",s:["19/02/2013","05/03/2014","03/08/2022","04/10/2023"]},
+{id:"u2-12",u:2,l:3,q:"Un aviso de reclutamiento pide «gerente de redes con título de ingeniero y disponibilidad para viajar», sin fecha límite ni distinción entre requisitos excluyentes y deseables. Criticalo, decí cuánta gente creés que se presentaría y proponé el aviso corregido.",h:"Revisá aspectos intrínsecos, extrínsecos, requisitos excluyentes y aspectos formales. ¿Qué pasa con la cantidad y la calidad de postulantes cuando los excluyentes no están claros?",s:["13/11/2013","10/07/2014","03/08/2016"]},
+
+/* ===== UNIDAD 3 ===== */
+{id:"u3-01",u:3,l:1,q:"¿Qué es un equipo efectivo de trabajo? ¿En qué se diferencia de un grupo de trabajo y cómo evaluarías si un equipo es efectivo?",h:"Pensá cómo se reparten las responsabilidades y cómo se toman las decisiones en uno y en otro.",s:["05/12/2012","18/12/2013","03/07/2014","19/11/2014","05/08/2015","04/05/2016","15/02/2017","06/12/2017","27/02/2019"]},
+{id:"u3-02",u:3,l:1,q:"Hacé un cuadro comparativo de los modelos de diseño de cargos: clasicista, humanista y contingencial.",h:"Compará por énfasis, supuesto sobre la persona, relación con el entorno y qué tan cambiante es el cargo.",s:["19/11/2014","05/08/2015","30/07/2025"]},
+{id:"u3-03",u:3,l:1,q:"¿Qué es la carga de trabajo y cuáles son los tipos de comportamiento de la carga (tendencia, cíclico, estacional, estacionario)? ¿Cómo reconocés cada uno en un gráfico?",h:"Dibujá una curva de cada uno: ¿sube sostenido, oscila en ciclos, se repite en las mismas épocas, o se mantiene estable?",s:["19/11/2014","05/08/2015","04/05/2016","15/02/2017","06/12/2017","04/03/2020","31/07/2024"]},
+{id:"u3-04",u:3,l:1,q:"¿Qué es una Unidad de Predicción Natural (UPN)? ¿Por qué conviene usarla y cómo la elegís en un escenario?",h:"Buscá la entidad del negocio cuyo crecimiento hace crecer la carga del sistema. Se nombra la entidad («pólizas»), no «cantidad de pólizas».",s:["13/07/2016","11/12/2019","29/07/2020","04/06/2024","31/07/2024","10/06/2026"]},
+{id:"u3-05",u:3,l:2,q:"Cuadro de variables. Para cada una: qué magnitud representa, si es interna o externa según el administrador del sistema, y en qué tipo de sistema es característica (batch, transaccional, interactivo): factor de utilización de CPU, tiempo de reflexión del usuario, timearound y productividad.",h:"Magnitud = qué cosa mide (utilización de recursos, consumo de tiempo…). ¿Quién genera la variable: el sistema o el usuario?",s:["26/02/2020","08/06/2022","26/02/2025","30/07/2025","04/03/2026","05/08/2026","09/09/2026","20/10/2026"]},
+{id:"u3-06",u:3,l:2,q:"Medias móviles: ¿para qué sirven y en qué tipo de carga se usan? Calculá enero: los clientes del sitio en los últimos 6 meses fueron 98.000; 101.000; 99.500; 100.500; 102.000 y 100.000, y cada cliente hace 12 transacciones.",h:"Control: el promedio da unos 100.167 clientes, o sea unas 1.202.000 transacciones. Después explicá para qué te sirve ese número.",s:["02/03/2016","01/03/2017","06/09/2017","04/03/2020","31/07/2024"]},
+{id:"u3-07",u:3,l:2,q:"Para cada comportamiento de la carga (tendencia, cíclico, estacional, estacionario), ¿qué técnica de predicción usarías (medias móviles, suavizado exponencial, regresión lineal…) y por qué?",h:"Preguntate si el patrón se repite o si crece, y cuánto peso querés darle a los datos recientes frente a los viejos.",s:["02/03/2016","01/03/2017","06/09/2017","11/12/2019","04/03/2020","29/07/2020","26/02/2025","15/04/2026"]},
+{id:"u3-08",u:3,l:2,q:"Un técnico de redes pasa a jefe de mantenimiento y ayuda a usuarios (asciende y cambia de área). ¿Qué tipo de movimiento de personal es y por qué? Proponé 2 medidas de enriquecimiento horizontal y 2 de enriquecimiento vertical.",h:"Las medidas tienen que ampliar sus funciones actuales apuntando al cargo al que aspira. Horizontal suma variedad; vertical suma responsabilidad.",s:["05/03/2014","03/07/2014","02/03/2016","01/03/2017","09/06/2021"]},
+{id:"u3-09",u:3,l:3,q:"Reparador de PC (repara y actualiza equipos, lleva el inventario de fallas, compra insumos y herramientas). ¿Cuál es el objetivo de la socialización para este cargo y qué métodos propondrías?",h:"¿Qué necesita conocer el recién llegado de la organización y qué del puesto? Justificá cada método con las tareas del cargo.",s:["24/06/2015","29/07/2020"]},
+{id:"u3-10",u:3,l:3,q:"Fotter: el depósito tiene 40.000 artículos y se estima que crecen entre 1% y 2,5% por mes. Identificá la UPN principal, el comportamiento de la carga, la técnica de predicción y cómo calcularías el valor del mes siguiente con medias móviles.",h:"Justificá la UPN (en una mesa lo marcaron incompleto por no justificarla). Un crecimiento sostenido mes a mes, ¿qué comportamiento es?",s:["06/09/2017","04/03/2020","26/02/2025"]},
+{id:"u3-11",u:3,l:3,q:"Hospital Italiano: ¿qué variables medirías para definir el ancho de banda necesario para el correo y con qué ecuación lo calcularías?",h:"Pensá en tamaño promedio del mail, tiempo de envío, usuarios concurrentes y tasa de simultaneidad. Primero ancho de banda por usuario, después total.",s:["11/12/2019","13/12/2023"]},
+{id:"u3-12",u:3,l:3,q:"Sos gerente de sistemas de Exactian, el SaaS que usa Gestión Compartida para gestionar contratistas. ¿En qué momentos y con qué frecuencia harías planificación de la capacidad? Justificalo con el comportamiento de la carga.",h:"Sin comportamiento de la carga no hay frecuencia justificable. Elegí una UPN (contratistas, clientes), deducí su patrón y dá una frecuencia concreta.",s:["13/07/2016","17/02/2021","16/04/2025","10/07/2025"]},
+
+/* ===== UNIDAD 4 ===== */
+{id:"u4-01",u:4,l:1,q:"Completá: exigencias del cargo − capacidades del empleado = ____. ¿Qué niveles tiene el inventario de necesidades de entrenamiento y a cuál corresponde esa diferencia?",h:"Son tres niveles: uno mira la organización, otro a las personas y otro las operaciones y tareas del cargo.",s:["Mesa Paladini","06/12/2017","08/09/2021","28/02/2024","04/03/2026","09/09/2026"]},
+{id:"u4-02",u:4,l:1,q:"Indicadores de necesidades de entrenamiento a priori y a posteriori: ¿en qué se diferencian? Dá dos de cada uno y explicá por qué un indicador no es lo mismo que una necesidad.",h:"Uno anticipa una necesidad que va a aparecer y el otro muestra un problema que ya ocurrió. «Falta de conocimiento sobre X» es un indicador; «instrucción sobre X» es la necesidad.",s:["19/06/2013","10/12/2014","09/12/2015","08/06/2022","04/10/2023","28/02/2024","13/11/2024"]},
+{id:"u4-03",u:4,l:1,q:"Programa de entrenamiento: ¿qué preguntas tiene que responder la programación (las «8 preguntas») y qué pasa si falta alguna?",h:"Son del tipo qué, quién, cuándo, cuánto, dónde, cómo, para qué. Ojo: hay dos «quién».",s:["Mesa Paladini","11/07/2012","19/02/2014","12/07/2017","11/12/2019"]},
+{id:"u4-04",u:4,l:1,q:"Nombrá los 4 aspectos del subsistema de Mantenimiento de RRHH y dá un concepto breve de cada uno. ¿Es correcto decir que su objetivo es solo establecer un esquema de compensaciones?",h:"Pensá en relaciones con empleados y sindicatos, condiciones de trabajo, remuneración y beneficios, y lo que define hacia dónde puede crecer una persona.",s:["01/11/2012","20/10/2026"]},
+{id:"u4-05",u:4,l:2,q:"Beneficios sociales: definición, sus dos principios y su clasificación. Clasificá «estacionamiento para el empleado» y decí qué esperás del empleado a cambio.",h:"Los principios son responsabilidad mutua y retorno de la inversión. Clasificá por cada eje por separado: monetario o no, obligatorio o voluntario, y según su objetivo.",s:["19/06/2013","24/06/2015","02/08/2017","06/12/2017","27/02/2019","09/11/2022","13/12/2023","02/10/2024"]},
+{id:"u4-06",u:4,l:2,q:"Diferenciá salario nominal, salario real, incremento salarial y aumento salarial, y salario bruto de neto. ¿Qué tres principios se derivan de la definición jurídica de las compensaciones?",h:"Salario real tiene que ver con el poder adquisitivo. Los principios: uno impide que el salario baje, otro iguala tareas iguales, otro admite formas de pago distintas al efectivo.",s:["12/12/2018","13/12/2023","30/07/2025"]},
+{id:"u4-07",u:4,l:2,q:"Remuneración variable: ¿qué es y cómo se relaciona con el umbral de desempeño? Proponé dos para un programador web, una de ellas tipo bono.",h:"Se cobra solo si se alcanzan metas. Un bono se otorga a todos los que cumplen una tarea específica.",s:["09/05/2012","01/11/2012","02/08/2017","06/12/2017"]},
+{id:"u4-08",u:4,l:2,q:"Plan de carrera: ¿qué es, qué movimientos de personal implica y qué repercusión negativa puede tener para la organización?",h:"Pensalo como una concatenación de cargos. Mirá desde la organización, no desde el empleado: ¿qué pierde si no puede ofrecer carrera?",s:["04/12/2013","12/07/2017","09/11/2022"]},
+{id:"u4-09",u:4,l:3,q:"Se incorpora un administrador de redes y el programa de entrenamiento tiene dos módulos incompletos (introducción a la organización; introducción al puesto y redes). ¿Qué elementos faltan y cómo los completarías? Redactá 2 políticas de desarrollo para el cargo.",h:"Contestá en cada módulo las preguntas de programación que falten: dónde, cuándo, cuánto tiempo, quién enseña, cómo y cómo se evalúa.",s:["11/07/2012","19/02/2014","12/07/2017"]},
+{id:"u4-10",u:4,l:3,q:"Illusion Studios incorpora un Director de Soporte Técnico. Redactá 2 indicadores a priori de entrenamiento para su socialización inicial.",h:"Redactá indicadores, no necesidades. Pensá qué no conoce todavía de las particularidades de producir películas.",s:["04/10/2023"]},
+{id:"u4-11",u:4,l:3,q:"StyleStore lanza su e-commerce con VTEX y el probador MagicMirror. Proponé necesidades de entrenamiento por cargo e indicá el nivel del inventario. ¿Desarrollás personal de ventas o de SI/TI?",h:"Definí primero a quién estás desarrollando. Cuando la consigna dice «necesidades», piden los indicadores a priori y a posteriori.",s:["20/12/2023","28/02/2024"]},
+{id:"u4-12",u:4,l:3,q:"Una distribuidora de bebidas con sucursales en el Mercosur quiere ganar competitividad con su capital humano y atraer gerentes que hoy le cuesta conseguir. Diseñá el esquema de compensaciones y el plan de carrera que usarías.",h:"La empresa necesita ser atractiva en el mercado laboral. ¿Qué componentes tiene la remuneración total y cuál usarías para atraer y cuál para retener?",s:["12/07/2017","30/07/2020"]},
+
+/* ===== UNIDAD 5 ===== */
+{id:"u5-01",u:5,l:1,q:"¿Qué es un estándar de desempeño, para qué sirve y qué tipos hay? ¿Qué es el umbral de desempeño y en qué se diferencia?",h:"En la facu: con 60% aprobás y con 75% promocionás. ¿Cuál de los dos es el estándar y cuál el umbral?",s:["09/05/2012","08/08/2012","16/10/2012","19/06/2013","09/12/2015","13/07/2016","16/04/2025","04/03/2026"]},
+{id:"u5-02",u:5,l:1,q:"Describí las 4 etapas del proceso de control de RRHH. ¿Qué otros aspectos tiene el subsistema de seguimiento además del proceso de control?",h:"El proceso de control es solo uno de los aspectos. Pensá en cómo se evalúa a las personas, qué se audita de la función de RRHH y qué políticas lo guían.",s:["01/11/2012","04/12/2013","30/07/2025","04/03/2026","05/08/2026","09/09/2026"]},
+{id:"u5-03",u:5,l:1,q:"¿Qué es un monitor y qué características tiene? ¿De qué tipo es top, qué componentes sigue y qué datos muestra? ¿En qué otros subsistemas usarías un monitor?",h:"Pensá qué mira (procesador, memoria, procesos) y en qué otros subsistemas te sirve medir el rendimiento real.",s:["16/10/2012","19/11/2014","05/08/2015","30/08/2023","28/02/2024"]},
+{id:"u5-04",u:5,l:1,q:"Ley de Amdahl: enunciala, decí para qué la usarías como administrador de recursos y qué tipo de técnica de evaluación es.",h:"A = 1 / (1 - f + f/k), con f la fracción del tiempo en que se usa el componente y k cuántas veces lo mejorás. ¿Qué decisión te ayuda a justificar?",s:["16/10/2012","19/02/2013","05/03/2014","06/12/2017","27/02/2019"]},
+{id:"u5-05",u:5,l:2,q:"Una placa de video se usa el 87% del tiempo (f = 0,87) y la mejorás al doble (k = 2). Calculá la aceleración global con A = 1 / (1 - f + f/k). Si el programa tardaba 32 s, ¿cuánto tarda ahora?",h:"Control: A ≈ 1,77 y el programa baja a ≈ 18,08 s. Verificá que 32 / 18,08 te da la misma aceleración.",s:["08/08/2012","06/02/2013","10/12/2014","24/06/2015","09/12/2015"]},
+{id:"u5-06",u:5,l:2,q:"Un programa tarda 84 s. Con la memoria MA tarda 45 s (cuesta $400) y con la MB 75 s (cuesta $250). Calculá la aceleración de cada una y decidí cuál comprarías.",h:"Control: MA ≈ 1,87 y MB ≈ 1,12. Justificá comparando cuánto ganás por cada peso invertido.",s:["10/12/2014"]},
+{id:"u5-07",u:5,l:2,q:"¿Con qué herramienta o comando de Linux medirías: carga del sistema, usuarios conectados, cantidad de procesos, uso de CPU en modo usuario y memoria libre? ¿Qué tipo de herramienta es cada una?",h:"Algunas dan un panorama general (monitor) y otras un solo dato puntual. Repasá los comandos del laboratorio.",s:["08/08/2012","03/07/2014","24/06/2015","09/12/2015","09/06/2021","02/10/2024"]},
+{id:"u5-08",u:5,l:2,q:"Salida de top: Mem 1.980.080k total y 1.804.012k usada; load average 1,28 · 1,07 · 0,70; CPU 34,4% us, 12,5% sy, 51,9% id. Respondé: memoria física total, porcentaje en uso, utilización del procesador, carga media a 15 minutos y si la carga sube o baja.",h:"Control: ≈ 91% de memoria en uso; CPU ocupada ≈ 48% (100 − idle); la carga a 15 min es 0,70 y viene subiendo porque el valor de 1 min es el más alto.",s:["16/10/2012"]},
+{id:"u5-09",u:5,l:3,q:"Reparador de PC (repara equipos, lleva inventario de insumos y hace compras). Desarrollá las 3 primeras etapas del proceso de control con los métodos y herramientas de cada una, y un estándar de cada tipo.",h:"Si proponés escalas gráficas, tenés que poder armar un ejemplo concreto aplicado a tu estándar. La comparación todavía no incluye la acción correctiva.",s:["01/11/2012","19/02/2013","24/06/2015","03/08/2022"]},
+{id:"u5-10",u:5,l:3,q:"Un empleado interpretó mal cómo armar el informe de inventario de fallas. ¿Qué es la discrepancia del rol, entre qué y qué ocurre, y qué medida correctiva proponés?",h:"Ubicá el caso en el plano de discrepancia. Si es por conocimiento, capacitación; si es por recursos, asegurar antes lo necesario. Sumá un material de apoyo.",s:["06/02/2013","31/07/2013","05/03/2014","08/04/2015","24/06/2015","19/02/2020","03/08/2022"]},
+{id:"u5-11",u:5,l:3,q:"Para un Gerente de Sistemas te dan 4 estándares: responder al 80% de las áreas usuarias cuando lo necesiten; implementar 2 medidas correctivas por día en aplicaciones en desarrollo; formular 2 proyectos de mejora por bimestre; implementar la red solicitada en no más de 2 semanas. ¿Cuáles no se adecuan al cargo? Clasificá los adecuados.",h:"Compará cada estándar con las tareas que la descripción del cargo le asigna al gerente. ¿Alguno corresponde más a un puesto operativo?",s:["16/10/2012"]},
+{id:"u5-12",u:5,l:3,q:"Cargo de Representante ante Outsourcing: redactá una política para la definición de sus estándares de desempeño y dos estándares de tipos distintos.",h:"La política dice en qué se basa la definición (funciones del cargo, objetivos vigentes); no es el estándar en sí.",s:["06/12/2017","27/02/2019","09/09/2026"]},
+
+/* ===== UNIDAD 6 ===== */
+{id:"u6-01",u:6,l:1,q:"¿Cuándo se dice que el management de los SI/TI funciona de modo «seguro»? Explicá los tres aspectos con un ejemplo de cada uno.",h:"Los tres se superponen. Tomá una misma situación (por ejemplo, los datos de clientes) y mirala desde lo técnico, lo ético y lo legal.",s:["08/08/2012","16/10/2012","19/06/2013","19/11/2014","24/06/2015","05/08/2015","09/12/2015","03/08/2016","28/02/2024","02/10/2024"]},
+{id:"u6-02",u:6,l:1,q:"¿Qué es una pérdida de seguridad y qué tres aspectos pueden verse afectados?",h:"Pensá en un sistema que deja de brindar el servicio para el que fue destinado. Los tres aspectos son propiedades de la información.",s:["06/12/2017","27/02/2019"]},
+{id:"u6-03",u:6,l:1,q:"Etapas del management de riesgos, con nombre y apellido: qué se hace y qué producto sale de cada una. ¿Qué es el riesgo?",h:"La primera etapa se descompone en vulnerabilidad, amenaza, riesgo y consecuencia. Las estrategias y contramedidas aparecen más adelante.",s:["04/12/2013","12/12/2018","13/11/2024","04/03/2026","05/08/2026","09/09/2026"]},
+{id:"u6-04",u:6,l:1,q:"Control interno informático y auditoría informática: ¿en qué se diferencian (a quién responden, cuándo actúan y qué revisan)?",h:"Pensá quién ejecuta los controles todos los días y quién revisa que esos controles funcionen.",s:["11/12/2019","19/02/2020","31/07/2024","04/03/2026","09/09/2026"]},
+{id:"u6-05",u:6,l:2,q:"Políticas de seguridad: definición y tipos (prohibitiva y permisiva), con un ejemplo de cada una. ¿En qué línea de defensa están y en qué modelo de explotación las ubicás?",h:"Mirá el punto de partida: ¿todo está permitido salvo lo prohibido, o todo está prohibido salvo lo permitido? Una política guía decisiones: ¿qué modelo encaja con eso?",s:["09/05/2012","08/08/2012","04/12/2013","09/12/2015","06/09/2017","11/12/2019","04/03/2020","31/07/2024"]},
+{id:"u6-06",u:6,l:2,q:"Líneas de defensa: ¿cuáles son y qué herramienta del laboratorio usarías en cada una? Para SSH: ¿qué línea de defensa es, qué activo resguarda y de qué amenazas?",h:"Ubicá cada herramienta según lo que hace: impedir, detectar o recuperar. iptables, por ejemplo, ¿filtra por hardware o por software?",s:["04/12/2013","18/12/2013","12/12/2018","26/02/2020","04/03/2020","29/07/2020","05/08/2026"]},
+{id:"u6-07",u:6,l:2,q:"Grado de tolerancia a la interrupción (Lardent): crítico, vital, sensible y no crítico. Definí cada uno y asociá el esquema de reserva que corresponde (hot site, warm site, cold site).",h:"¿Se puede hacer el proceso a mano? ¿Por cuánto tiempo? A menos tolerancia, más rápido tiene que volver el sistema y más caro es el esquema.",s:["01/11/2012","19/02/2013","05/03/2014","24/06/2015","09/02/2022","03/08/2022","04/10/2023","21/02/2024","06/11/2024"]},
+{id:"u6-08",u:6,l:2,q:"Pruebas de auditoría: diferenciá pruebas de cumplimiento y sustantivas, y explicá qué es la evidencia. ¿Qué tipo de prueba es verificar que un empleado realmente hace las tareas de su cargo?",h:"Unas verifican si los controles se ajustan a las políticas y procedimientos; las otras, la validez de los datos y resultados.",s:["06/02/2013","31/07/2013","18/12/2013","29/07/2020","30/08/2023","26/02/2025"]},
+{id:"u6-09",u:6,l:3,q:"Telefónica sufre un ciberataque: un malware entra por un adjunto de un remitente desconocido, se propaga por la red aprovechando una vulnerabilidad de Windows y apagan las PC. Desarrollá las etapas 1, 2 y 3 del management de riesgos y proponé una herramienta del laboratorio que sirva en Windows.",h:"Etapa 2: ítems de pérdida potencial y su costo; equilibrio entre costo de la falla y costo de la medida. Etapa 3: estrategias y contramedidas.",s:["12/12/2018"]},
+{id:"u6-10",u:6,l:3,q:"Una plataforma de bitcoins sufre un ataque y deja a los usuarios sin acceso a sus cuentas; el valor cae. Analizalo desde el management seguro, tipificá la amenaza (accidental o deliberada, física o lógica), definí la vulnerabilidad y las consecuencias primarias y secundarias.",h:"Separá lo que le pasa de inmediato al activo de los efectos que vienen después en cadena.",s:["19/11/2014","05/08/2015","03/08/2016","02/10/2024"]},
+{id:"u6-11",u:6,l:3,q:"La Caja S.A. (aseguradora) gestiona pólizas en su sistema. Identificá el activo principal y desarrollá la identificación del riesgo: vulnerabilidad, amenaza, un riesgo bien redactado y su consecuencia.",h:"Un riesgo bien redactado junta activo + vulnerabilidad + amenaza. Justificá por qué ese activo es el principal y, si podés, estimá una probabilidad.",s:["04/12/2013","10/07/2014","08/04/2015","11/12/2024"]},
+{id:"u6-12",u:6,l:3,q:"Hospital Italiano (correo y herramientas colaborativas en la nube): ¿cómo se clasifica por tolerancia a la interrupción? ¿Qué diferencia hay entre estrategias de seguridad y contramedidas, y en qué etapa se aplican? Escribí 2 políticas de seguridad para el escenario.",h:"¿Se puede trabajar un tiempo por teléfono y en papel? Las estrategias buscan equilibrar costos; las contramedidas son acciones concretas.",s:["11/12/2019","13/12/2023"]}
+];
+var ANSWERS={"u1-01": "La **estrategia de SI** define QUÉ necesita la empresa: las necesidades de información y de aplicaciones que surgen de la estrategia del negocio. Es la **demanda**.\nLa **estrategia de TI** define CÓMO se satisfacen esas necesidades: qué tecnología se usa, cómo se desarrollan o adquieren las aplicaciones y cómo se gestionan los recursos tecnológicos y humanos. Es la **oferta**.\nEl orden es negocio → SI → TI, porque el plan de SI/TI se hace desde una perspectiva de negocio, no tecnológica.\nConsecuencias de armarlo al revés (partir de una tecnología de moda):\n- Se compran soluciones que no responden a ninguna necesidad real: inversión sin beneficio.\n- Los sistemas quedan desalineados de la estrategia organizacional, aislados y difíciles de integrar.\n- La tecnología obliga a hacer las cosas de otra manera: quizá más eficiente, pero menos efectiva.\n- Se pierde el control de los costos y aumenta el riesgo.\nEjemplo: comprar un ERP porque lo usa la competencia, sin saber qué información necesita cada área.", "u1-02": "El sistema socio-técnico tiene tres subsistemas:\n- **Técnico o de tareas**: flujo de trabajo, tecnología, roles que exige la tarea.\n- **Gerencial o administrativo**: estructura, políticas, procedimientos, recompensas y castigos, forma de decidir. Busca optimizar la relación entre los otros dos.\n- **Social o humano**: cultura, valores, normas, organización informal, motivación y actitudes.\nNinguno se analiza aislado: un cambio en uno repercute en los otros.\nInteracción técnico ↔ social:\n- Técnico → social: la tecnología determina las características de las personas que se necesitan (conocimientos, habilidades) y limita y adapta el desempeño de las tareas.\n- Social → técnico: el sistema técnico queda condicionado por la capacidad de las personas para negociar las tareas y por las relaciones que se establecen en el trabajo.\nEjemplo: implantar un ERP exige personal capacitado en él (técnico → social); si los usuarios lo resisten o no saben usarlo, la herramienta no rinde (social → técnico).\nOtra: gerencial → social, la gerencia aumenta la participación de las personas en las decisiones para generar una cultura de colaboración.", "u1-03": "El entorno externo de los SI/TI es uno de los inputs del proceso de alineación, junto con el entorno empresarial externo, el entorno interno, los recursos de sistemas e información y las ventajas y recursos de SI/TI.\nLa organización tiene que entender dos aspectos:\n- **Las nuevas tecnologías**: conocer las fuentes de nuevas tecnologías y los productos disponibles permite detectar oportunidades de desarrollar sistemas que respondan a las necesidades del negocio. Además de beneficios, toda tecnología nueva trae riesgo y una curva de aprendizaje.\n- **La utilización de la tecnología**: saber cómo usan las TI otros en la misma industria, con qué objetivo y con qué resultados. Conocer cómo se usan en otras industrias también da buenas ideas para trasplantar.", "u1-04": "En la cadena de valor todas las actividades, básicas y de soporte, generan y necesitan información. El SI forma parte de la infraestructura de la empresa (actividad de soporte), por eso interactúa con todas.\n- **SI básico**: maneja información que, aunque la generen o usen actividades concretas, no pertenece a ninguna en particular sino a la empresa en su conjunto. Coordina actividades básicas entre sí, básicas con soporte y de soporte entre sí. Ej.: sistema de gestión integrado.\n- **Sistema circunscripto**: procesa volúmenes importantes de información con un detalle que solo necesita una actividad concreta. Se planifica, diseña, financia y usa desde la perspectiva de esa actividad y debe ser lo más independiente posible de la información de las demás (puede intercambiar, pero en volúmenes poco importantes). Ej.: sistema de gestión de producción o de abastecimiento.\nDiferencia clave: el alcance (toda la empresa o una actividad) y a quién pertenece la información.", "u1-05": "**Fase I: Presentación y compromiso del equipo**\n- Decidir hacer el plan, formar el Comité de SI/TI y el grupo base, identificar áreas de análisis y formar el equipo de trabajo definitivo.\n- Responsables: Comité y grupo base.\n- Salida: equipo constituido y proyecto presentado a la organización.\n**Fase II: Descripción de la situación actual (¿dónde estoy?)**\n- Describir el negocio (funciones y procesos por área) y los sistemas existentes (datos y procesos), y criticarlos desde lo técnico y desde el negocio.\n- Responsables: equipo de trabajo y departamentos involucrados.\n- Salida: informe de los sistemas existentes, validado.\n**Fase III: Elaboración del plan (¿a dónde quiero ir y cómo?)**\n- Documentar necesidades de información por función, con su importancia y urgencia, e integrarlas en la estructura del SI. Preparar propuestas alternativas y evaluar recursos.\n- Propone el personal de SI, aprueba el Comité.\n- Salida: plan de SI/TI aprobado, es decir, un conjunto de acciones de SI/TI.\n**Fase IV: Programación de actividades**\n- Lista de proyectos, asignación de recursos (tiempo, personas, equipos), calendario del primer año, inclusión en el presupuesto, plan de evaluación y revisión.\n- Aprueba el Comité.\n- Salida: proyectos calendarizados y presupuestados.", "u1-06": "Relación cartera ↔ estrategia genérica (Parsons):\n- **Estratégicas → planificación centralizada**: la estrategia de SI/TI se integra a la corporativa desde la alta dirección; gestión de la demanda guiada por el negocio. Compromiso del comité: alto.\n- **Alto potencial → hilo conductor o mercado libre**: estado del arte, se acepta perder inversión; ambas son arriesgadas pero innovan. La alta dirección define, pero no se involucra a fondo.\n- **Clave para las operaciones → monopolio**: un único proveedor, gestión de la oferta, reduce riesgos, da integración y calidad a largo plazo. Planteo centralizado y controlador.\n- **De apoyo → recurso escaso** (presupuesto previo, justificación financiera, rentabilidad) o mercado libre si el usuario usa fondos propios. Compromiso: bajo.\n- **Mal necesario**: los SI/TI solo para requisitos legales o donde no hay alternativa (ej. sistemas que pierden valor pero se mantienen). Compromiso: bajo; criterio principal: costo.\nPor qué no sirve cualquiera: cada cuadrante tiene distinto valor y riesgo. Aplicar recurso escaso a una estratégica hace perder la oportunidad de negocio; hilo conductor en una de apoyo derrocha recursos. Primero se clasifica en la cartera y de ahí sale la estrategia.", "u1-07": "**Beneficio genérico**: qué le aporta el sistema a la organización y a qué nivel apunta.\n- Eficiencia (hacer bien las cosas, bajar costos) → nivel operativo.\n- Eficacia o efectividad (hacer lo correcto, mejor información para gestionar) → nivel táctico.\n- Ventaja competitiva → nivel estratégico.\nAdemás puede ser tangible o intangible, directo o indirecto.\n**Tipo de inversión**: cómo se justifica el gasto.\n- Según el impacto: de valor operacional (productividad, ganancia a corto plazo) o de valor estratégico (aumentar ingresos a largo plazo, difícil de cuantificar).\n- Según la necesidad: de umbral (obligatoria para operar en la industria) o de infraestructura (mediano plazo, crea capacidad instalada y estructura, sin beneficio directo).\nEjemplo, gestión de pedidos para una pyme:\n- Beneficio: eficiencia a nivel operativo (menos errores y tiempo en pedidos y despacho).\n- Inversión: de valor operacional (mejora el proceso de transacción) y de infraestructura (da estructura para integrar la información de casa central y depósito).", "u1-08": "En la Fase III (elaboración del plan) cada grupo cumple un rol:\n- **Equipo de trabajo y departamentos involucrados**: documentan las necesidades de información por área, función y proceso, con su importancia y urgencia, y las integran.\n- **Comité de SI/TI**: valida la estructura del SI que surge, después de las reuniones departamentales.\n- **Equipo de trabajo**: elabora el informe de la estructura del SI necesario.\n- **Personal técnico de SI**: formula las propuestas alternativas y evalúa los recursos necesarios. Es decir, son los de SI/TI quienes determinan el costo de cada alternativa y deben demostrar su beneficio.\n- **Personal de SI** elabora el plan definitivo y el **Comité de SI/TI** lo aprueba, eligiendo la alternativa más conveniente.\nResultado: un conjunto de acciones de SI/TI.", "u1-09": "**Comité de SI/TI** (responsabilidad última: aprueba el plan y fija prioridades):\n- Máximo responsable de la empresa (director general).\n- Director de Administración y Finanzas.\n- Director del área de Producción de películas. Aunque el texto no lo nombre, es la actividad principal: si falta, desaprobás.\n- Responsable de IT.\n**Grupo base** (facilita negociaciones, asegura consistencia, supervisa al equipo):\n- Responsable de IT, como director de SI/TI y director operativo del proyecto.\n- Consultores externos de Dell e Intel (la líder de proyecto de Intel).\n**Equipo de trabajo** (trabajo operativo):\n- Dirigido por el responsable de IT.\n- Personal de sistemas asignado y usuarios clave de producción (animación, renderizado) y de administración.\nJustificación: el comité lo integran las gerencias porque deciden prioridades y recursos; los consultores externos van al grupo base porque así lo ubica el apunte.", "u1-10": "- **Cadena de valor**: sistema de información básico. Unifica sistemas aislados y su información pertenece a toda la universidad, no a una actividad; es parte de la infraestructura (actividad de soporte) y coordina todas las actividades.\n- **Cartera**: estratégica. Se liga directamente a la estrategia de mejorar la calidad de los servicios y a los factores críticos de éxito; pone a la universidad en una posición ventajosa.\n- **Estrategia genérica**: planificación centralizada. Corresponde a las aplicaciones estratégicas: decisión desde la alta dirección, integración total con la estrategia corporativa, permite grandes inversiones que afectan a varias aplicaciones.\n- **Beneficio genérico**: ventaja competitiva (nivel estratégico) y eficacia a nivel táctico, porque mejora la información para gestionar. En una mesa aceptaron ambos.\nLo que suelen sumar: enfoque de conversión en fases; tolerancia vital (o crítico bien justificado) y el esquema de reserva que corresponda.", "u1-11": "Esquema de Robson: necesidad empresarial → software de aplicación → software de sistemas (de base) → hardware.\n- **Necesidad empresarial**: disponibilidad total (7x24) de pólizas, impresión, correo e intercambio con AFIP, con una infraestructura que escale y simplifique los backups sin una actualización física costosa.\n- **Necesidad de aplicación**: que la generación de pólizas, la impresión y el correo (Zimbra) operen sin interrupciones y con respaldo simple.\n- **Software de sistemas de SI/TI**: virtualización VMware en cluster, más una herramienta P2V para migrar los servidores físicos a virtuales.\n- **Hardware**: servidores del datacenter consolidados como hosts del cluster, con almacenamiento compartido.\nJustificá cada ítem citando el texto: servidor de correo al tope, backups complejos, recomendación de MANAS TI.\nRelación con MANAS TI: outsourcing del tipo agencia de servicios (se le cede una tarea completa: la migración y la infraestructura).", "u1-12": "- **Ubicación del área de SI**: centralizada en la casa central. Allí ocurre casi toda la actividad, el depósito solo despacha y es una pyme sin área de sistemas.\n- **Estrategia de SI**: disponer de información integrada y actualizada de pedidos, stock y despachos entre casa central y depósito, para registrarlos sin errores y seguir su estado.\n- **Aplicación (TI)**: sistema de gestión de pedidos y despacho integrado con stock, accesible desde el depósito.\n- **Cartera**: clave para las operaciones. Agiliza la actividad principal (venta y despacho), integra datos y evita errores, pero no da una ventaja distintiva.\n- **Beneficio genérico**: eficiencia a nivel operativo (menos errores y tiempos).\n- **Inversión**: de valor operacional y de infraestructura.\n- **Desarrollo interno**: no conviene. Es una aplicación común, sin área de SI ni personal propio; Robson lleva a un paquete o una solución de fabricante, coherente con la estrategia de monopolio.", "u2-01": "- **Software**: hay un continuo de posibilidades entre lo interno y lo externo: desarrollo interno, por usuario, por personal contratado, sistema de fabricante adaptado (por personal interno, contratado o el fabricante), solución a medida de un fabricante ya lista, paquete estándar. Se decide el enfoque (interno o externo) y después la fuente.\n- **Hardware**: se adquiere siempre en forma externa, salvo el ensamblado de microcomputadoras. La decisión es la fuente o canal (consignatario del fabricante, revendedor de valor agregado, minorista) y la índole de la plataforma.\n- **Orden**: el SW guía al HW (necesidad empresarial → SW de aplicación → SW de base → HW). La índole de la plataforma se considera antes de adquirir.\n- **Conversión**: el enfoque de conversión se define antes de adquirir, al inicio de la selección, porque condiciona las demás opciones. Por eso es falso que se defina después de elegir la fuente.", "u2-02": "- **Reclutamiento**: procedimientos para atraer candidatos calificados. Funciona como un embudo: los requisitos obligatorios limitan a quién pasa, porque la selección es más minuciosa y cara.\n- **Selección**: elige entre los reclutados al más adecuado. Es un proceso de comparación (exigencias del cargo vs características del candidato) y de decisión.\n- **Relación**: el reclutamiento es la entrada de la selección y ambos parten del análisis y descripción del cargo. Si el reclutamiento falla (requisitos poco claros), la selección recibe demasiados candidatos o inadecuados.\nParticipación del gerente o jefe del área (línea):\n- Inicia el proceso con la solicitud de personal: el reclutamiento es función de staff que depende de una decisión de línea.\n- Aporta lo que exige el cargo.\n- Decide al final: el staff de selección solo recomienda; aceptar o rechazar es responsabilidad del área solicitante.", "u2-03": "- **Mercado laboral**: lo forman las ofertas de empleo de las organizaciones en un lugar y una época. Lo definen las empresas y sus vacantes.\n- **Mercado de RRHH**: lo forman las personas en condiciones de trabajar, empleadas o no (candidatos reales o potenciales).\n- Son espejos: cuando uno está en oferta, el otro está en demanda.\nLa frase describe al **mercado laboral** con oferta mayor que la demanda: hay más vacantes gerenciales que candidatos. En el espejo, el mercado de RRHH tiene oferta menor que la demanda. En la mesa del 12/07/17 la corrección fue: mercado laboral.\nConsecuencias para la empresa: más inversión en reclutamiento y beneficios, ofertas salariales más atractivas, criterios de selección más flexibles, énfasis en el reclutamiento interno y en capacitar.", "u2-04": "1. **Libertad total**: cada área elige el paquete que quiere. Ventaja: se ajusta bien a sus requerimientos. Riesgo: caos, costos de instalación, capacitación y soporte desconocidos, y pérdida de integración.\n2. **Intercambio de datos**: cada área elige, siempre que el paquete intercambie datos con los demás sistemas. Riesgo: integración limitada a interfaces.\n3. **Lista**: un área de normas arma una lista corta de paquetes aceptables y cada área elige de ahí. Riesgo: la lista puede no cubrir necesidades particulares.\n4. **Normas fijas**: el área de normas define el único paquete permitido (\"cualquier color, siempre que sea negro\"). Ventaja: integración y compatibilidad. Riesgo: no se ajusta a todas las áreas y hay dependencia del proveedor.\nLas dos primeras corresponden a áreas de sistemas descentralizadas, con mucha participación de usuarios; las dos últimas, a áreas centralizadas.", "u2-05": "- **Paquete estándar**: producto comercializado en forma masiva, igual para todos. Rápida disponibilidad, calidad conocida, menor costo, documentación y mantenimiento; pero el know-how queda en el fabricante y hay desajustes con las necesidades.\n- **Solución de un fabricante adaptada a medida**: sistema del fabricante que no se vende masivamente y se ajusta a la empresa. La adaptación la puede hacer personal interno, personal contratado o el propio fabricante.\nDiagrama de Robson (idea general, repasalo con el gráfico del apunte):\n- ¿Es un sistema común, genérico para la industria? Sí → paquete estándar.\n- No → ¿tiene impacto estratégico? Sí → desarrollo interno (propio o con personal contratado), porque da ventaja competitiva y conviene retener el conocimiento.\n- No es estratégico → sistema de un fabricante adaptado o solución a medida ya lista.\nEjemplo: en Rentas de Chubut la aplicación era estratégica pero la desarrolló una empresa externa, así que no era coherente con Robson.", "u2-06": "Outsourcing: transferir a un tercero la responsabilidad de un servicio de SI adaptado a la organización. Tipos según cuánto management se cede:\n- **Proveedor de tiempo compartido**: acceso a capacidad de procesamiento externa que se cobra por uso. Ej.: almacenamiento en la nube, alquiler de capacidad para cálculos pesados, recuperación ante desastres.\n- **Agencia de servicios**: se cede una tarea completa. Ej.: soporte técnico, desarrollo y mantenimiento de una aplicación, liquidación de haberes, un SaaS.\n- **Management completo de servicios**: se cede toda la gestión de SI a un tercero; los equipos pueden seguir en la empresa pero los administra el contratado, con contrato y posibilidad de resarcimiento. Ej.: gestión tributaria de una provincia.\nAspectos a analizar antes de tercerizar: capacidad del management, capacidad del personal, posición a largo plazo, costos convenientes y grado de generalidad de los requerimientos. Principio: retener el control de las actividades esenciales.\nRiesgos: mantener los niveles de servicio, plazo contractual inadecuado, pérdida de derechos sobre el SW, habilidades internas obsoletas, dificultad para cambiar de proveedor, costos ocultos.", "u2-07": "- **Criterio**: condición que la solución tiene que cumplir y que surge del escenario (disponibilidad, escalabilidad, requerimiento de HW).\n- **Parámetro**: medida con la que se evalúa ese criterio en la solución.\n· Cuantitativo: medida objetiva, con fórmula o proyección (tps, capacidad de almacenamiento, GB de RAM).\n· Cualitativo: surge de experiencia, convenciones, restricciones o políticas; es algo subjetivo; conviene transformarlo en cuantitativo o que no supere el 20%.\nEjemplo (Afianzadora):\n- Escalabilidad: \"pasaron de 2 servidores a 11\" → cualitativo.\n- Disponibilidad: \"debe estar disponible 7x24\" → cualitativo.\n- Requerimiento de HW: \"2 GB de RAM para generar pólizas\" → cuantitativo.\nErrores comunes:\n- Si piden criterios para elegir la FUENTE, tienen que ser cosas que la fuente cumple: costo, disponibilidad, mantenimiento, especificidad, modificaciones, documentación, utilización de recursos. \"Escalabilidad\" no es criterio de fuente: \"IBM no es escalable\".\n- Poner como parámetro un resultado que depende de otros factores: \"reducir tiempos un 35%\" depende del HW donde corra.\n- No citar la frase del texto.", "u2-08": "- **Fuente**: interna, externa o mixta; de dónde salen los candidatos.\n- **Medio**: el canal por el que la empresa llega al mercado de RRHH: portales de empleo, LinkedIn, consultoras, universidades, recomendaciones, archivo de postulantes.\nSi el escenario ya dice \"reclutamiento externo\", la fuente está dada: lo que piden es el medio.\nPolítica de ejemplo: \"Para cubrir el cargo de Supervisor de Sistemas, el reclutamiento externo se hará primero con el archivo de postulantes y luego mediante consultoras especializadas en perfiles de TI y portales profesionales, priorizando los medios que lleguen a candidatos con experiencia en bases de datos y redes al menor costo y en el menor tiempo.\"\nUna política es una guía para decidir, no una acción puntual.", "u2-09": "- **Cartera**: clave para las operaciones. El WMS agiliza la gestión de depósito, que es central, pero no da una ventaja distintiva.\n- **Estrategia genérica**: monopolio, la que corresponde a clave para las operaciones: un único proveedor que da la solución, el mantenimiento y una relación a largo plazo. No era mal necesario aunque el texto hable de presupuesto.\n- **Fuentes vistas**:\n· Solución ya lista de un fabricante pensada para depósitos grandes: descartada por cara y excesiva.\n· Solución de fabricante que había que adaptar con mucho tiempo: descartada por plazo.\n· Solución ya lista de un fabricante nacida para e-commerce, adaptada (traducción y reglas regionales): la elegida.\n- **Criterios**: costo, disponibilidad (llegar al evento tipo Black Friday), especificidad de la aplicación (nacida para e-commerce), modificaciones, mantenimiento y documentación.\n- **Discrepancias** (plano de discrepancia): adecuar el paquete a las reglas de comercio regionales, complementarlo (Fotter tradujo la documentación) y tolerar el resto.", "u2-10": "**Enfoque de conversión**: empezó con una prueba piloto y planeaban migrar el resto en fases, pero al corromperse la base de Exchange migraron todo de golpe en una semana. Terminó siendo una conversión **abrupta (directa)**.\nLos 4 enfoques: directo o abrupto, paralelo, piloto y en fases. El riesgo crece y el costo baja a medida que vas hacia el abrupto.\n**¿Fue exitoso el proceso de provisión?** Solo en parte:\n- Cumplió: Google Apps satisface las necesidades y cumple los criterios de especificidad y, sobre todo, de costo (cuentas gratis por ser institución educativa).\n- No fue eficiente: con Exchange no se evaluó bien el costo de las licencias por usuario; se estimó mal el ancho de banda y hubo que hacer un segundo proceso para cambiar de proveedor de internet; la migración fue forzada.\nConclusión: el criterio implícito era el costo y no se evaluó bien desde el principio.", "u2-11": "- **Grado de libertad**: normas fijas, para el HW (Dell con procesadores Intel) y el SW (ToonBoom para 2D, Autodesk para 3D).\n- **Justificación**: la producción de películas necesita que todas las estaciones tengan el mismo HW y SW, con la velocidad de procesamiento requerida, para integrar el trabajo, compartir archivos y renderizar sin incompatibilidades. Corresponde a un área de sistemas centralizada.\n- **Estrategia genérica**: monopolio. Se recurre siempre al mismo proveedor: aceptaron la oferta de Dell sin considerar otras por la buena relación previa.\n- **Ventajas para el caso**: integración y compatibilidad, soporte profesional y calidad, gasto fácil de controlar, menor riesgo, y poder crecer replicando el mismo equipamiento.\n- **Desventaja**: la innovación es más lenta y hay dependencia del proveedor.\nOjo: \"tenían relación exclusiva con Dell\" es una consecuencia de la política, no su justificación.", "u2-12": "Críticas al aviso:\n- No distingue requisitos excluyentes de deseables (¿el título es excluyente? ¿qué experiencia?).\n- Faltan aspectos intrínsecos del cargo (tareas, responsabilidades) y extrínsecos (lugar, condiciones, remuneración, beneficios).\n- No tiene fecha límite ni forma clara de postularse.\n- No identifica a la empresa ni al área.\n¿Cuántos se presentarían? Muchos: con requisitos vagos el embudo no filtra, se presentan candidatos que no cumplen y la selección se vuelve larga y cara.\nEstructura del aviso corregido:\n- Título del cargo, empresa y lugar.\n- Tareas principales.\n- Requisitos excluyentes: título de ingeniero, X años administrando redes, disponibilidad para viajar.\n- Requisitos deseables: certificaciones, inglés.\n- Qué se ofrece.\n- Cómo postularse y fecha límite.", "u3-01": "- **Grupo de trabajo**: sus miembros interactúan para compartir información y tomar decisiones que ayudan a cada uno con su tarea; no hay un trabajo colectivo que exija esfuerzo conjunto. La responsabilidad es individual.\n- **Equipo de trabajo**: sus miembros trabajan intensamente por un objetivo común, con sinergia positiva, responsabilidad individual y mutua, y habilidades complementarias.\nUn equipo es **efectivo** si tiene: propósito claro, informalidad, participación, saber escuchar, desacuerdo civilizado, decisiones por consenso, comunicación abierta, roles y asignaciones claros, liderazgo compartido, relaciones externas, diversidad de estilos y autoevaluación.\nCómo evaluarlo: lista de verificación con esas características, puntuada por los miembros en autoevaluaciones periódicas, con un puntaje mínimo (por ejemplo 70%) para considerarlo efectivo.\nFalsos típicos: \"todo equipo efectivo es un grupo de trabajo\" o \"las responsabilidades recaen en una persona\".", "u3-02": "- **Clásico o tradicional**: énfasis en la tarea y la máxima eficiencia. Separa pensar (gerencia) de hacer (obreros); tareas simples y repetitivas; la persona tratada como máquina, motivada por incentivos salariales; cargo fijo y estable.\n- **Humanista (relaciones humanas)**: el contenido del cargo es el mismo, pero el énfasis está en el contexto y las condiciones sociales. Atiende las necesidades de la persona, más interacción con superiores y algo de participación; busca moral alta y un grupo cohesionado.\n- **Contingencial o situacional**: el más amplio. Adecua el cargo a tres variables: estructura de la organización, tarea y persona. Supone autodirección y autocontrol; es dinámico, con enriquecimiento continuo. Cinco dimensiones: variedad, autonomía, significado de la tarea, identidad con la tarea y retroalimentación.\nEjes para el cuadro: enfoque, supuesto sobre la persona, motivación, estabilidad del cargo y resultado esperado.", "u3-03": "**Carga**: todas las demandas que los usuarios hacen al sistema (programas, datos, órdenes) durante un intervalo de tiempo. Se caracteriza con parámetros cuantitativos y cualitativos; fluctúa continuamente e interactúa con su entorno.\nPatrones de los datos históricos:\n- **Tendencia**: crece (o decrece) en forma sostenida. Gráfico: línea inclinada.\n- **Cíclico**: sube y baja en ciclos que se repiten, no necesariamente atados al calendario.\n- **Estacional**: picos que se repiten en las mismas épocas (fin de mes, Navidad, Hot Sale).\n- **Estacionario**: oscila alrededor de un valor medio constante, sin tendencia.\nSirve para elegir la técnica de predicción y la frecuencia de la planificación de la capacidad.", "u3-04": "**UPN**: variable de negocio cuyo valor está directamente relacionado con los recursos que consumen una o varias aplicaciones. Caracteriza la carga a partir de entidades del negocio.\nComponentes:\n- Medidas del trabajo con variables de negocio (las UPN).\n- Cuántas transacciones genera cada UPN en el período.\n- Qué recursos consume cada transacción.\nPor qué usarla: la gerencia sabe proyectar las variables de negocio (más clientes, más pólizas), y así el crecimiento del negocio se traduce en carga del sistema para planificar la capacidad.\nCómo elegirla: la entidad cuyo crecimiento hace crecer la carga. Se nombra la entidad, no \"cantidad de...\". Siempre justificala.\nEjemplos de mesas: pólizas y usuarios o clientes (Afianzadora), artículos (Fotter), contratistas y clientes (Gestión Compartida), clientes, ventas y productos (StyleStore).", "u3-05": "Magnitudes: consumo de tiempo, utilización de recursos y trabajo realizado.\n- **Factor de utilización de CPU**: utilización de recursos; interna (del sistema); característica de todos los sistemas.\n- **Tiempo de reflexión del usuario**: consumo de tiempo; externa; sistema interactivo (lo que tarda el usuario en generar una nueva petición).\n- **Turnaround (timearound)**: consumo de tiempo; externa, porque equivale al tiempo de respuesta que percibe el usuario; sistema batch.\n- **Productividad**: trabajo realizado por unidad de tiempo; externa; característica del batch (trabajos por hora), aunque también se mide en los otros.\n- **Fiabilidad**: no representa una magnitud de prestaciones; es una variable de comportamiento; todos los sistemas.\nExternas: productividad, capacidad, tiempo de respuesta. Internas: utilización, solapamiento, overhead, factores de multiprogramación, frecuencia de fallos de página y de swapping.", "u3-06": "**Medias móviles**: el valor predicho para el próximo período es el promedio de las n observaciones anteriores:\nf(t+1) = (y(t) + y(t-1) + ... + y(t-n+1)) / n\nSe elige el n que minimiza el error cuadrático medio.\nSe usa cuando la carga es casi estacionaria: sin grandes variaciones a corto plazo, sin tendencia marcada e idealmente sin estacionalidad.\nCálculo:\n- Suma: 98.000 + 101.000 + 99.500 + 100.500 + 102.000 + 100.000 = 601.000 clientes.\n- Promedio: 601.000 / 6 ≈ 100.167 clientes para enero.\n- Transacciones: 100.167 × 12 ≈ 1.202.000.\nPara qué sirve: predecir la carga de enero y planificar la capacidad, es decir, saber si el sistema soportará ese volumen o hay que ampliarlo.", "u3-07": "- **Tendencia → regresión lineal** (y = a + b·x por mínimos cuadrados): apropiada para datos no estacionales con tendencia.\n- **Estacionario → medias móviles**: alta exactitud con datos casi estacionarios.\n- **Cíclico o sin tendencia sistemática → suavizado exponencial**: f(t+1) = f(t) + α·(y(t+1) − f(t)), con 0 \u003c α \u003c 1. Da más peso a las observaciones recientes. En la mesa de \"El tiempo es oro\" la carga era cíclica y la respuesta fue suavizado exponencial.\n- **Estacional**: el apunte no le asigna una técnica; ninguna de las tres es ideal. Lo razonable es analizar el pico de cada temporada comparando con la misma época de períodos anteriores y planificar para el pico.\nFactores para elegir: disponibilidad y calidad de los datos históricos, exactitud y horizonte de planificación, y patrón de los datos. Si no hay historia, se usan métodos cualitativos (UPN, opinión de expertos, planes de negocio).", "u3-08": "**Movimiento**: diagonal (u oblicuo). Es un ascenso y a la vez una transferencia a otra área (de redes a mantenimiento y ayuda a usuarios). El vertical es ascenso en la misma línea; el horizontal, transferencia al mismo nivel.\n**Enriquecimiento del cargo**: ampliar responsabilidades y desafío para preparar a la persona para el próximo cargo.\n- Horizontal (más variedad, mismo nivel):\n· Que planifique y dicte capacitaciones de uso de la red a los usuarios.\n· Que atienda las incidencias de mesa de ayuda vinculadas a conectividad.\n- Vertical (planear, organizar, controlar):\n· Que coordine el equipamiento y cableado de nuevas oficinas.\n· Que planifique el mantenimiento preventivo de la red y supervise al técnico.\nLas medidas parten de las funciones actuales del técnico y apuntan al cargo al que aspira.", "u3-09": "**Objetivo de la socialización**: integrar al nuevo empleado inculcándole las actitudes, normas, valores y conductas que la organización y el área esperan, tanto de la cultura general como del cargo, para que se adapte rápido y se comprometa.\nMétodos para el Reparador de PC:\n- **Planeación del proceso selectivo**: en las entrevistas finales mostrar cómo funciona el área técnica.\n- **Contenido inicial de la tarea**: arrancar con reparaciones desafiantes pero alcanzables y subir la complejidad de a poco.\n- **Papel del gerente**: el jefe de soporte como tutor. Le da la descripción clara del cargo, la información técnica (procedimientos de reparación, inventario de fallas, circuito de compras) y retroalimentación.\n- **Grupo de trabajo**: integrarlo con los otros técnicos.\n- **Programa de integración**: misión, estructura, áreas a las que da soporte, normas internas y de seguridad (manipulación de equipos, electricidad).\nJustificá cada método con las tareas del cargo.", "u3-10": "- **UPN principal**: artículo. Cada artículo almacenado genera las transacciones del WMS (ingreso, ubicación, preparación, egreso): si crecen los artículos, crece la carga.\n- **Comportamiento**: tendencia (crecimiento sostenido de 1% a 2,5% por mes).\n- **Técnica adecuada**: regresión lineal, porque son datos con tendencia y no estacionales.\n- **Con medias móviles** (si lo piden): promediar los artículos de los últimos n meses para estimar el siguiente. Ej. con 3 meses al 1,75% mensual: 40.000; 40.700; 41.412 → promedio ≈ 40.704.\nOjo: con tendencia, la media móvil queda atrasada y subestima la carga; por eso la técnica correcta es la regresión.", "u3-11": "Variables (se obtienen monitoreando la red y el servidor de correo):\n- Tamaño promedio de un mail, con adjuntos como radiografías.\n- Tiempo de envío aceptable.\n- Cantidad de usuarios concurrentes.\n- Tasa de simultaneidad (qué porcentaje envía al mismo tiempo).\nEcuaciones:\n- Ancho de banda por usuario = tamaño promedio del mail / tiempo de envío.\n- Ancho de banda total = usuarios concurrentes × ancho de banda por usuario × tasa de simultaneidad.\nEj.: mail de 5 MB en 10 s → 0,5 MB/s por usuario; 400 usuarios × 0,5 MB/s × 10% = 20 MB/s.\nPor no hacer esta estimación, el hospital tuvo que cambiar de proveedor de internet.", "u3-12": "- **UPN**: contratistas y clientes (las empresas que gestionan contratistas). Cada contratista genera documentación, liquidaciones y seguimientos.\n- **Comportamiento**: picos mensuales (liquidación de sueldos y vencimiento de documentación a fin y principio de mes), estacional o cíclico, sobre una tendencia creciente por la entrada de nuevos clientes.\n- **Cuándo planificar**: antes de incorporar un cliente grande, antes de lanzar funcionalidades (como la personalización de USD 500.000) y antes de los picos.\n- **Frecuencia**: revisión mensual antes de cada pico de liquidación y una planificación trimestral para la tendencia de crecimiento.\n- **Cómo**: instrumentar con monitores, monitorear, caracterizar la carga, predecir el rendimiento de las alternativas y elegir la más eficiente, cumpliendo los acuerdos de nivel de servicio del SaaS.", "u4-01": "Exigencias del cargo − capacidades del empleado = **necesidades de entrenamiento**.\nCorresponde al nivel de **análisis de operaciones y tareas** (análisis de cargos), sistema de adquisición de habilidades.\nLos tres niveles del inventario:\n- **Análisis organizacional** (sistema organizacional): dónde hacer énfasis según objetivos, cultura y contexto de la empresa.\n- **Análisis de los RRHH** (sistema de entrenamiento): si la fuerza laboral alcanza en cantidad y calidad.\n- **Análisis de operaciones y tareas** (sistema de adquisición de habilidades): qué exige el cargo frente a lo que tiene el ocupante.\nMedios para inventariar: evaluación de desempeño, observación, cuestionarios, solicitud y entrevistas con supervisores, exámenes, análisis de cargos, informes periódicos.", "u4-02": "- **A priori**: eventos que, si ocurren, generan necesidades de entrenamiento fácilmente previsibles. Ej.: expansión e ingreso de personal nuevo, cambio de métodos y procesos, movimientos de personal, modernización de equipos, nuevos productos o servicios.\n- **A posteriori**: problemas causados por necesidades de entrenamiento no atendidas. De producción: calidad inadecuada, exceso de errores, aprendizaje muy prolongado, averías. De personal: quejas, falta de cooperación, ausencias, errores al ejecutar órdenes.\n**Indicador ≠ necesidad**: el indicador es la señal (\"falta de conocimiento sobre el proceso de producción de películas\", \"implementación del nuevo ERP\"); la necesidad es lo que hay que enseñar (\"instrucción sobre el proceso de producción\").\nCuando la consigna pide \"tipo de necesidad\", suelen querer los indicadores.", "u4-03": "La programación del entrenamiento responde:\n1. ¿Qué enseñar? → contenido.\n2. ¿Quién debe aprender? → personal a entrenar.\n3. ¿Cuándo? → época y horario.\n4. ¿Cuánto? → volumen, duración, intensidad.\n5. ¿Dónde? → lugar físico o entidad.\n6. ¿Cómo? → métodos y recursos.\n7. ¿Quién enseña? → instructor.\n8. ¿Para qué? → objetivos o resultados esperados.\nSe suman costos y evaluación de contenidos.\nSi falta alguna, el programa no se puede ejecutar ni evaluar: sin objetivo no hay contra qué medir; sin instructor o lugar no se implementa.\nCiclo del entrenamiento: inventario de necesidades → programación → implementación → evaluación de resultados.", "u4-04": "Finalidad del subsistema: retener al empleado adecuado, satisfecho y motivado. Cuatro dimensiones:\n- **Plan de carrera**: sucesión organizada de cargos que va delineando el avance de la persona en la organización.\n- **Administración de las compensaciones** (remuneración y beneficios): evaluación y clasificación de cargos, investigación y política salarial, remuneración variable y plan de beneficios sociales, buscando equilibrio interno y externo.\n- **Higiene y seguridad en el trabajo**: condiciones físicas y ambientales para desempeñar los cargos.\n- **Relaciones laborales**: normas y procedimientos sobre la relación con el personal y los sindicatos.\nPor eso es falso decir que su objetivo es solo establecer compensaciones: es más amplio.", "u4-05": "**Beneficios sociales**: facilidades, comodidades, ventajas y servicios que la empresa ofrece para ahorrarle esfuerzos y preocupaciones al empleado. Se tienen por pertenecer a la organización, sin estar ligados a metas (a diferencia de la remuneración variable).\nPrincipios:\n- **Retorno de la inversión**: todo beneficio debe aportar a la organización al menos lo que cuesta, o compensarlo con algún retorno.\n- **Responsabilidad mutua**: el costo se comparte entre la organización y los empleados beneficiados.\nClasificación:\n- Por exigencia: legales o voluntarios.\n- Por naturaleza: monetarios o no monetarios.\n- Por objetivo: asistenciales (seguridad ante imprevistos), recreativos (descanso, diversión) y supletorios (facilidades que el empleado podría conseguir por su cuenta).\n**Estacionamiento**: voluntario, no monetario y supletorio. A cambio se espera puntualidad: que no llegue tarde.", "u4-06": "- **Salario nominal**: el monto de dinero fijado en el contrato por el cargo.\n- **Salario real**: lo que se puede comprar con ese dinero (poder adquisitivo). Con inflación cae si no se actualiza.\n- **Incremento o reajuste salarial**: ajuste del nominal para reconstituir el salario real del período anterior (compensa la inflación).\n- **Aumento salarial**: incremento del salario real (mejora el poder adquisitivo).\n- **Bruto y neto**: el bruto es el total antes de descuentos; el neto es lo que efectivamente se cobra después de aportes y retenciones (jubilación, obra social). Esto último no está desarrollado en el apunte.\nPrincipios de la definición jurídica argentina: inelasticidad a la baja, igual tarea igual remuneración y variantes de pago alternativas al salario.", "u4-07": "**Remuneración variable**: parte de la remuneración total que se paga periódicamente (trimestral, semestral, anual) según los resultados logrados, individuales o de equipo. Es selectiva.\nSe basa en el **umbral de desempeño**: nivel mínimo, por encima del estándar, que hay que alcanzar para cobrarla. Metas, plazos y montos se conocen de antemano y dependen del esfuerzo del empleado.\nPara un programador web:\n1. **Variable por objetivos**: X% adicional semestral si entrega el 95% de los requerimientos en plazo y con menos de N defectos en producción (el estándar es 85%).\n2. **Bono**: pago único de $X a todo programador del equipo que complete la migración del sitio al nuevo framework antes de la fecha fijada.\nEl bono es dinerario, presupuestado y no discrecional: lo cobra todo el que cumple la tarea específica.", "u4-08": "**Plan de carrera**: sucesión organizada de puestos concatenados que delinean el avance de una persona en la estructura.\nObjetivos: planificar sucesiones y reemplazos, equilibrar desajustes entre necesidades de la organización y habilidades de los empleados, disminuir el impacto del cambio y equilibrar el desarrollo organizacional con el individual.\nElaboración: analizar las competencias de los puestos, determinar el avance entre puestos relacionados y el talento existente y potencial.\nMovimientos: ascendentes, descendentes (sin afectar salario ni condiciones adquiridas), laterales (traslados) y separación.\nRepercusión negativa para la organización: no poder ofrecerlo, porque no todas tienen estructura para que la gente crezca; eso desmotiva y hace que se vayan los mejores.", "u4-09": "Lo que suele faltar son las respuestas de programación en cada módulo.\n**Módulo 1, introducción a la organización**:\n- Para qué: que conozca misión, estructura, normas y políticas de seguridad.\n- Quién enseña: RRHH junto con el jefe de sistemas.\n- Cuándo y cuánto: primera semana, 2 jornadas de 4 h.\n- Dónde y cómo: sala de capacitación; exposición, manual de bienvenida y recorrida por las áreas.\n- Evaluación: cuestionario corto al final.\n**Módulo 2, el puesto y la red**:\n- Qué: topología, equipamiento, procedimientos de administración y respaldo.\n- Quién enseña: el administrador saliente o el proveedor del equipamiento.\n- Cuándo y cuánto: semanas 2 y 3, 3 h diarias.\n- Dónde y cómo: en el puesto de trabajo y en laboratorio, con práctica guiada y documentación.\n- Evaluación: resolución supervisada de casos reales.\n**Políticas de desarrollo**:\n1. Todo administrador de red que ingrese recibirá un entrenamiento inicial antes de asumir tareas críticas.\n2. Ante cambios en la infraestructura de red se capacitará al personal afectado antes de la puesta en producción.", "u4-10": "Indicadores a priori (eventos que anticipan una necesidad), redactados como indicadores:\n1. Incorporación de un Director de Soporte Técnico que desconoce las particularidades del proceso de producción de películas y renderizado.\n2. Falta de conocimiento sobre la infraestructura estandarizada (HW Dell/Intel y SW ToonBoom/Autodesk) que deberá soportar.\nOtros posibles: desconocimiento de los acuerdos con los proveedores Dell e Intel; pasaje de los procesos a formato totalmente digital.\nLas necesidades que se derivan serían: instrucción sobre el proceso de producción y capacitación en la plataforma estándar.", "u4-11": "Primero definí a quién desarrollás: en Administración de Recursos de SI/TI es el personal de sistemas, no el de ventas.\nIndicadores a priori:\n- Incorporación de nueva tecnología: la plataforma VTEX y el módulo MagicMirror.\n- Expansión de los servicios: e-commerce y tiendas virtuales en locales físicos.\nNecesidades por cargo:\n- Desarrolladores: personalización de VTEX e integración del módulo de realidad aumentada → nivel de operaciones y tareas.\n- Administrador de sistemas o soporte: monitoreo de la plataforma en picos y control de los niveles de servicio → operaciones y tareas.\n- La organización en general: cultura digital para vender online → nivel organizacional.\nIndicadores a posteriori posibles: errores en la carga del catálogo, reclamos por fallas del probador.", "u4-12": "**Compensaciones** (el mercado laboral está en oferta mayor que demanda para gerentes):\n- Remuneración fija: salarios competitivos a partir de investigación salarial (equilibrio externo) y evaluación de cargos (equilibrio interno), con la misma política en todas las sucursales del Mercosur.\n- Remuneración variable: atada a umbrales de desempeño de cada gerencia (ventas, distribución, costos).\n- Beneficios sociales voluntarios: cobertura médica ampliada, auto para gerentes, posgrados; respetando retorno de la inversión y responsabilidad mutua.\n**Plan de carrera**:\n- Definir la secuencia de cargos (supervisor → jefe de sucursal → gerente regional), las competencias de cada uno y los requisitos para avanzar (evaluaciones, antigüedad).\n- Detectar talento interno para cubrir gerencias desde adentro (reclutamiento interno) y depender menos del mercado.\nLa aplicación de gestión del capital humano que da soporte a esto es estratégica, con planificación centralizada.", "u5-01": "**Estándar de desempeño**: norma que define el nivel normal o esperable de trabajo para cualquier ocupante del cargo; es el valor de referencia de cómo debería trabajarse. Se basa en la descripción y análisis del cargo y depende del esfuerzo de la persona.\nPara qué sirve: comunicar qué se espera, medir y comparar el desempeño real en el proceso de control, y detectar desvíos para corregirlos.\nTipos: **cantidad, calidad, tiempo y costo**.\n**Umbral de desempeño**: nivel mínimo por encima del estándar que hay que superar para recibir remuneración variable.\nEjemplo de la facu: el estándar es el 60% (aprobar) y el umbral, el 75% (promocionar).", "u5-02": "Proceso de control (cíclico y repetitivo):\n1. **Establecer los estándares deseados**: cantidad, calidad, tiempo, costo.\n2. **Seguimiento o medición del desempeño**: observación personal, reportes estadísticos, orales o escritos. Acá entra la evaluación de desempeño.\n3. **Comparar el desempeño con el estándar**, definiendo la tolerancia aceptable.\n4. **Acción correctiva**, solo sobre los casos excepcionales (administración por excepción).\nAspectos del subsistema de seguimiento (no son las 4 fases):\n- Evaluación del desempeño.\n- Auditoría de RRHH (políticas y prácticas de personal).\n- Definición de políticas de seguimiento.\n- La manera en que se evalúa y controla al trabajador (criterios y medios de control).\nEn la mesa del 05/08/2026, poner solo las 4 fases contó como un único aspecto.", "u5-03": "**Monitor**: herramienta que sigue el comportamiento de los elementos de un sistema sometido a una carga; recolecta datos, los analiza y presenta resultados. Se habla de monitorizar y no de medir porque la carga real no se puede reproducir.\nCaracterísticas: sobrecarga o interferencia, precisión, resolución, ámbito, anchura de entrada, capacidad de reducción de datos, compatibilidad, costo, facilidad de instalación y de uso.\nClasificación: por activación (eventos o muestreo), por implantación (software, hardware, híbrido) y por presentación (tiempo real o diferido).\n**top**: monitor de software, de muestreo y en tiempo real. Sigue CPU, memoria, swap y procesos. Muestra uptime y load average (1, 5 y 15 min), tareas (running, sleeping, zombie), % de CPU (us, sy, id, wa), memoria y swap y, por proceso, PID, usuario, %CPU y %MEM.\nOtros subsistemas donde usar el monitor: aplicación (caracterizar la carga, planificar la capacidad), provisión (saber si hace falta comprar o alcanza con sintonizar) y seguridad (detectar comportamiento anómalo).", "u5-04": "La ley de Amdahl acota el aumento de prestaciones que se logra al mejorar una parte del sistema:\nA = 1 / ((1 − f) + f/k)\nf: fracción del tiempo en que se usa el componente. k: cuántas veces se mejora.\nLa mejora global depende de cuánto se usa el componente: si f es chico, aunque k sea enorme, A crece poco.\nUso como administrador: justificar el upgrading del sistema; decidir qué componente conviene mejorar y comparar alternativas según su costo antes de comprar (y después de agotar la sintonización).\nTipo de técnica: analítica (modelado), porque calcula el rendimiento con una fórmula cerrada sin medir el sistema real.", "u5-05": "A = 1 / ((1 − 0,87) + 0,87/2) = 1 / (0,13 + 0,435) = 1 / 0,565 ≈ **1,77**\nEl sistema completo mejora 1,77 veces, no 2, porque el 13% del tiempo no usa la placa.\nTiempo:\n- Parte que usa la placa: 32 × 0,87 = 27,84 s → mejorada: 27,84 / 2 = 13,92 s.\n- Parte que no la usa: 32 × 0,13 = 4,16 s.\n- Nuevo tiempo: 13,92 + 4,16 = **18,08 s**.\nVerificación: 32 / 18,08 ≈ 1,77.", "u5-06": "Aceleración = tiempo original / tiempo mejorado.\n- MA: 84 / 45 ≈ **1,87** (87% de mejora).\n- MB: 84 / 75 = **1,12** (12% de mejora).\nMejora por peso invertido:\n- MA: 87% / $400 ≈ 0,22% por peso.\n- MB: 12% / $250 ≈ 0,05% por peso.\nConviene **MA**: es más cara, pero cada peso rinde unas 4 veces más. MB solo se justificaría si el presupuesto no alcanza o si 75 s ya cumple el rendimiento aceptable.", "u5-07": "- Carga del sistema: uptime (o top) → load average.\n- Usuarios conectados: who, w o users.\n- Cantidad de procesos: ps (ps aux) o top (línea Tasks).\n- Uso de CPU en modo usuario: top (%us), vmstat o mpstat.\n- Memoria libre: free (o top, vmstat).\nTipo: top es un monitor de software de muestreo en tiempo real que da el panorama completo; los demás son herramientas de medida que informan un dato puntual del estado del sistema.\nLos comandos vienen del laboratorio, no del apunte: repasalos con la guía de lab.", "u5-08": "- **Memoria física total**: 1.980.080 KB ≈ 1,9 GB.\n- **% en uso**: 1.804.012 / 1.980.080 ≈ **91%**. Parte es buffers y caché, así que lo que ocupan los procesos es menos.\n- **Utilización del procesador**: 100 − 51,9 (idle) = **48,1%** (34,4% usuario + 12,5% sistema + 1,2% espera de E/S).\n- **Carga media de 15 minutos**: **0,70**.\n- **Comportamiento**: ascendente, porque 0,70 (15 min) \u003c 1,07 (5 min) \u003c 1,28 (1 min): la carga reciente es mayor que la anterior.", "u5-09": "**1. Establecer los estándares** (a partir de la descripción del cargo):\n- Cantidad: reparar al menos 6 equipos por día.\n- Tiempo: resolver el 90% de las fallas dentro de las 24 h del pedido.\n- Calidad: registrar el 100% de las fallas y mantenimientos en el inventario.\n- Costo: que el gasto en insumos por reparación no supere $X.\n**2. Seguimiento del desempeño**: observación directa, registros del inventario, tickets de reparación y de compras, reportes mensuales. Evaluación con escalas gráficas: factores (cantidad, calidad, puntualidad) en una escala de 1 a 5 con la descripción de cada nivel.\n**3. Comparación**: contrastar lo medido con cada estándar y una tolerancia (por ejemplo ±10%), anotando desvíos y fortalezas.\nLa acción correctiva es la etapa 4: no la mezcles con la comparación.", "u5-10": "Desempeño del rol: el jefe transmite la **expectativa del rol** → el empleado la interpreta (**rol percibido**) → actúa (**comportamiento del rol**) → el jefe lo evalúa (**comportamiento controlado**).\nCuatro discrepancias:\n- De la expectativa: expectativa vs rol percibido (no entendió).\n- Con el rol: rol percibido vs comportamiento (entiende pero no puede).\n- Retroalimentación de la discrepancia: comportamiento vs lo que evalúa el jefe (el jefe evalúa mal).\n- En el desempeño: comportamiento controlado vs expectativa.\n**Caso del informe de fallas**: discrepancia de la expectativa, porque el empleado no entendió lo que se le explicó.\nSolución: el supervisor le explica de nuevo y en detalle qué datos registrar y cómo, le da una plantilla o guía de ejemplo y revisa el primer informe.\nSi fuera con el rol: capacitación o asegurar recursos. Si fuera de retroalimentación: capacitar al superior en técnicas de evaluación.", "u5-11": "Se compara cada estándar con las tareas del Gerente de Sistemas, que son de nivel gerencial: planificar, dirigir, coordinar.\n- \"Implementar 2 medidas correctivas por día en aplicaciones en desarrollo\": **no se adecua**. Es tarea operativa de programadores o líderes de proyecto, no del gerente.\n- \"Responder eficientemente al 80% de las áreas usuarias\": adecuado → **calidad** (nivel de servicio).\n- \"Formular 2 proyectos de mejora por bimestre\": adecuado → **cantidad** por período.\n- \"Implementar la red solicitada en no más de 2 semanas\": adecuado → **tiempo**.", "u5-12": "**Política para definir los estándares**: \"Los estándares de desempeño del Representante ante Outsourcing se definirán a partir de las funciones de su descripción y análisis de cargo y de los objetivos vigentes del área de sistemas, considerando los niveles de servicio pactados con los proveedores. Se acordarán con el ocupante, se expresarán en resultados que dependan de su esfuerzo y se revisarán una vez por año.\"\nEstándares:\n- **Tiempo**: emitir el informe de cumplimiento de los niveles de servicio de cada proveedor dentro de los 5 días hábiles de cerrado el mes.\n- **Calidad**: detectar y reclamar el 100% de los incumplimientos de SLA del período.\nLo que suelen pedir junto: un beneficio voluntario, no monetario y supletorio, por ejemplo auto o transporte para las reuniones con proveedores.", "u6-01": "Administrar los SI de modo seguro es que sean seguros desde tres puntos de vista que se superponen:\n- **Organizacional (técnico)**: controles y medidas que protegen integridad, disponibilidad y confidencialidad. Ej.: backups diarios de la base de clientes.\n- **Social (ético)**: usar la información según lo que la sociedad considera correcto. Ej.: no usar datos de clientes para fines no autorizados.\n- **Judicial (legal)**: cumplir las obligaciones legales. Ej.: la ley de protección de datos personales.\nEl marco legal codifica la perspectiva ética, y mantener la seguridad puede plantear dilemas legales y éticos.\nEs parte del management responsable: administrar el riesgo buscando el equilibrio entre el costo de una falla y el costo de las medidas.", "u6-02": "**Pérdida de seguridad**: la falla de los elementos de un sistema de información computarizado para realizar la función o brindar el servicio para el que estaba destinado.\nPuede afectar uno o todos estos aspectos:\n- Integridad de la información.\n- Operatividad o disponibilidad.\n- Confidencialidad.\nPérdidas que provoca: de disponibilidad (no se accede a los datos), falla de integridad o precisión (no se puede confiar en los datos) y de confidencialidad (se pierde la posesión exclusiva). El peor caso es la incertidumbre.", "u6-03": "**Riesgo**: potencial de que una amenaza explote las vulnerabilidades de un activo y cause su pérdida o daño.\nEtapas:\n1. **Identificación del riesgo**: encontrar los puntos débiles: fuentes de amenaza, activos vulnerables y vulnerabilidades. Producto: activos, amenazas (física o lógica, accidental o deliberada), vulnerabilidades y riesgos.\n2. **Análisis del riesgo**: impacto potencial. Pérdida esperada = pérdida potencial ($) × frecuencia (probabilidad de agresión × probabilidad de que prospere). Consecuencias primarias y secundarias. Producto: exposición anual de pérdidas por amenaza.\n3. **Manejo del riesgo**: estrategias (prevenir, asumir, reducir, transferir) y controles y contramedidas por líneas de defensa, efectivos en costo. Producto: política de seguridad y contramedidas.\n4. **Recuperación ante desastres**: plan de contingencias con grado de tolerancia, prioridades, esquema de respaldo y reinstalación. Producto: plan de contingencias.", "u6-04": "**Control interno informático**: actividades manuales o automáticas que previenen y corrigen errores o irregularidades. Controla a diario que las actividades de SI/TI cumplan procedimientos, normas y requisitos legales.\n**Auditoría informática**: examen crítico, sistemático y detallado que vigila y evalúa mediante dictámenes. Revisa que los controles internos existan y funcionen; no ejecuta controles.\nDiferencias:\n- Cuándo: el control interno, el día a día; la auditoría, un momento determinado, según un plan.\n- A quién informa: control interno → dirección de informática; auditoría → dirección general.\n- Personal: control interno, solo interno; auditoría, interno y/o externo.\n- Alcance: control interno, solo el departamento de informática; auditoría, todos los componentes de los SI de la organización.\nSimilitud: personal especializado en TI que verifica el cumplimiento de controles y normas.", "u6-05": "**Política de seguridad**: conjunto de requisitos definidos por los responsables del sistema que indica, en términos generales, qué está permitido y qué no en seguridad durante la operación. Se refina en políticas de aplicación específica (reglas).\nTipos:\n- **Prohibitiva**: todo lo que no está expresamente permitido está denegado. Es la más efectiva. Ej.: al servidor solo se accede desde las IP internas autorizadas.\n- **Permisiva**: todo lo que no está expresamente prohibido está permitido. Ej.: los usuarios pueden instalar software salvo el de una lista negra.\nDebe contemplar: disponibilidad, utilidad, integridad, autenticidad, confidencialidad y posesión.\n**Línea de defensa**: la primera (prevención).\n**Modelo de explotación**: decisional, porque una política guía las decisiones.", "u6-06": "Líneas de defensa (capas de controles):\n- **Primera, prevención**: evitar que ocurra la amenaza. Ej.: políticas, firewall con iptables (filtrado por software, no por hardware), SSH, contraseñas, antivirus, capacitación contra phishing.\n- **Segunda, detección**: detectar fallas que pasaron la primera. Ej.: IDS como Snort, monitores como Nagios, revisión de logs.\n- **Tercera, recuperación**: volver al estado anterior con pérdidas mínimas. Ej.: backups fuera de la sede, plan de contingencias, hot site.\n**SSH**: primera línea. Resguarda la información que viaja por la red y el acceso remoto a los servidores (credenciales, datos). Amenazas: intercepción de la comunicación (sniffing), suplantación de identidad y modificación de datos en tránsito, que son lógicas y deliberadas.\nLas herramientas concretas son del laboratorio.", "u6-07": "Clasificación según tolerancia a la interrupción (Lardent):\n- **Crítico**: no se puede reemplazar por métodos manuales; tolerancia mínima y la interrupción es muy costosa. → **Hot site**: instalación completa configurada como la principal, se activa rápido; la más cara.\n- **Vital**: se puede hacer a mano por un período breve. → **Warm site**: instalación parcial, generalmente sin la unidad central; más económica.\n- **Sensible**: se puede hacer a mano por un tiempo prolongado a costo tolerable. → **Cold site**: lugar preparado para recibir equipos, sin instalaciones.\n- **No crítico**: puede interrumpirse mucho tiempo con poco costo. → respaldo mínimo.\nEsta relación entre tolerancia y esquema es la habitual; el apunte da los esquemas pero no los empareja uno a uno.\nAl justificar, aclarar qué se replica (HW, SW, datos), dónde (otra sede) y qué se considera desastre: catástrofe (destrucción de instalaciones), desastre (más de un día) o no desastre (menos de un día).", "u6-08": "- **Pruebas de cumplimiento**: determinan si los controles se ajustan a las políticas y procedimientos de la organización y si se aplican como está documentado. Pueden ser de detalle (revisar documentos, más pasivas) o de observación e indagación (más activas). Ej.: verificar que el programa en uso sea la misma versión que la guardada en la biblioteca.\n- **Pruebas sustantivas**: verifican que los controles existentes sean adecuados para proteger a la organización de fraudes o alteraciones; miran cómo se procesa la información. Ej.: procesamiento en paralelo.\n**Evidencia**: conjunto de información (datos, documentos, registros, testimonios) que reúne el auditor para determinar si lo auditado cumple los criterios u objetivos. Debe ser relevante, fiable, suficiente y adecuada.\nVerificar que un empleado realmente hace las tareas de su cargo (o que el gerente cubre las vacantes) → **prueba de cumplimiento**.", "u6-09": "**1. Identificación del riesgo**\n- Activos: PCs y servidores de la red interna, datos, capacidad de procesamiento, equipos con acceso remoto.\n- Vulnerabilidades: falla de Windows sin parchear, usuarios sin capacitación que abren adjuntos de remitentes desconocidos, red interna sin segmentar.\n- Amenaza: malware (ransomware), lógica y deliberada.\n- Riesgo: que el malware explote la falla de Windows y se propague por la red, cifrando datos e interrumpiendo las operaciones.\n**2. Análisis del riesgo**\n- Primarias: interrupción del procesamiento (apagaron las PC), datos secuestrados o corruptos, equipos remotos infectados.\n- Secundarias: pérdida de producción, retrasos en los servicios, pérdida de confianza de los clientes, costos de recuperación, posibles sanciones.\n- Pérdida esperada = costo de las consecuencias × frecuencia; se compara con el costo de las medidas.\n**3. Manejo del riesgo**\n- Estrategia: reducir el riesgo (y transferir parte con un seguro).\n- Contramedidas: parches automáticos, política prohibitiva de adjuntos y capacitación antiphishing (prevención); Snort como IDS en la red para detectar la propagación, que funciona sobre el tráfico aunque las PC sean Windows (detección); backups fuera de la sede (recuperación).", "u6-10": "**Management seguro**:\n- Organizacional (técnico): la plataforma tenía una falla que permitió el ataque y dejó a los usuarios sin acceso.\n- Social (ético): no informan qué pasó; deberían ser transparentes y resarcir a los usuarios.\n- Judicial (legal): tienen responsabilidad legal frente a los usuarios por las pérdidas y el bloqueo de cuentas.\n**Amenaza**: lógica y deliberada (ataque de hackers).\n**Vulnerabilidad**: falla de seguridad de la plataforma o de las billeteras (autenticación o software), sumada a una gestión reactiva: \"ya nos pasó y sabemos cómo actuar\", sin corregir la causa.\n**Consecuencias**:\n- Primarias: robo de fondos, interrupción del acceso a las cuentas, posible revelación de datos.\n- Secundarias: caída del valor del bitcoin, pérdida de confianza, costos de resarcimiento, pérdida de posición competitiva.", "u6-11": "**Activo principal**: las pólizas de seguro (la información de pólizas y clientes digitalizada). Es el núcleo del negocio de una aseguradora y la aplicación (\"Adiós a las carpetas\") gira alrededor de ellas.\n**Identificación del riesgo**:\n- Vulnerabilidad: base centralizada sin respaldo fuera de la sede; contraseñas débiles de los usuarios.\n- Amenaza: acceso no autorizado (lógica, deliberada) o falla de disco (física, accidental).\n- Riesgo bien redactado: \"Que un atacante aproveche contraseñas débiles para acceder a la base de pólizas y modifique o revele datos de los asegurados\".\n- Consecuencia: pérdida de integridad y confidencialidad de las pólizas → reclamos, sanciones legales y pérdida de confianza.\nSi podés, sumá una probabilidad estimada y justificala con el escenario.", "u6-12": "**Tolerancia**: vital. Si se cae el correo, el hospital puede seguir un tiempo con teléfono y papel, y las radiografías tienen su propio sistema de almacenamiento; no es crítico.\n**Estrategias vs contramedidas**:\n- Estrategias: lineamientos generales para manejar el riesgo buscando el equilibrio entre el costo de una falla y el de tratarla (prevenir, asumir, reducir, transferir).\n- Contramedidas: acciones concretas, lógicas o físicas, que implementan esas estrategias.\nAmbas se aplican en la tercera etapa: manejo del riesgo.\n**Políticas**:\n1. Las contraseñas de correo deben cambiarse cada 60 días y tener al menos 10 caracteres.\n2. Se hará backup de los buzones críticos y la configuración cada 48 h, guardado fuera de la sede."};
+CARDS.forEach(function(c){c.a=ANSWERS[c.id]||"";});
+
+var KEY="adrec-flashcards-v2";
+function blank(){return {status:{},qEdits:{},aEdits:{},custom:[],u:1,l:1,pos:{},updatedAt:0};}
+var state=blank();
+var order={};
+var side="front",editing=false,hintOpen=false;
+var remote={ref:null};
+var saveTimer=null;
+var $=function(id){return document.getElementById(id);};
+
+function loadLocal(){try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&typeof d==="object")state=Object.assign(blank(),d);}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function setSync(t,ok){var el=$("sync");el.textContent=t;el.classList.toggle("ok",!!ok);}
+function touch(){state.updatedAt=Date.now();saveLocal();clearTimeout(saveTimer);saveTimer=setTimeout(pushRemote,800);}
+function pushRemote(){
+  if(!remote.ref)return;
+  Promise.resolve().then(function(){return remote.ref.set({json:JSON.stringify(state),updatedAt:state.updatedAt});})
+  .then(function(){setSync("Guardado en tu cuenta",true);})
+  .catch(function(){setSync("Guardado solo en este navegador",false);});
+}
+function initRemote(){
+  var c=window.claude;
+  if(!c||typeof c.use!=="function"){setSync("Guardado en este navegador",false);return;}
+  Promise.all([c.use("db"),c.use("user")]).then(function(r){
+    var db=r[0],user=r[1];
+    if(!db||!user){setSync("Guardado en este navegador",false);return null;}
+    return Promise.resolve(user.id()).then(function(uid){
+      if(!uid)throw new Error("sin usuario");
+      remote.ref=db.doc("data/users/"+uid+"/flashcards-v2");
+      var timer=new Promise(function(_,rej){setTimeout(function(){rej(new Error("timeout"));},10000);});
+      return Promise.race([remote.ref.get(),timer]);
+    }).then(function(snap){
+      var data=null;
+      if(snap){
+        if(typeof snap.data==="function"){var ex=typeof snap.exists==="function"?snap.exists():snap.exists;if(ex!==false)data=snap.data();}
+        else if(typeof snap==="object")data=snap;
+      }
+      var parsed=null;
+      if(data&&typeof data.json==="string"){try{parsed=JSON.parse(data.json);}catch(e){}}
+      if(parsed&&(parsed.updatedAt||0)>(state.updatedAt||0)){state=Object.assign(blank(),parsed);saveLocal();render();}
+      else if(state.updatedAt){pushRemote();}
+      setSync("Guardado en tu cuenta",true);
+    });
+  }).catch(function(){remote.ref=null;setSync("Guardado en este navegador",false);});
+}
+
+function allCards(){return CARDS.concat(state.custom);}
+function byId(id){var a=allCards();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
+function isCustom(id){return id.indexOf("c-")===0;}
+function txt(map,c,field){if(isCustom(c.id))return c[field]||"";var e=map[c.id];return (typeof e==="string"&&e.trim())?e:(c[field]||"");}
+function qText(c){return txt(state.qEdits,c,"q");}
+function aText(c){return txt(state.aEdits,c,"a");}
+function edited(c){return !isCustom(c.id)&&(!!state.qEdits[c.id]||!!state.aEdits[c.id]);}
+function deckKey(u,l){return u+"-"+l;}
+function deckIds(u,l){
+  var base=allCards().filter(function(c){return c.u===u&&c.l===l;}).map(function(c){return c.id;});
+  var k=deckKey(u,l);
+  if(order[k]){var kept=order[k].filter(function(id){return base.indexOf(id)>=0;});base.forEach(function(id){if(kept.indexOf(id)<0)kept.push(id);});order[k]=kept;return kept.slice();}
+  return base;
+}
+function curPos(){var n=deckIds(state.u,state.l).length;var p=state.pos[deckKey(state.u,state.l)]||0;if(p>=n)p=Math.max(0,n-1);return p;}
+function curCard(){return byId(deckIds(state.u,state.l)[curPos()]);}
+
+/* Texto con **negrita** y viñetas "- " / "· ", siempre con textContent */
+function inline(el,line){
+  line.split("**").forEach(function(part,i){
+    if(!part)return;
+    if(i%2===1){var b=document.createElement("strong");b.textContent=part;el.appendChild(b);}
+    else el.appendChild(document.createTextNode(part));
+  });
+}
+function renderRich(box,text){
+  box.textContent="";
+  if(!text.trim()){var p=document.createElement("p");p.className="empty";p.textContent="Sin respuesta todavía. Tocá «Editar» para escribirla.";box.appendChild(p);return;}
+  var ul=null,sub=null;
+  text.split("\n").forEach(function(raw){
+    var line=raw.replace(/\s+$/,"");
+    if(!line.trim()){ul=null;sub=null;return;}
+    var t=line.trim();
+    if(t.indexOf("· ")===0&&ul){
+      if(!sub){sub=document.createElement("ul");var last=ul.lastElementChild;(last||ul).appendChild(sub);}
+      var li2=document.createElement("li");inline(li2,t.slice(2));sub.appendChild(li2);return;
+    }
+    if(t.indexOf("- ")===0||t.indexOf("· ")===0){
+      if(!ul){ul=document.createElement("ul");box.appendChild(ul);}
+      sub=null;var li=document.createElement("li");inline(li,t.slice(2));ul.appendChild(li);return;
+    }
+    ul=null;sub=null;
+    var p=document.createElement("p");inline(p,t);box.appendChild(p);
+  });
+}
+
+function renderUnits(){
+  var nav=$("units");
+  if(!nav.children.length){
+    UNITS.forEach(function(u){
+      var b=document.createElement("button");b.type="button";b.className="unit";b.dataset.u=u.n;
+      b.style.setProperty("--hue","var("+u.hue+")");
+      var n=document.createElement("span");n.className="n";n.textContent="U"+u.n;
+      var nm=document.createElement("span");nm.className="nm";
+      var nl=document.createElement("span");nl.className="nm-l";nl.textContent=u.name;
+      var ns=document.createElement("span");ns.className="nm-s";ns.textContent=u.short;
+      nm.append(nl,ns);
+      var pg=document.createElement("span");pg.className="pg";
+      var mini=document.createElement("span");mini.className="mini";mini.appendChild(document.createElement("i"));
+      b.append(n,nm,pg,mini);
+      b.addEventListener("click",function(){state.u=u.n;side="front";editing=false;hintOpen=false;saveLocal();render();});
+      nav.appendChild(b);
+    });
+  }
+  Array.prototype.forEach.call(nav.children,function(b){
+    var un=+b.dataset.u;var cards=allCards().filter(function(c){return c.u===un;});
+    var k=cards.filter(function(c){return state.status[c.id]==="know";}).length;
+    b.setAttribute("aria-pressed",String(un===state.u));
+    b.querySelector(".pg").textContent=k+"/"+cards.length+" la sé";
+    b.querySelector(".mini i").style.width=(cards.length?Math.round(k/cards.length*100):0)+"%";
+  });
+}
+function renderLevels(){
+  var box=$("levels");box.textContent="";
+  LEVELS.forEach(function(lv){
+    var b=document.createElement("button");b.type="button";b.className="level";
+    b.setAttribute("aria-pressed",String(lv.n===state.l));
+    var lt=document.createElement("span");lt.className="lt";
+    var nm=document.createElement("span");nm.className="lname";nm.textContent=lv.name;
+    lt.append(nm);
+    var dots=document.createElement("span");dots.className="dots";dots.setAttribute("aria-hidden","true");
+    var ids=deckIds(state.u,lv.n);var kn=0;
+    ids.forEach(function(id){var d=document.createElement("i");var s=state.status[id];if(s==="know"){d.className="k";kn++;}else if(s==="review")d.className="r";dots.appendChild(d);});
+    b.setAttribute("aria-label","Nivel "+lv.n+", "+lv.name+": "+kn+" de "+ids.length+" marcadas la sé");
+    b.append(lt,dots);
+    b.addEventListener("click",function(){state.l=lv.n;side="front";editing=false;hintOpen=false;saveLocal();render();});
+    box.appendChild(b);
+  });
+  $("level-desc").textContent=LEVELS[state.l-1].desc;
+}
+function renderPips(ids,p){
+  var box=$("pips");box.textContent="";
+  ids.forEach(function(id,i){
+    var b=document.createElement("button");b.type="button";b.className="pip";b.textContent=String(i+1);
+    var s=state.status[id];if(s==="know")b.classList.add("k");else if(s==="review")b.classList.add("r");
+    if(i===p)b.setAttribute("aria-current","true");
+    b.setAttribute("aria-label","Carta "+(i+1)+(s==="know"?", la sé":s==="review"?", para repasar":""));
+    b.addEventListener("click",function(){go(i);});
+    box.appendChild(b);
+  });
+}
+function renderDeck(){
+  var ids=deckIds(state.u,state.l);var p=curPos();var c=byId(ids[p]);
+  var unit=UNITS[state.u-1];
+  $("card").style.setProperty("--hue","var("+unit.hue+")");
+  $("counter").textContent="Carta "+(ids.length?p+1:0)+" de "+ids.length;
+  renderPips(ids,p);
+  $("prev").disabled=p<=0;$("next").disabled=p>=ids.length-1;
+  if(!c)return;
+  $("meta-unit").textContent="U"+c.u+" · "+unit.name;
+  $("meta-level").textContent="Nivel "+c.l+" · "+LEVELS[c.l-1].name;
+  var src=c.s||[];
+  $("src").hidden=!src.length;
+  $("src-sum").textContent="Salió en "+src.length+(src.length===1?" mesa":" mesas");
+  var sl=$("src-list");sl.textContent="";src.forEach(function(d){var sp=document.createElement("span");sp.textContent=d;sl.appendChild(sp);});
+  $("meta-custom").hidden=!isCustom(c.id);
+  $("q").textContent=qText(c);$("q-small").textContent=qText(c);
+  var hint=$("hint");hint.textContent="";
+  if(c.h){var b=document.createElement("strong");b.textContent="Pista: ";hint.append(b,document.createTextNode(c.h));}
+  $("btn-hint").hidden=!c.h;hint.hidden=!(hintOpen&&c.h);
+  $("btn-hint").textContent=hintOpen?"Ocultar pista":"Ver pista";
+  $("btn-hint").setAttribute("aria-expanded",String(hintOpen));
+  renderRich($("ans"),aText(c));
+  $("ans-src").textContent=isCustom(c.id)?"escrita por vos":edited(c)?"editada por vos":"según el apunte";
+  $("ans").hidden=editing;$("edit").hidden=!editing;$("back-actions").hidden=editing;
+  $("e-restore").hidden=!edited(c);
+  var del=$("btn-del");del.hidden=!isCustom(c.id);del.classList.remove("armed");del.textContent="Eliminar";
+  var st=state.status[c.id];
+  $("btn-review").setAttribute("aria-pressed",String(st==="review"));
+  $("btn-know").setAttribute("aria-pressed",String(st==="know"));
+  $("front").hidden=side!=="front";$("back").hidden=side!=="back";
+  $("btn-flip").hidden=side!=="front";
+  $("btn-review").hidden=side!=="back"||editing;$("btn-know").hidden=side!=="back"||editing;
+}
+function renderTotals(){
+  var a=allCards();var k=0,r=0;
+  a.forEach(function(c){var s=state.status[c.id];if(s==="know")k++;else if(s==="review")r++;});
+  $("t-know").textContent=k;$("t-all").textContent=a.length;$("t-rev").textContent=r;
+  $("t-bar-k").style.width=(a.length?k/a.length*100:0)+"%";
+  $("t-bar-r").style.width=(a.length?r/a.length*100:0)+"%";
+}
+function render(){renderUnits();renderLevels();renderDeck();renderTotals();}
+
+function animate(el){el.classList.remove("show");void el.offsetWidth;el.classList.add("show");}
+function go(i){
+  var ids=deckIds(state.u,state.l);if(i<0||i>=ids.length)return;
+  state.pos[deckKey(state.u,state.l)]=i;side="front";editing=false;hintOpen=false;
+  saveLocal();renderDeck();$("card").scrollTop=0;animate($("front"));
+}
+function flip(to){
+  side=to;editing=false;renderDeck();
+  $("card").scrollTop=0;
+  animate(to==="back"?$("back"):$("front"));
+  try{$("card").focus({preventScroll:true});}catch(e){}
+}
+function setStatus(val){
+  var c=curCard();if(!c)return;
+  if(state.status[c.id]===val)delete state.status[c.id];else state.status[c.id]=val;
+  touch();render();
+}
+
+$("prev").addEventListener("click",function(){go(curPos()-1);});
+$("next").addEventListener("click",function(){go(curPos()+1);});
+$("btn-flip").addEventListener("click",function(){flip("back");});
+$("btn-unflip").addEventListener("click",function(){flip("front");});
+$("btn-hint").addEventListener("click",function(){hintOpen=!hintOpen;renderDeck();});
+$("btn-review").addEventListener("click",function(){setStatus("review");});
+$("btn-know").addEventListener("click",function(){setStatus("know");});
+
+$("btn-edit").addEventListener("click",function(){
+  var c=curCard();if(!c)return;editing=true;renderDeck();
+  $("q-input").value=qText(c);$("a-input").value=aText(c);$("a-input").focus();
+});
+$("e-cancel").addEventListener("click",function(){editing=false;renderDeck();$("btn-edit").focus();});
+$("e-save").addEventListener("click",function(){
+  var c=curCard();if(!c)return;
+  var q=$("q-input").value.trim(),a=$("a-input").value.replace(/\s+$/,"");
+  if(isCustom(c.id)){if(q)c.q=q;c.a=a;}
+  else{
+    if(q&&q!==c.q)state.qEdits[c.id]=q;else delete state.qEdits[c.id];
+    if(a.trim()&&a!==c.a)state.aEdits[c.id]=a;else delete state.aEdits[c.id];
+  }
+  editing=false;touch();renderDeck();$("btn-edit").focus();
+});
+$("e-restore").addEventListener("click",function(){
+  var c=curCard();if(!c)return;delete state.qEdits[c.id];delete state.aEdits[c.id];editing=false;touch();renderDeck();
+});
+$("btn-del").addEventListener("click",function(){
+  var b=$("btn-del");
+  if(!b.classList.contains("armed")){b.classList.add("armed");b.textContent="¿Seguro? Tocá de nuevo";return;}
+  var c=curCard();if(!c||!isCustom(c.id))return;
+  state.custom=state.custom.filter(function(x){return x.id!==c.id;});delete state.status[c.id];
+  side="front";touch();render();
+});
+
+$("shuffle").addEventListener("click",function(){
+  var k=deckKey(state.u,state.l);var ids=deckIds(state.u,state.l);
+  for(var i=ids.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=ids[i];ids[i]=ids[j];ids[j]=t;}
+  order[k]=ids;state.pos[k]=0;side="front";editing=false;hintOpen=false;render();animate($("front"));
+});
+
+var lastFocus=null;
+$("add").addEventListener("click",function(){
+  $("add-where").textContent="Se agrega al mazo de la Unidad "+state.u+" ("+UNITS[state.u-1].name+"), Nivel "+state.l+" ("+LEVELS[state.l-1].name+").";
+  $("add-q").value="";$("add-a").value="";lastFocus=document.activeElement;$("modal-add").hidden=false;$("add-q").focus();
+});
+function closeAdd(){$("modal-add").hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+$("add-close").addEventListener("click",closeAdd);
+$("modal-add").addEventListener("click",function(e){if(e.target===$("modal-add"))closeAdd();});
+$("add-save").addEventListener("click",function(){
+  var q=$("add-q").value.trim();if(!q){$("add-q").focus();return;}
+  var id="c-"+Date.now().toString(36);
+  state.custom.push({id:id,u:state.u,l:state.l,q:q,a:$("add-a").value.replace(/\s+$/,""),h:"",s:[]});
+  state.pos[deckKey(state.u,state.l)]=deckIds(state.u,state.l).indexOf(id);
+  side="front";editing=false;hintOpen=false;touch();$("modal-add").hidden=true;render();$("btn-flip").focus();
+});
+
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    if(!$("modal-add").hidden){closeAdd();return;}
+    if(editing){editing=false;renderDeck();return;}
+  }
+  var tag=(e.target&&e.target.tagName)||"";
+  if(tag==="TEXTAREA"||tag==="INPUT"||!$("modal-add").hidden||editing)return;
+  if(e.key==="ArrowRight"){e.preventDefault();go(curPos()+1);}
+  else if(e.key==="ArrowLeft"){e.preventDefault();go(curPos()-1);}
+  else if(e.key===" "&&(tag!=="BUTTON"||e.target.id==="btn-flip"||e.target.id==="btn-unflip")){
+    e.preventDefault();flip(side==="front"?"back":"front");
+  }
+  else if(side==="back"&&(e.key==="1"||e.key==="2")){e.preventDefault();setStatus(e.key==="1"?"review":"know");}
+});
+
+/* Tocar el frente da vuelta la carta */
+$("front").addEventListener("click",function(e){
+  if(e.target.closest("button,details,summary,a"))return;
+  flip("back");
+});
+/* Deslizar para cambiar de carta */
+(function(){
+  var sx=0,sy=0,st=0,on=false;
+  var card=$("card");
+  card.addEventListener("touchstart",function(e){if(editing||e.touches.length!==1)return;on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();},{passive:true});
+  card.addEventListener("touchend",function(e){
+    if(!on)return;on=false;
+    var t=e.changedTouches[0];var dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-st<700){go(curPos()+(dx<0?1:-1));}
+  },{passive:true});
+})();
+/* Tamaño de letra */
+var FS=["0.94rem","1.06rem","1.2rem"],fsI=1;
+try{var f=parseInt(localStorage.getItem("adrec-fs"),10);if(f>=0&&f<3)fsI=f;}catch(e){}
+function applyFs(){document.documentElement.style.setProperty("--fs",FS[fsI]);$("btn-font").setAttribute("aria-label","Tamaño de letra: "+["chico","mediano","grande"][fsI]);}
+applyFs();
+$("btn-font").addEventListener("click",function(){fsI=(fsI+1)%3;applyFs();try{localStorage.setItem("adrec-fs",String(fsI));}catch(e){}});
+$("m-shuffle").addEventListener("click",function(){$("shuffle").click();});
+$("m-add").addEventListener("click",function(){$("add").click();});
+
+loadLocal();
+if(state.u<1||state.u>6)state.u=1;
+if(state.l<1||state.l>3)state.l=1;
+render();
+setTimeout(initRemote,0);
+})();
+</script>
+</body>
+</html>

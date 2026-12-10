@@ -1,0 +1,13 @@
+# Sistema / Editor
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+.idea/
+
+# Temporales de extracción / scripts
+__pycache__/
+*.pyc
+.venv/
+tmp/

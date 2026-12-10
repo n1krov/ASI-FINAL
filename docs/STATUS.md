@@ -8,9 +8,22 @@
 
 - **Fecha de última actualización:** 2026-12-10
 - **Rama activa:** `master`
-- **Fase actual:** **Fase 5 — Flashcards Interactivas JSON + HTML (`estudio/flashcards/`) EN PROGRESO (Spec aprobada)**
+- **Fase actual:** **Fase 5 — Flashcards Interactivas JSON + HTML (`estudio/flashcards/`) COMPLETADA (Pre-pautas listo)**
 - **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
-- **Directorio `estudio/`:** Contiene `guias-rapidas/` (Fase 2), `apuntes/` (Fase 3) y `diagramas/` (Fase 4). Iniciando Fase 5 con `docs/specs/flashcards/SPEC.md`.
+- **Directorio `estudio/`:** Contiene `guias-rapidas/` (Fase 2), `apuntes/` (Fase 3), `diagramas/` (Fase 4) y `flashcards/` (Fase 5 — JSON maestro de 120 tarjetas + builder + app HTML offline).
+
+---
+
+## Completado en Fase 5 (10/12/2026)
+
+1. **Especificación SDD aprobada:** `docs/specs/flashcards/SPEC.md` (commit `fd9dbdf`).
+2. **Mazo Maestro JSON (`estudio/flashcards/flashcards-data.json`) — 120 tarjetas exclusivas de U1, U3 y U6:**
+   - **36 tarjetas rescatadas y saneadas** de `material/MAIN-TEORIA_Flashcards.html` (U1/U3/U6, corrigiendo `u1-08`, `u3-07`, `u6-03`, `u6-05`, `u6-06`, `u6-09`, `u6-12` y eliminando U2/U4/U5).
+   - **48 tarjetas nuevas de Teoría Oficial** (`u1-t01..14`, `u3-t01..16`, `u6-t01..18`) cubriendo todas las brechas (Chiavenato U1/U3, Andreu/DOP/5 Reglas, Keen/Parker & Benson/Silk/Kendall & Kendall/IA, RUO Robson, Alles, Puigjaner/Molero, Delito Informático y Auditoría completa + Lardent vs. Piattini).
+   - **36 tarjetas de TPI · DVP** (`u1-tp01..12`, `u3-tp01..12`, `u6-tp01..12`) cubriendo justificación de TP1/TP2, blindaje de los 10 flancos críticos y escenarios *"¿Y si...?"*.
+3. **Builder y App HTML autocontenida (`template.html` + `build.py` → `ASI-FINAL_Flashcards.html`):**
+   - Filtros por Unidad (`Todas`, `U1`, `U3`, `U6`), Tipo (`Todas`, `Teoría`, `TPI · DVP`), Nivel (`Todos`, `Conceptos`, `Aplicación`, `Casos y ¿Y si...?`), toggle `Solo para repasar`, tema Claro/Oscuro, Exportar/Cargar JSON y persistencia en `localStorage` compatible 100% con `file://`.
+4. **Verificación:** `build.py` validó 120 tarjetas (`U1=38, U3=40, U6=42 | Teoría=84, TPI=36`), sintaxis JS validada con Node, `material/` intacto y 0 marcos externos prohibidos.
 
 ---
 
@@ -74,9 +87,9 @@
 
 ## Próximos Pasos Inmediatos
 
-1. Repasar visualmente los 4 archivos de diagramas en Obsidian (`estudio/diagramas/01..04`).
-2. **Siguiente paso recomendado (Fase 5 — Flashcards Interactivas Evolucionadas):** Definir junto al usuario cómo estructurar y filtrar el mazo en `docs/specs/flashcards/SPEC.md` → `estudio/flashcards/` (evolucionando el motor de `material/MAIN-TEORIA_Flashcards.html`, sin tocar `material/`).
-3. **Fase 6 (`simulacros`):** Esperar pautas oficiales del **lunes 14/12 al mediodía** para alinear la recta final.
+1. Entrenar activamente con `estudio/flashcards/ASI-FINAL_Flashcards.html` (abriendo el archivo directo en navegador/celular) y repasar con apuntes/diagramas/guías.
+2. Si se desean sumar nuevas preguntas, editar `estudio/flashcards/flashcards-data.json` y recompilar con `python3 estudio/flashcards/build.py`.
+3. **Siguiente hito (Fase 6 — Simulacros y Pautas Oficiales):** Esperar pautas oficiales el **lunes 14/12 al mediodía**, ingestar en `docs/00-contexto-examen.md` y activar `docs/specs/simulacros/`.
 
 ---
 
@@ -94,4 +107,5 @@
 | 2026-12-10 | `master` | `209632f` | `estudio: generar apunte explicativo Bloque C (Unidad VI + TP2) y cerrar Fase 3` (`estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `8afff7e` | `spec: definir especificación de diagramas visuales de decisión (Fase 4)` (`docs/specs/diagramas/SPEC.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `1375b2a` | `estudio: generar 4 sets de diagramas visuales y árboles de decisión (Fase 4)` (`estudio/diagramas/01..04`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `spec: definir especificación de flashcards interactivas JSON + HTML (Fase 5)` (`docs/specs/flashcards/SPEC.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `fd9dbdf` | `spec: definir especificación de flashcards interactivas JSON + HTML (Fase 5)` (`docs/specs/flashcards/SPEC.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `estudio: generar mazo maestro JSON (120 cards), builder y app HTML de flashcards (Fase 5)` (`estudio/flashcards/`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |

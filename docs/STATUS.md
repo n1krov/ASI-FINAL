@@ -111,4 +111,5 @@
 | 2026-12-10 | `master` | `1cfce2c` | `estudio: generar mazo maestro JSON (120 cards), builder y app HTML de flashcards (Fase 5)` (`estudio/flashcards/`, `docs/04-plan-maestro.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `d774b6f` | `modif gitignore: add obsidian` (`.gitignore`). |
 | 2026-12-10 | `master` | `5160f8a` | `estudio: agregar modo aleatorio persistente y barra de mezcla en flashcards HTML` (`docs/specs/flashcards/SPEC.md`, `estudio/flashcards/template.html`, `estudio/flashcards/ASI-FINAL_Flashcards.html`, `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `estudio: agregar modo estudio inteligente con progresión de 3 niveles en flashcards HTML` (`docs/specs/flashcards/SPEC.md`, `estudio/flashcards/template.html`, `estudio/flashcards/ASI-FINAL_Flashcards.html`, `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `bb80e47` | `estudio: agregar modo estudio inteligente con progresión de 3 niveles en flashcards HTML` (`docs/specs/flashcards/SPEC.md`, `estudio/flashcards/template.html`, `estudio/flashcards/ASI-FINAL_Flashcards.html`, `docs/STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `estudio: ampliar justificación de tarjeta u1-tp12 (Kendall, Andreu y Tavistock) y recompilar flashcards` (`estudio/flashcards/flashcards-data.json`, `estudio/flashcards/ASI-FINAL_Flashcards.html`, `docs/STATUS.md`). |

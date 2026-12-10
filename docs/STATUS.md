@@ -8,7 +8,7 @@
 
 - **Fecha de última actualización:** 2026-12-10
 - **Rama activa:** `master`
-- **Fase actual:** **Fase 5 — Flashcards Interactivas JSON + HTML (`estudio/flashcards/`) COMPLETADA (Pre-pautas listo)**
+- **Fase actual:** **Infraestructura Editorial en curso — `docs/specs/toolchain/SPEC.md` aprobada** (Fases 1–5 de estudio ya completadas; Fase 6 post-14/12)
 - **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
 - **Directorio `estudio/`:** Contiene `guias-rapidas/` (Fase 2), `apuntes/` (Fase 3), `diagramas/` (Fase 4) y `flashcards/` (Fase 5 — JSON maestro de 120 tarjetas + builder + app HTML offline).
 
@@ -114,4 +114,5 @@
 | 2026-12-10 | `master` | `bb80e47` | `estudio: agregar modo estudio inteligente con progresión de 3 niveles en flashcards HTML` (`docs/specs/flashcards/SPEC.md`, `estudio/flashcards/template.html`, `estudio/flashcards/ASI-FINAL_Flashcards.html`, `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `7a9ca58` | `estudio: ampliar justificación de tarjeta u1-tp12 (Kendall, Andreu y Tavistock) y recompilar flashcards` (`estudio/flashcards/flashcards-data.json`, `estudio/flashcards/ASI-FINAL_Flashcards.html`, `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `07d1ed5` | `estudio: mejorar claridad y justificación teórica de las 120 flashcards y recompilar HTML` (`estudio/flashcards/flashcards-data.json`, `estudio/flashcards/ASI-FINAL_Flashcards.html`, `docs/STATUS.md` — 120 tarjetas con justificación teórica explícita, 0 asteriscos simples y sintaxis JS validada). |
-| 2026-12-10 | `master` | *(este commit)* | `chore: ignorar directorio ASI-test/ en .gitignore` (`.gitignore` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `c477328` | `chore: ignorar directorio ASI-test/ en .gitignore` (`.gitignore` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | *(este commit)* | `spec: definir especificación de toolchain editorial y publicación en Releases` (`docs/specs/toolchain/SPEC.md` y `docs/STATUS.md`). |

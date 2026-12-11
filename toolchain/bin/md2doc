@@ -21,6 +21,7 @@
 #   toolchain/bin/md2doc --all archivo.md          (Genera PDF + EPUB3)
 #   toolchain/bin/md2doc -y --all estudio/apuntes/*.md
 #   toolchain/bin/md2doc --guia archivo.md         (Perfil compacto: márgenes 1.4cm, 9.5pt)
+#   toolchain/bin/md2doc --toc [--toc-depth 2]     (Incluye índice en PDF)
 #   toolchain/bin/md2doc --strict-pdf archivo.md   (Falla si hay avisos de maquetación)
 #   toolchain/bin/md2doc --strict-mermaid archivo.md (Falla si mmdc no está o falla)
 # ==============================================================================
@@ -38,13 +39,15 @@ export OSFONTDIR="{$TOOLCHAIN_DIR/pandoc/fonts,/usr/share/fonts,/usr/local/share
 export max_print_line=10000
 export MERMAID_CACHE_DIR="${MERMAID_CACHE_DIR:-$DEFAULT_BUILD_DIR/.mermaid-cache}"
 
-uso="Uso: md2doc [-y|--yes] [--pdf] [--epub] [--tex] [--all] [--guia] [--no-auto-guia] [--strict-pdf] [--strict-mermaid] [--no-pdf-check] [-o salida] [-i carpeta_imágenes] [archivo.md ...]"
+uso="Uso: md2doc [-y|--yes] [--pdf] [--epub] [--tex] [--all] [--guia] [--no-auto-guia] [--toc] [--toc-depth N] [--strict-pdf] [--strict-mermaid] [--no-pdf-check] [-o salida] [-i carpeta_imágenes] [archivo.md ...]"
 opcion_y=0
 gen_pdf=0
 gen_epub=0
 gen_tex=0
 force_guia=0
 no_auto_guia=0
+force_toc=0
+toc_depth=""
 pdf_check=1
 strict_pdf=0
 strict_mermaid=0
@@ -61,6 +64,15 @@ while [[ $# -gt 0 ]]; do
     --all)             gen_pdf=1; gen_epub=1; shift ;;
     --guia)            force_guia=1; shift ;;
     --no-auto-guia)    no_auto_guia=1; shift ;;
+    --toc)             force_toc=1; shift ;;
+    --toc-depth)
+      [[ $# -ge 2 ]] || { echo "❌ Falta el argumento para $1. $uso" >&2; exit 1; }
+      [[ "$2" =~ ^[1-6]$ ]] || { echo "❌ --toc-depth debe ser un entero entre 1 y 6 (recibido: '$2')." >&2; exit 1; }
+      toc_depth="$2"; force_toc=1; shift 2 ;;
+    --toc-depth=*)
+      val_td="${1#*=}"
+      [[ "$val_td" =~ ^[1-6]$ ]] || { echo "❌ --toc-depth debe ser un entero entre 1 y 6 (recibido: '$val_td')." >&2; exit 1; }
+      toc_depth="$val_td"; force_toc=1; shift ;;
     --strict-pdf)      strict_pdf=1; shift ;;
     --strict-mermaid)  strict_mermaid=1; shift ;;
     --no-pdf-check)    pdf_check=0; shift ;;
@@ -78,7 +90,7 @@ while [[ $# -gt 0 ]]; do
       [[ -d "$carp" ]] || { echo "❌ La carpeta de imágenes '$carp' no existe." >&2; exit 1; }
       carpetas_imagenes+=("$(cd "$carp" && pwd -P)"); shift ;;
     -h|--help)
-      sed -n '4,26p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '4,27p' "$0" | sed 's/^# \{0,1\}//'
       exit 0 ;;
     --) shift; while [[ $# -gt 0 ]]; do args+=("$1"); shift; done ;;
     -*)
@@ -144,7 +156,7 @@ if [[ -z "${MERMAID_PUPPETEER_CONFIG:-}" ]]; then
     cat > "$puppeteer_tmp" <<JSON
 {
   "executablePath": "$chrome_bin",
-  "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+  "args": ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]
 }
 JSON
     export MERMAID_PUPPETEER_CONFIG="$puppeteer_tmp"
@@ -587,8 +599,8 @@ for archivo in "${archivos[@]}"; do
   if (( force_guia )) || { (( ! no_auto_guia )) && [[ "$abs_archivo" == *"/estudio/guias-rapidas/"* ]]; }; then
     extra_pdf_opts+=(-V "geometry:margin=1.4cm" -V "fontsize=9.5pt" -V "linestretch=1.05")
   fi
-  if [[ "$abs_archivo" == *"/estudio/apuntes/"* ]]; then
-    extra_pdf_opts+=(--toc --toc-depth=2)
+  if (( force_toc )) || [[ "$abs_archivo" == *"/estudio/apuntes/"* ]]; then
+    extra_pdf_opts+=(--toc --toc-depth="${toc_depth:-2}")
   fi
 
   rutas_arr=("$dir_md" "${carpetas_imagenes[@]}" "$MERMAID_CACHE_DIR" "$REPO_ROOT" ".")
@@ -613,6 +625,7 @@ for archivo in "${archivos[@]}"; do
     if pandoc --verbose --defaults="$PDF_DEFAULTS" "${extra_meta[@]}" "${extra_pdf_opts[@]}" \
          --resource-path="$resource_path" --output="$salida_pdf" -- "$entrada" 2>"$log_pandoc"; then
       echo "✔ PDF generado:  $salida_pdf"
+      grep '^\[mermaid\]' "$log_pandoc" >&2 || true
       calidad_rc=0
       verificar_calidad_pdf "$archivo" "$salida_pdf" "$log_pandoc" || calidad_rc=$?
       if (( strict_pdf && calidad_rc != 0 )); then

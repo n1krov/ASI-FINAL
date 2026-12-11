@@ -65,6 +65,7 @@ jobs:
           fi
           echo "PUPPETEER_EXECUTABLE_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
           PUPPETEER_SKIP_DOWNLOAD=true sudo npm install -g @mermaid-js/mermaid-cli
+          echo "Chrome: $CHROME_PATH | mmdc: $(mmdc --version)"
 
       - name: Compilar apuntes, guías rápidas, diagramas y simulacros (PDF y EPUB3)
         shell: bash
@@ -72,7 +73,7 @@ jobs:
           set -euo pipefail
           mapfile -d '' archivos_compilar < <(
             find estudio/apuntes estudio/guias-rapidas estudio/diagramas estudio/simulacros \
-              -type f -name "*.md" ! -name "README.md" -print0 2>/dev/null | sort -z
+              -type f -name "*.md" ! -iname "README.md" -print0 2>/dev/null | sort -z
           )
           if (( ${#archivos_compilar[@]} == 0 )); then
             echo "❌ No se encontraron archivos Markdown en estudio/."

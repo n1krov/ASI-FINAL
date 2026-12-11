@@ -144,7 +144,7 @@ if [[ -z "${MERMAID_PUPPETEER_CONFIG:-}" ]]; then
     cat > "$puppeteer_tmp" <<JSON
 {
   "executablePath": "$chrome_bin",
-  "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+  "args": ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]
 }
 JSON
     export MERMAID_PUPPETEER_CONFIG="$puppeteer_tmp"
@@ -613,6 +613,7 @@ for archivo in "${archivos[@]}"; do
     if pandoc --verbose --defaults="$PDF_DEFAULTS" "${extra_meta[@]}" "${extra_pdf_opts[@]}" \
          --resource-path="$resource_path" --output="$salida_pdf" -- "$entrada" 2>"$log_pandoc"; then
       echo "✔ PDF generado:  $salida_pdf"
+      grep '^\[mermaid\]' "$log_pandoc" >&2 || true
       calidad_rc=0
       verificar_calidad_pdf "$archivo" "$salida_pdf" "$log_pandoc" || calidad_rc=$?
       if (( strict_pdf && calidad_rc != 0 )); then

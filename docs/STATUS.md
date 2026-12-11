@@ -15,6 +15,19 @@
 
 ---
 
+## Completado en Corrección de Pipeline Mermaid y Documentación README (10/12/2026)
+
+1. **Reparación de `mermaid.lua` ante fallo de `--pdfFit` en CI (`ubuntu-24.04`):**
+   - Diagnóstico: en GitHub Actions, `mmdc` falló al generar `.pdf` con `--pdfFit` (`Page.printToPDF` en headless Chrome) para los 4 archivos de `estudio/diagramas/`, mientras los 19 diagramas EPUB (`.png -s 2`) compilaron correctamente; además `>/dev/null 2>&1` ocultaba el error real.
+   - Solución en `toolchain/pandoc/filters/mermaid.lua`: captura de log temporal de `mmdc` para diagnóstico real, validación de archivo no vacío, variable `MERMAID_LATEX_FORMAT` (`auto|pdf|png`, defecto `auto`) con respaldo automático a PNG alta resolución (`-s 2`) cuando `--pdfFit` falla en LaTeX, reutilización del caché PNG entre PDF y EPUB, y `\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{...}`.
+   - Soporte adicional: `\usepackage{graphicx}` garantizado en `toolchain/pandoc/templates/estilo.tex`, flags `--disable-dev-shm-usage --disable-gpu` en `toolchain/bin/md2doc` + propagación de líneas `[mermaid]` en logs PDF, diagnóstico `Chrome | mmdc` y filtro `! -iname "README.md"` en `.github/workflows/publicar-estudio.yml`, y actualización de `docs/specs/toolchain/SPEC.md`.
+2. **Documentación integral con READMEs (`README.md`, `estudio/README.md`, `estudio/flashcards/README.md`, `docs/README.md`, `toolchain/README.md`):**
+   - Portada general en `README.md` (descarga en GitHub Releases, flujo de estudio sin memoria mecánica, autores oficiales y mapa del repo).
+   - Hubs de navegación y uso práctico en `estudio/README.md`, `estudio/flashcards/README.md` (atajos y edición JSON) y `docs/README.md`, más corrección de enlace local roto y documentación de flags/variables en `toolchain/README.md`.
+3. **Verificación:** Validado `estudio/flashcards/build.py` (120 tarjetas), compilación `--all --strict-mermaid --strict-pdf` de los 4 archivos de `estudio/diagramas/` con mock `mmdc` que falla en `--pdfFit` (4 PDFs con 19 PNGs embebidos + 4 EPUBs con reutilización 100% del caché PNG), prueba negativa `--strict-mermaid`, validación de enlaces relativos en los 5 READMEs, `mkrelease --dry-run`, limpieza de `build/` y confirmación de `material/` intacto.
+
+---
+
 ## Completado en Infraestructura Editorial (10/12/2026)
 
 1. **Especificación SDD aprobada:** `docs/specs/toolchain/SPEC.md` (commit `ff952c8`).
@@ -130,4 +143,5 @@
 | 2026-12-10 | `master` | `07d1ed5` | `estudio: mejorar claridad y justificación teórica de las 120 flashcards y recompilar HTML` (`estudio/flashcards/flashcards-data.json`, `estudio/flashcards/ASI-FINAL_Flashcards.html`, `docs/STATUS.md` — 120 tarjetas con justificación teórica explícita, 0 asteriscos simples y sintaxis JS validada). |
 | 2026-12-10 | `master` | `c477328` | `chore: ignorar directorio ASI-test/ en .gitignore` (`.gitignore` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `ff952c8` | `spec: definir especificación de toolchain editorial y publicación en Releases` (`docs/specs/toolchain/SPEC.md` y `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `feat: agregar toolchain editorial (MD->LaTeX/PDF/EPUB + Mermaid) y publicación automática en GitHub Releases` (`.gitignore`, `.github/workflows/publicar-estudio.yml`, `toolchain/`, `docs/01-arquitectura-repo.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `302b002` | `feat: agregar toolchain editorial (MD->LaTeX/PDF/EPUB + Mermaid) y publicación automática en GitHub Releases` (`.gitignore`, `.github/workflows/publicar-estudio.yml`, `toolchain/`, `docs/01-arquitectura-repo.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `n1krov/fix-ci-apuntes-conversion` | *(este commit)* | `fix(toolchain): agregar respaldo PNG y diagnóstico en mermaid.lua y documentar repo con READMEs` (`mermaid.lua`, `estilo.tex`, `md2doc`, `.github/workflows/publicar-estudio.yml`, `docs/specs/toolchain/SPEC.md`, 5 READMEs y `docs/STATUS.md`). |

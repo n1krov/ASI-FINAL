@@ -41,7 +41,7 @@ Proveer un **toolchain editorial autocontenido** (`toolchain/`) y un workflow de
    - Citas `>` renderizadas como cuadros con barra lateral azul y fondo celeste (`estilo.tex` / `estilo-epub.css`).
    - Fórmulas en bloque (`$$ ... $$`) largas partidas automáticamente (`cortar-formulas.lua`) en PDF y renderizadas con MathML en EPUB3.
 4. **Diagramas Mermaid (`mermaid.lua` + `mermaid-config.json`):**
-   - Renderizado mediante `mmdc`: `--pdfFit` para PDF vectorial en LaTeX y `.png -s 2 -b white` para EPUB3, con caché por SHA-1 en `build/.mermaid-cache/`.
+   - Renderizado mediante `mmdc`: intenta `--pdfFit` para PDF vectorial en LaTeX (`MERMAID_LATEX_FORMAT=auto|pdf|png`) y, si `--pdfFit` falla en el entorno Chrome/Puppeteer, cae automáticamente a PNG alta resolución (`-s 2 -b white`) acotado a `width=\linewidth, height=0.85\textheight, keepaspectratio`. En EPUB3 usa `.png -s 2 -b white`, compartiendo caché SHA-1 en `build/.mermaid-cache/` y capturando stderr de `mmdc` para diagnóstico real.
    - Fallback limpio con aviso a `stderr` si `mmdc` no está instalado localmente; fallo obligatorio en CI (`--strict-mermaid` / `STRICT_MERMAID=1`).
 5. **Títulos y CLI local (`toolchain/bin/md2doc`):**
    - Soporta `--pdf`, `--epub`, `--tex` (LaTeX standalone), `--all`, `--guia`, `--strict-pdf`, `--strict-mermaid`, `--no-pdf-check`, `-y`, `-o`.

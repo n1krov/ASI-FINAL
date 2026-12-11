@@ -80,6 +80,7 @@ jobs:
             exit 1
           fi
           ./toolchain/bin/md2doc -y --all --strict-mermaid "${archivos_compilar[@]}"
+          ./toolchain/bin/mkcompendio --all --strict-mermaid
           echo "=== Artefactos generados en build/ ==="
           find build -maxdepth 3 -type f ! -path 'build/.mermaid-cache/*' | sort
 

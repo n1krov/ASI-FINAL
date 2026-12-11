@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# ==============================================================================
+# SCRIPT: mkcompendio (toolchain/bin/mkcompendio)
+# DESCRIPCIÓN:
+#   Genera un compendio unificado e indexado (con TOC y capítulos separados)
+#   por cada carpeta de estudio (guias-rapidas, apuntes, diagramas, simulacros)
+#   combinando todos sus Markdown (excluyendo README.md) en PDF y/o EPUB3.
+#
+# USO:
+#   toolchain/bin/mkcompendio [opciones] [subcarpeta ...]
+#     --pdf                Generar solo PDF
+#     --epub               Generar solo EPUB3
+#     --tex                Generar solo LaTeX (.tex)
+#     --all                Generar PDF y EPUB3 (defecto si no se indica formato)
+#     --strict-pdf         Reenviar --strict-pdf a md2doc
+#     --strict-mermaid     Reenviar --strict-mermaid a md2doc
+#     --no-pdf-check       Reenviar --no-pdf-check a md2doc
+#     --build-dir <dir>    Carpeta base de salida (defecto: <repo>/build)
+#     subcarpeta           Opcional: guias-rapidas, apuntes, diagramas, simulacros
+# ==============================================================================
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+TOOLCHAIN_DIR="$(cd "$SCRIPT_DIR/.." && pwd -P)"
+REPO_ROOT="$(cd "$TOOLCHAIN_DIR/.." && pwd -P)"
+BUILD_DIR="$REPO_ROOT/build"
+
+gen_pdf=0
+gen_epub=0
+gen_tex=0
+pass_flags=()
+targets=()
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --pdf)            gen_pdf=1; shift ;;
+    --epub)           gen_epub=1; shift ;;
+    --tex)            gen_tex=1; shift ;;
+    --all)            gen_pdf=1; gen_epub=1; shift ;;
+    --strict-pdf)     pass_flags+=(--strict-pdf); shift ;;
+    --strict-mermaid) pass_flags+=(--strict-mermaid); shift ;;
+    --no-pdf-check)   pass_flags+=(--no-pdf-check); shift ;;
+    --build-dir)
+      [[ $# -ge 2 ]] || { echo "❌ Falta argumento para --build-dir." >&2; exit 1; }
+      BUILD_DIR="$2"; shift 2 ;;
+    --build-dir=*)
+      BUILD_DIR="${1#*=}"; shift ;;
+    -h|--help)
+      sed -n '4,21p' "$0" | sed 's/^# \{0,1\}//'
+      exit 0 ;;
+    -*)
+      echo "❌ Opción no válida en mkcompendio: $1" >&2
+      exit 1 ;;
+    *)
+      t="${1#./}"
+      t="${t#estudio/}"
+      t="${t%/}"
+      targets+=("$t")
+      shift ;;
+  esac
+done
+
+fmt_flags=()
+(( gen_pdf ))  && fmt_flags+=(--pdf)
+(( gen_epub )) && fmt_flags+=(--epub)
+(( gen_tex ))  && fmt_flags+=(--tex)
+if (( ${#fmt_flags[@]} == 0 )); then
+  fmt_flags=(--all)
+fi
+
+if (( ${#targets[@]} == 0 )); then
+  targets=(guias-rapidas apuntes diagramas simulacros)
+fi
+
+TMP_WORK="$(mktemp -d)"
+trap 'rm -rf "$TMP_WORK"' EXIT
+
+procesados=0
+
+for rel_dir in "${targets[@]}"; do
+  case "$rel_dir" in
+    guias-rapidas)
+      out_base="Guias-Rapidas-Completas"
+      titulo="ASI-FINAL — Guías Rápidas de Defensa y Blindaje Crítico (Compendio Completo)"
+      extra_flags=(--guia)
+      ;;
+    apuntes)
+      out_base="Apuntes-Completos"
+      titulo="ASI-FINAL — Apuntes Explicativos: Teoría Oficial + DVP Chaco (Compendio Completo)"
+      extra_flags=()
+      ;;
+    diagramas)
+      out_base="Diagramas-Completos"
+      titulo="ASI-FINAL — Diagramas Visuales y Árboles de Decisión (Compendio Completo)"
+      extra_flags=()
+      ;;
+    simulacros)
+      out_base="Simulacros-Completos"
+      titulo="ASI-FINAL — Simulacros de Defensa y Pautas del Examen (Compendio Completo)"
+      extra_flags=()
+      ;;
+    *)
+      echo "❌ Subcarpeta desconocida para compendio: '$rel_dir' (permitidas: guias-rapidas, apuntes, diagramas, simulacros)." >&2
+      exit 1 ;;
+  esac
+
+  src_dir="$REPO_ROOT/estudio/$rel_dir"
+  if [[ ! -d "$src_dir" ]]; then
+    echo "ℹ️  Saltando '$rel_dir': no existe $src_dir."
+    continue
+  fi
+
+  mapfile -d '' archivos < <(
+    find "$src_dir" -type f -name "*.md" ! -iname "README.md" -print0 | LC_ALL=C sort -z
+  )
+  if (( ${#archivos[@]} == 0 )); then
+    echo "ℹ️  Saltando '$rel_dir': sin archivos .md para compendiar."
+    continue
+  fi
+
+  combined_md="$TMP_WORK/${out_base}.md"
+  {
+    printf '%s\n' "---"
+    printf 'title: "%s"\n' "$titulo"
+    printf '%s\n' 'subtitle: "Administración de Sistemas de Información (UTN FRRe) — Caso DVP Chaco"'
+    printf '%s\n' "lang: es"
+    printf '%s\n' "---"
+  } > "$combined_md"
+
+  for md_file in "${archivos[@]}"; do
+    {
+      printf '\n```{=latex}\n\\clearpage\n```\n\n'
+      sed '1s/^\xEF\xBB\xBF//' "$md_file"
+      printf '\n'
+    } >> "$combined_md"
+  done
+
+  echo "📚 Generando compendio '$rel_dir' (${#archivos[@]} archivo(s)) -> $BUILD_DIR/$rel_dir/${out_base}"
+  "$SCRIPT_DIR/md2doc" -y "${fmt_flags[@]}" "${pass_flags[@]}" --toc --toc-depth=2 "${extra_flags[@]}" -i "$src_dir" -o "$BUILD_DIR/$rel_dir" "$combined_md"
+  procesados=$(( procesados + 1 ))
+done
+
+if (( procesados == 0 )); then
+  echo "❌ No se generó ningún compendio." >&2
+  exit 1
+fi
+
+echo "✅ Compendios generados ($procesados carpeta(s))."

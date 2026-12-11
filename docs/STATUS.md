@@ -15,6 +15,21 @@
 
 ---
 
+## Completado en Compendios Unificados e Indexados por Carpeta (10/12/2026)
+
+1. **Opciones `--toc` y `--toc-depth` en `toolchain/bin/md2doc`:** Permite activar tabla de contenidos con profundidad configurable (`1`–`6`, defecto `2`) desde CLI.
+2. **Nuevo script `toolchain/bin/mkcompendio`:** Combina ordenadamente todos los `.md` de cada carpeta de `estudio/` (excluyendo `README.md`) con portada YAML, índice (`--toc --toc-depth=2`), saltos de capítulo `\clearpage` en PDF y separación nativa por capítulos en EPUB3:
+   - `Guias-Rapidas-Completas.{pdf,epub}` (con perfil compacto `--guia`)
+   - `Apuntes-Completos.{pdf,epub}`
+   - `Diagramas-Completos.{pdf,epub}`
+   - `Simulacros-Completos.{pdf,epub}` *(automático cuando existan `.md` en Fase 6)*
+3. **Integración en `toolchain/bin/mkrelease` y `.github/workflows/publicar-estudio.yml`:**
+   - El workflow de CI ejecuta `./toolchain/bin/mkcompendio --all --strict-mermaid` luego de compilar los individuales, reutilizando al 100% el caché PNG de Mermaid.
+   - `mkrelease` publica cada `*-Completos.{pdf,epub}` sin prefijo duplicado en la línea destacada `📚 Todo junto (compendio indexado)` de cada sección y los empaqueta dentro del `.zip` de carpeta y `ASI-FINAL-Completo.zip`.
+4. **Verificación completa y limpieza:** Compilados los 11 individuales + 3 compendios con `--all --strict-mermaid --strict-pdf` (0 avisos de calidad PDF, 19 imágenes en `Diagramas-Completos.pdf`, TOC verificado en página 1 de los 3 PDFs, capítulos separados y 0 `\clearpage` en los 3 EPUBs), `mkrelease --dry-run` (34 assets en 4 bloques), `build/` eliminado y `material/` intacto.
+
+---
+
 ## Completado en Corrección de Pipeline Mermaid y Documentación README (10/12/2026)
 
 1. **Reparación de `mermaid.lua` ante fallo de `--pdfFit` en CI (`ubuntu-24.04`):**
@@ -144,4 +159,5 @@
 | 2026-12-10 | `master` | `c477328` | `chore: ignorar directorio ASI-test/ en .gitignore` (`.gitignore` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `ff952c8` | `spec: definir especificación de toolchain editorial y publicación en Releases` (`docs/specs/toolchain/SPEC.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `302b002` | `feat: agregar toolchain editorial (MD->LaTeX/PDF/EPUB + Mermaid) y publicación automática en GitHub Releases` (`.gitignore`, `.github/workflows/publicar-estudio.yml`, `toolchain/`, `docs/01-arquitectura-repo.md` y `docs/STATUS.md`). |
-| 2026-12-10 | `n1krov/fix-ci-apuntes-conversion` | *(este commit)* | `fix(toolchain): agregar respaldo PNG y diagnóstico en mermaid.lua y documentar repo con READMEs` (`mermaid.lua`, `estilo.tex`, `md2doc`, `.github/workflows/publicar-estudio.yml`, `docs/specs/toolchain/SPEC.md`, 5 READMEs y `docs/STATUS.md`). |
+| 2026-12-10 | `n1krov/fix-ci-apuntes-conversion` | `3847ee0` | `fix(toolchain): agregar respaldo PNG y diagnóstico en mermaid.lua y documentar repo con READMEs` (`mermaid.lua`, `estilo.tex`, `md2doc`, `.github/workflows/publicar-estudio.yml`, `docs/specs/toolchain/SPEC.md`, 5 READMEs y `docs/STATUS.md`). |
+| 2026-12-10 | `n1krov/fix-ci-apuntes-conversion` | *(este commit)* | `feat(toolchain): generar compendios unificados e indexados (PDF y EPUB) por carpeta` (`mkcompendio`, `md2doc`, `mkrelease`, `.github/workflows/publicar-estudio.yml`, `SPEC.md`, READMEs y `docs/STATUS.md`). |

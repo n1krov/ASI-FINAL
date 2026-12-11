@@ -1,7 +1,7 @@
 # Hub de Estudio (`estudio/`)
 
 > **Objetivo:** Centralizar todos los entregables generados a partir de `docs/specs/` y `docs/03-mapa-tpi-teoria.md` para dominar el final de **ASI (UTN FRRe)** sobre el caso transversal **DVP Chaco** sin memoria mecánica.  
-> **Descarga compilada (PDF / EPUB / HTML):** [Último Release (`estudio-al-dia`)](https://github.com/n1krov/ASI-FINAL/releases/latest)
+> **Descarga compilada (PDF / EPUB / HTML):** [Último Release (`estudio-al-dia`)](https://github.com/n1krov/ASI-FINAL/releases/latest) *(incluye archivos individuales y un compendio completo indexado en PDF/EPUB por cada carpeta)*.
 
 ---
 

@@ -206,18 +206,41 @@ for entrada in "${bloques[@]}"; do
     done | LC_ALL=C sort -u
   )
 
+  compendio_base="${zip_name%.zip}"
+  compendio_links=()
+  if [[ -f "$carpeta/${compendio_base}.pdf" ]]; then
+    cp "$carpeta/${compendio_base}.pdf" "$STAGE_DIR/${compendio_base}.pdf"
+    compendio_links+=("[📄 PDF Completo](${BASE_URL}/${compendio_base}.pdf)")
+  fi
+  if [[ -f "$carpeta/${compendio_base}.epub" ]]; then
+    cp "$carpeta/${compendio_base}.epub" "$STAGE_DIR/${compendio_base}.epub"
+    compendio_links+=("[📱 EPUB Completo](${BASE_URL}/${compendio_base}.epub)")
+  fi
+
   {
     echo "---"
     echo ""
     echo "## ${titulo_sec}"
     echo ""
-    echo "📦 **[Descargar carpeta completa (${zip_name})](${BASE_URL}/${zip_name})**"
+    if (( ${#compendio_links[@]} > 0 )); then
+      if (( ${#compendio_links[@]} == 2 )); then
+        compendio_links_str="${compendio_links[0]} · ${compendio_links[1]}"
+      else
+        compendio_links_str="${compendio_links[0]}"
+      fi
+      echo "📚 **Todo junto (compendio indexado):** ${compendio_links_str}"
+      echo ""
+      echo "📦 **[Descargar carpeta completa (${zip_name})](${BASE_URL}/${zip_name})** *(individuales + compendio)*"
+    else
+      echo "📦 **[Descargar carpeta completa (${zip_name})](${BASE_URL}/${zip_name})**"
+    fi
     echo ""
     echo "| Documento | Descarga directa |"
     echo "| :--- | :---: |"
   } >> "$NOTAS"
 
   for base_rel in "${bases_ordenadas[@]}"; do
+    [[ "$base_rel" == "$compendio_base" ]] && continue
     nombre_archivo="$(basename "$base_rel")"
     md_origen="$REPO_ROOT/estudio/$rel_dir/${base_rel}.md"
     nombre_mostrar="$(titulo_desde_md "$md_origen" "$nombre_archivo")"

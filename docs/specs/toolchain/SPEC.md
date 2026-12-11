@@ -8,8 +8,9 @@
 
 ## 1. Objetivo
 
-Proveer un **toolchain editorial autocontenido** (`toolchain/`) y un workflow de GitHub Actions (`.github/workflows/publicar-estudio.yml`) sin Docker que, ante cada push a `master` (o ejecución manual `workflow_dispatch`), compile automáticamente todos los entregables Markdown de `estudio/` y las flashcards HTML, y publique o actualice un **GitHub Release continuo (`estudio-al-dia`, marcado como `Latest`)** con:
+Proveer un **toolchain editorial autocontenido** (`toolchain/`) y un workflow de GitHub Actions (`.github/workflows/publicar-estudio.yml`) sin Docker que, ante cada push a `master` (o ejecución manual `workflow_dispatch`), compile automáticamente todos los entregables Markdown de `estudio/` (individuales y **compendios unificados indexados** por carpeta mediante `mkcompendio`) y las flashcards HTML, y publique o actualice un **GitHub Release continuo (`estudio-al-dia`, marcado como `Latest`)** con:
 - Descarga individual en 1 clic por documento: **`[📄 PDF]`**, **`[📱 EPUB]`** y **`[🌐 HTML Interactivo]`** (flashcards).
+- Compendio unificado e indexado por carpeta (**`[📄 PDF Completo]`** y **`[📱 EPUB Completo]`**: `Guias-Rapidas-Completas`, `Apuntes-Completos`, `Diagramas-Completos`, `Simulacros-Completos`).
 - Paquetes **`.zip` por directorio** (`Apuntes-Completos.zip`, `Guias-Rapidas-Completas.zip`, `Diagramas-Completos.zip`, `Simulacros-Completos.zip`, `Flashcards-Interactivas.zip`).
 - Paquete integrador total **`ASI-FINAL-Completo.zip`**.
 
@@ -19,10 +20,10 @@ Proveer un **toolchain editorial autocontenido** (`toolchain/`) y un workflow de
 
 | Origen en el repo | Salida compilada (`build/`) | Paquete `.zip` en Release | Notas específicas |
 |---|---|---|---|
-| `estudio/apuntes/*.md` | `build/apuntes/<nombre>.{pdf,epub,tex}` | `Apuntes-Completos.zip` | Activa TOC (`--toc --toc-depth=2`) en PDF |
-| `estudio/guias-rapidas/*.md` | `build/guias-rapidas/<nombre>.{pdf,epub,tex}` | `Guias-Rapidas-Completas.zip` | Auto-activa perfil `--guia` (`margin=1.4cm`, `9.5pt`, `linestretch=1.05`) |
-| `estudio/diagramas/*.md` | `build/diagramas/<nombre>.{pdf,epub,tex}` | `Diagramas-Completos.zip` | Renderiza bloques `mermaid` a PDF vectorial / PNG 2x |
-| `estudio/simulacros/*.md` | `build/simulacros/<nombre>.{pdf,epub,tex}` | `Simulacros-Completos.zip` | Se incluye automáticamente cuando existan archivos |
+| `estudio/apuntes/*.md` | `build/apuntes/<nombre>.{pdf,epub,tex}` + `Apuntes-Completos.{pdf,epub}` | `Apuntes-Completos.zip` | Activa TOC (`--toc --toc-depth=2`) en PDF |
+| `estudio/guias-rapidas/*.md` | `build/guias-rapidas/<nombre>.{pdf,epub,tex}` + `Guias-Rapidas-Completas.{pdf,epub}` | `Guias-Rapidas-Completas.zip` | Auto-activa perfil `--guia` (`margin=1.4cm`, `9.5pt`, `linestretch=1.05`) |
+| `estudio/diagramas/*.md` | `build/diagramas/<nombre>.{pdf,epub,tex}` + `Diagramas-Completos.{pdf,epub}` | `Diagramas-Completos.zip` | Renderiza bloques `mermaid` a PDF vectorial / PNG 2x |
+| `estudio/simulacros/*.md` | `build/simulacros/<nombre>.{pdf,epub,tex}` + `Simulacros-Completos.{pdf,epub}` | `Simulacros-Completos.zip` | Se incluye automáticamente cuando existan archivos |
 | `estudio/flashcards/` | `build/flashcards/ASI-FINAL_Flashcards.html` | `Flashcards-Interactivas.zip` | Ejecuta `python3 estudio/flashcards/build.py` + descarga directa HTML |
 | Todo `build/` | — | `ASI-FINAL-Completo.zip` | Contiene todas las subcarpetas compiladas |
 
@@ -43,10 +44,11 @@ Proveer un **toolchain editorial autocontenido** (`toolchain/`) y un workflow de
 4. **Diagramas Mermaid (`mermaid.lua` + `mermaid-config.json`):**
    - Renderizado mediante `mmdc`: intenta `--pdfFit` para PDF vectorial en LaTeX (`MERMAID_LATEX_FORMAT=auto|pdf|png`) y, si `--pdfFit` falla en el entorno Chrome/Puppeteer, cae automáticamente a PNG alta resolución (`-s 2 -b white`) acotado a `width=\linewidth, height=0.85\textheight, keepaspectratio`. En EPUB3 usa `.png -s 2 -b white`, compartiendo caché SHA-1 en `build/.mermaid-cache/` y capturando stderr de `mmdc` para diagnóstico real.
    - Fallback limpio con aviso a `stderr` si `mmdc` no está instalado localmente; fallo obligatorio en CI (`--strict-mermaid` / `STRICT_MERMAID=1`).
-5. **Títulos y CLI local (`toolchain/bin/md2doc`):**
-   - Soporta `--pdf`, `--epub`, `--tex` (LaTeX standalone), `--all`, `--guia`, `--strict-pdf`, `--strict-mermaid`, `--no-pdf-check`, `-y`, `-o`.
+5. **Títulos, compendios y CLI local (`toolchain/bin/md2doc` y `toolchain/bin/mkcompendio`):**
+   - `md2doc` soporta `--pdf`, `--epub`, `--tex` (LaTeX standalone), `--all`, `--guia`, `--toc`, `--toc-depth N`, `--strict-pdf`, `--strict-mermaid`, `--no-pdf-check`, `-y`, `-o`.
    - Extrae automáticamente el primer `# H1` como `title` (cuando no hay YAML frontmatter) evitando duplicarlo en el cuerpo.
    - Incluye el verificador automático de calidad PDF (`Overfull \vbox`, `Overfull \hbox > 12pt`, `Float too large`, `Missing character`, páginas en blanco, invasión de márgenes).
+   - `mkcompendio` combina todos los `.md` de cada carpeta de estudio (excluyendo `README.md`) con portada YAML, índice (`--toc --toc-depth=2`) y saltos de capítulo `\clearpage`, generando `*-Completos.{pdf,epub}` dentro de `build/<carpeta>/`.
 6. **Publicación atómica (`toolchain/bin/mkrelease`):**
    - Default `--repo n1krov/ASI-FINAL`, `--tag estudio-al-dia` (`Latest`), más soporte `--historical` para tags `v*` y `--dry-run` para pruebas locales.
    - Sube assets con `--clobber` y elimina solo assets huérfanos obsoletos.

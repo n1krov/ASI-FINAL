@@ -12,6 +12,7 @@ Cada actualización en `master` compila automáticamente los documentos Markdown
 
 - **[GitHub Releases — Última versión (`estudio-al-dia`)](https://github.com/n1krov/ASI-FINAL/releases/latest)**
   - Descarga individual por archivo en **`[📄 PDF]`**, **`[📱 EPUB]`** y **`[🌐 HTML Interactivo]`**.
+  - **Compendio completo indexado por carpeta** (`[📄 PDF Completo]` y `[📱 EPUB Completo]`: todos los archivos de cada sección unidos con índice y capítulos).
   - Paquetes **`.zip`** por sección (`Guias-Rapidas-Completas.zip`, `Apuntes-Completos.zip`, `Diagramas-Completos.zip`, `Flashcards-Interactivas.zip`).
   - Paquete integrador completo **`ASI-FINAL-Completo.zip`**.
 

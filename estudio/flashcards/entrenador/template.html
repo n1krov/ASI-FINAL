@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASI-FINAL · Entrenador por Apuntes (Multi-Formato)</title>
+<style>
+:root{
+  --bg:#eef2f7;--grid:#e1e7f0;--surface:#ffffff;--side:#f8fafc;--soft:#f1f5f9;
+  --ink:#131b2e;--muted:#58637a;--line:#d5dde8;--rule:#e5eaf2;
+  --accent:#2948d6;--accent-ink:#ffffff;--accent-soft:#e8edff;
+  --ok:#147850;--ok-soft:#dcf5ea;--warn:#a8550b;--warn-soft:#fdecd8;--bad:#c42b3b;--bad-soft:#fde7ea;
+  --tpi:#b45309;--tpi-soft:#fef3c7;--flanco:#9d174d;--flanco-soft:#fce7f3;
+  --u0:#2948d6;--u1:#2948d6;--u3:#7448db;--u6:#4f7a12;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --fs:1rem;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1320;--grid:#141c2e;--surface:#151d2e;--side:#111827;--soft:#1c2539;
+    --ink:#e8edf6;--muted:#9aa6be;--line:#2a354d;--rule:#212a3e;
+    --accent:#8ea4ff;--accent-ink:#0d1320;--accent-soft:#1e2952;
+    --ok:#5fd49e;--ok-soft:#163829;--warn:#f1a55e;--warn-soft:#3d2a14;--bad:#f87171;--bad-soft:#3f1b22;
+    --tpi:#fbbf24;--tpi-soft:#3d2d0e;--flanco:#f472b6;--flanco-soft:#3f182e;
+    --u0:#8ea4ff;--u1:#8ea4ff;--u3:#b79eff;--u6:#a4d658;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1320;--grid:#141c2e;--surface:#151d2e;--side:#111827;--soft:#1c2539;
+  --ink:#e8edf6;--muted:#9aa6be;--line:#2a354d;--rule:#212a3e;
+  --accent:#8ea4ff;--accent-ink:#0d1320;--accent-soft:#1e2952;
+  --ok:#5fd49e;--ok-soft:#163829;--warn:#f1a55e;--warn-soft:#3d2a14;--bad:#f87171;--bad-soft:#3f1b22;
+  --tpi:#fbbf24;--tpi-soft:#3d2d0e;--flanco:#f472b6;--flanco-soft:#3f182e;
+  --u0:#8ea4ff;--u1:#8ea4ff;--u3:#b79eff;--u6:#a4d658;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;color:var(--ink);font:400 16px/1.55 var(--body);
+  -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.app{height:100%;display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.side{background:var(--side);border-right:1px solid var(--line);overflow-y:auto;padding:16px 15px;display:flex;flex-direction:column;gap:13px}
+.brand{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.brand h1{font:800 1.24rem/1.12 var(--display);margin:0}
+.brand .sub{margin:4px 0 0;color:var(--muted);font-size:.8rem;line-height:1.35}
+.icon-row{display:flex;gap:5px;flex:none}
+.icon-btn{min-width:34px;height:34px;border:1px solid var(--line);background:var(--surface);border-radius:9px;font:600 .82rem/1 var(--body);display:grid;place-items:center;padding:0 8px}
+.icon-btn:hover{border-color:var(--accent)}
+
+.prog{display:grid;gap:6px}
+.prog-row{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--muted)}
+.prog-row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:99px;background:var(--rule);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}.bar .k{background:var(--ok)}.bar .r{background:var(--warn)}.bar .b{background:var(--bad);opacity:.48}
+
+.sec-t{font:600 .68rem/1 var(--mono);letter-spacing:.08em;color:var(--muted);margin:0 0 6px;text-transform:uppercase}
+.units{display:grid;gap:4px}
+.unit{--hue:var(--u1);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:3px 8px;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:7px 9px}
+.unit:hover:not(:disabled){background:var(--surface);border-color:var(--line)}
+.unit[aria-pressed="true"]{background:var(--surface);border-color:var(--hue);box-shadow:inset 4px 0 0 var(--hue)}
+.unit:disabled{opacity:.52;cursor:not-allowed}
+.unit .n{font:600 .74rem/1 var(--mono);color:var(--hue)}
+.unit .nm{font-weight:600;font-size:.85rem;line-height:1.25}
+.unit .pg{font:500 .7rem/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.unit .mini{grid-column:2/4;height:3px;border-radius:9px;background:var(--rule);overflow:hidden}
+.unit .mini i{display:block;height:100%;background:var(--ok)}
+
+.sections{display:grid;gap:3px;max-height:220px;overflow-y:auto;padding-right:2px}
+.sec-btn{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;text-align:left;border:1px solid transparent;background:transparent;border-radius:9px;padding:6px 9px;font-size:.81rem;line-height:1.25}
+.sec-btn:hover{background:var(--surface);border-color:var(--line)}
+.sec-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.sec-btn .cnt{font:500 .7rem/1 var(--mono);color:var(--muted)}
+.sec-btn .sbar{grid-column:1/3;height:3px;border-radius:9px;background:var(--rule);overflow:hidden}
+.sec-btn .sbar i{display:block;height:100%;background:var(--ok)}
+
+.seg{display:grid;gap:4px;background:var(--rule);padding:4px;border-radius:11px}
+.seg-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg-btn{border:0;background:transparent;border-radius:8px;padding:6px 4px;display:grid;justify-items:center;gap:2px;font-weight:600;font-size:.76rem;line-height:1.15;text-align:center}
+.seg-btn[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(19,27,46,.16)}
+.seg-btn .cnt{font:400 .68rem/1 var(--mono);color:var(--muted)}
+.seg-btn.tpi-tab[aria-pressed="true"]{color:var(--tpi)}
+.seg-btn.fl-tab[aria-pressed="true"]{color:var(--flanco)}
+
+.fmt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--rule);padding:4px;border-radius:11px}
+.level-desc{margin:5px 2px 0;color:var(--muted);font-size:.77rem;line-height:1.35}
+
+.rev-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 10px;font-weight:600;font-size:.82rem}
+.rev-toggle[aria-pressed="true"]{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+
+.side-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 9px;font-weight:600;font-size:.81rem}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.42;cursor:default}
+
+.side-foot{margin-top:auto;display:grid;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
+.kbd{color:var(--muted);font-size:.73rem;margin:0;line-height:1.7}
+.kbd kbd{font:500 .69rem/1 var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:var(--surface)}
+.sync{font:500 .71rem/1.3 var(--mono);color:var(--muted)}
+
+.main{min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;height:100%;padding:16px 24px 14px;gap:10px}
+.deck-head{display:flex;flex-direction:column;gap:8px;max-width:920px;width:100%;margin:0 auto}
+.deck-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.deck-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font:600 .77rem/1.1 var(--body);color:var(--ink)}
+.pill-btn:hover:not(:disabled){border-color:var(--accent)}
+.pill-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.pill-btn.smart-pill[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.pill-btn.armed{border-color:var(--bad);background:var(--bad);color:var(--surface)}
+.pill-btn.subtle{color:var(--muted);font-weight:500}
+.pill-btn:disabled{opacity:.4;cursor:default}
+.counter{font:600 .83rem/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+
+.smart-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 11px}
+.smart-stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.77rem;color:var(--muted)}
+.st-pill{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}.st-pill b{color:var(--ink)}
+.st-pill .dot{width:8px;height:8px;border-radius:99px;display:inline-block}
+.st-pill.bad .dot{background:var(--bad)}.st-pill.rev .dot{background:var(--warn)}.st-pill.ok .dot{background:var(--ok)}
+.sm-pct{font:600 .75rem/1 var(--mono);color:var(--ok);background:var(--ok-soft);padding:3px 7px;border-radius:999px}
+.smart-strip-right{display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end;min-width:150px}
+.smart-bar{flex:1;min-width:70px;max-width:160px}
+
+.pips{display:flex;gap:4px;flex-wrap:wrap}
+.pip{min-width:27px;height:26px;padding:0 5px;border-radius:7px;border:1px solid var(--line);background:var(--surface);font:500 .72rem/1 var(--mono);display:grid;place-items:center}
+.pip.k{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pip.r{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.pip[aria-current="true"]{outline:2px solid var(--accent);outline-offset:1px}
+
+.card{
+  --hue:var(--u1);flex:1;min-height:0;max-width:920px;width:100%;margin:0 auto;
+  background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--hue);
+  border-radius:18px;box-shadow:0 1px 0 var(--line),0 18px 42px -30px rgba(19,27,46,.55);
+  overflow-y:auto;overscroll-behavior:contain;font-size:var(--fs);
+  padding:22px 26px;display:flex;flex-direction:column;gap:14px;
+}
+.card:focus{outline:none}
+.show-anim{animation:rise .18s ease-out}
+@keyframes rise{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{font:600 .71rem/1 var(--mono);border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted);background:var(--surface)}
+.chip.unit-chip{color:var(--hue);border-color:var(--hue)}
+.chip.fmt-chip{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.chip.tpi-chip{color:var(--tpi);border-color:var(--tpi);background:var(--tpi-soft)}
+.chip.fl-chip{color:var(--flanco);border-color:var(--flanco);background:var(--flanco-soft)}
+.chip.stage-ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.chip.stage-rev{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+.chip.stage-bad{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+
+.prompt{font:600 1.15em/1.45 var(--body);margin:0;color:var(--ink)}
+.hint-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hint-box{background:var(--soft);border:1px dashed var(--line);border-radius:11px;padding:9px 12px;font-size:.9em;color:var(--muted)}
+.hint-box strong{color:var(--ink)}
+
+/* V/F */
+.vf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.vf-btn{
+  border:2px solid var(--line);background:var(--soft);border-radius:14px;padding:18px 16px;
+  font:700 1.05em/1.2 var(--display);display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:border-color .12s,transform .08s,background .12s;
+}
+.vf-btn:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
+.vf-btn.is-correct{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.vf-btn.is-wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.vf-btn.is-missed{border-color:var(--ok);border-style:dashed;color:var(--ok)}
+
+/* Options (Single & Multi) */
+.opts-note{font:500 .8rem/1.3 var(--mono);color:var(--muted);margin:0}
+.opts{display:grid;gap:9px}
+.opt{
+  width:100%;text-align:left;border:1.5px solid var(--line);background:var(--soft);border-radius:13px;
+  padding:11px 14px;display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:10px;
+  transition:border-color .12s,background .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--surface)}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt.is-correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-missed{border-color:var(--warn);background:var(--warn-soft)}
+.opt-key{
+  width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--surface);
+  font:600 .76rem/1 var(--mono);display:grid;place-items:center;flex:none;margin-top:1px;
+}
+.opt[aria-checked="true"] .opt-key{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt.is-correct .opt-key{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.is-wrong .opt-key{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt-txt{font-size:.96em;line-height:1.45}
+.opt-badge{font:600 .72rem/1 var(--mono);padding:4px 7px;border-radius:999px;white-space:nowrap}
+.opt-badge.ok{background:var(--ok);color:#fff}
+.opt-badge.bad{background:var(--bad);color:#fff}
+.opt-badge.miss{background:var(--warn);color:#fff}
+.opt-fb{grid-column:2/4;font-size:.83em;color:var(--muted);margin-top:2px;line-height:1.35}
+
+/* Drag & Drop */
+.dnd-help{font:500 .79rem/1.35 var(--mono);color:var(--muted);margin:0}
+.dnd-bank{
+  display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:10px;border-radius:12px;
+  background:var(--soft);border:1.5px dashed var(--line);align-items:flex-start;
+}
+.dnd-bank.drag-over{border-color:var(--accent);background:var(--accent-soft)}
+.dnd-chip{
+  border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 11px;
+  font-size:.89em;line-height:1.35;text-align:left;display:inline-flex;align-items:center;gap:7px;
+  box-shadow:0 1px 2px rgba(19,27,46,.08);max-width:100%;
+}
+.dnd-chip[draggable="true"]{cursor:grab}
+.dnd-chip:hover:not(:disabled){border-color:var(--accent)}
+.dnd-chip.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
+.dnd-chip.is-correct{border-color:var(--ok);background:var(--ok-soft)}
+.dnd-chip.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
+
+.zones-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.zone{
+  border:1.5px solid var(--line);background:var(--side);border-radius:13px;padding:10px 11px;
+  display:flex;flex-direction:column;gap:8px;min-height:112px;
+}
+.zone.drag-over,.zone.can-drop{border-color:var(--accent);background:var(--accent-soft)}
+.zone-head{border-bottom:1px solid var(--rule);padding-bottom:6px}
+.zone-title{font:700 .92em/1.25 var(--display);margin:0}
+.zone-sub{font-size:.77em;color:var(--muted);margin:2px 0 0;line-height:1.3}
+.zone-items{display:flex;flex-direction:column;gap:6px;flex:1}
+.zone-empty{font-size:.78em;color:var(--muted);font-style:italic;padding:6px 2px}
+.dnd-fix{font:500 .74rem/1.3 var(--mono);color:var(--bad);margin-top:2px}
+
+.order-list{display:grid;gap:8px}
+.order-row{
+  display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;
+  border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:8px 11px;
+}
+.order-row.drag-over{border-color:var(--accent);background:var(--accent-soft)}
+.order-row.is-correct{border-color:var(--ok);background:var(--ok-soft)}
+.order-row.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.order-num{
+  width:26px;height:26px;border-radius:99px;background:var(--surface);border:1px solid var(--line);
+  font:700 .78rem/1 var(--mono);display:grid;place-items:center;
+}
+.order-arrows{display:flex;gap:4px}
+.ord-btn{border:1px solid var(--line);background:var(--surface);border-radius:7px;width:28px;height:28px;font:700 .8rem/1 var(--mono);display:grid;place-items:center}
+.ord-btn:hover:not(:disabled){border-color:var(--accent)}
+
+/* Flashcard answer */
+.fc-ans{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:14px 16px;line-height:1.6}
+.fc-ans p{margin:0 0 8px}.fc-ans p:last-child{margin:0}
+.fc-ans ul{margin:6px 0 10px;padding-left:20px}.fc-ans li{margin:4px 0}
+.fc-ans code{font-family:var(--mono);font-size:.88em;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+
+/* Action & Feedback */
+.action-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.primary{
+  border:0;border-radius:11px;padding:10px 18px;font-weight:700;font-size:.9rem;
+  background:var(--accent);color:var(--accent-ink);
+}
+.primary:disabled{opacity:.42;cursor:default}
+.secondary{border:1px solid var(--line);border-radius:11px;padding:9px 14px;font-weight:600;font-size:.86rem;background:var(--surface)}
+.secondary:hover:not(:disabled){border-color:var(--accent)}
+
+.feedback{border-radius:14px;padding:14px 16px;border:1.5px solid var(--line);background:var(--side);display:grid;gap:10px}
+.feedback.ok{border-color:var(--ok);background:var(--ok-soft)}
+.feedback.partial{border-color:var(--warn);background:var(--warn-soft)}
+.feedback.bad{border-color:var(--bad);background:var(--bad-soft)}
+.fb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fb-title{font:800 1em/1.2 var(--display);margin:0}
+.fb-explain{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:.92em;line-height:1.55;color:var(--ink)}
+.fb-explain-lbl{font:700 .71rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 5px}
+.fb-explain p{margin:0 0 6px}.fb-explain p:last-child{margin:0}
+.fb-explain code{font-family:var(--mono);font-size:.87em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+.fb-src{font:500 .74rem/1.35 var(--mono);color:var(--muted)}
+
+.rate-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.rate-lbl{font:600 .75rem/1 var(--mono);color:var(--muted);margin-right:2px}
+.rate{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 12px;font-weight:600;font-size:.82rem}
+.rate.bad:hover,.rate.bad[aria-pressed="true"]{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.rate.rev:hover,.rate.rev[aria-pressed="true"]{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.rate.know:hover,.rate.know[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+
+.deck-foot{max-width:920px;width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-btn{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:9px 15px;font-weight:600;font-size:.86rem}
+.nav-btn:hover:not(:disabled){border-color:var(--accent)}
+.nav-btn:disabled{opacity:.4;cursor:default}
+
+.empty-box{margin:auto;text-align:center;max-width:460px;display:grid;gap:10px;justify-items:center;padding:20px 10px}
+.empty-box h2{font:800 1.25rem/1.2 var(--display);margin:0}
+.empty-box p{margin:0;color:var(--muted);font-size:.92rem}
+
+.mob-bar{display:none}
+.backdrop{display:none}
+
+@media (max-width:960px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .mob-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    background:var(--side);border-bottom:1px solid var(--line);padding:10px 14px;
+  }
+  .mob-title{font:800 1rem/1.1 var(--display)}
+  .side{
+    position:fixed;inset:0 auto 0 0;width:min(88vw,340px);z-index:40;
+    transform:translateX(-105%);transition:transform .2s ease;box-shadow:8px 0 30px rgba(0,0,0,.25);
+  }
+  .side.open{transform:translateX(0)}
+  .backdrop.open{display:block;position:fixed;inset:0;background:rgba(10,14,24,.5);z-index:30}
+  .main{padding:12px 12px 10px}
+  .card{padding:16px 15px}
+  .vf-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="backdrop" class="backdrop" aria-hidden="true"></div>
+<div class="app">
+  <header class="mob-bar">
+    <button id="btn-drawer" class="icon-btn" type="button" aria-label="Abrir filtros">☰ Filtros</button>
+    <span class="mob-title">ASI-FINAL · Entrenador</span>
+    <div class="icon-row">
+      <button id="m-theme" class="icon-btn" type="button" aria-label="Cambiar tema">☾</button>
+      <button id="m-font" class="icon-btn" type="button" aria-label="Tamaño de letra">Aa</button>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="side" aria-label="Filtros por apunte y progreso">
+    <div class="brand">
+      <div>
+        <h1 id="app-title">ASI-FINAL · Entrenador</h1>
+        <p id="app-sub" class="sub">Apuntes + TPI DVP Chaco · Multi-formato</p>
+      </div>
+      <div class="icon-row">
+        <button id="btn-close-drawer" class="icon-btn" type="button" aria-label="Cerrar filtros" hidden>✕</button>
+        <button id="btn-theme" class="icon-btn" type="button" aria-label="Cambiar tema claro/oscuro">☾</button>
+        <button id="btn-font" class="icon-btn" type="button" aria-label="Tamaño de letra">Aa</button>
+      </div>
+    </div>
+
+    <div class="prog" aria-label="Progreso global">
+      <div class="prog-row">
+        <span><b id="t-know">0</b>/<b id="t-all">0</b> me la sé</span>
+        <span><b id="t-rev">0</b> repasar · <b id="t-bad">0</b> no la sé</span>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="t-bar-k" class="k" style="width:0"></i><i id="t-bar-r" class="r" style="width:0"></i><i id="t-bar-b" class="b" style="width:0"></i></div>
+    </div>
+
+    <div>
+      <p class="sec-t">Unidad (Apunte)</p>
+      <nav id="units" class="units" aria-label="Unidades"></nav>
+    </div>
+
+    <div id="sections-wrap">
+      <p class="sec-t">Sección del apunte</p>
+      <nav id="sections" class="sections" aria-label="Secciones del apunte"></nav>
+    </div>
+
+    <div>
+      <p class="sec-t">Enfoque</p>
+      <div id="scopes" class="seg seg-4" aria-label="Enfoque"></div>
+    </div>
+
+    <div>
+      <p class="sec-t">Formato de ejercicio</p>
+      <div id="formats" class="fmt-grid" aria-label="Formato de ejercicio"></div>
+    </div>
+
+    <div>
+      <p class="sec-t">Nivel</p>
+      <div id="levels" class="seg seg-4" aria-label="Nivel"></div>
+      <p id="level-desc" class="level-desc"></p>
+    </div>
+
+    <div>
+      <button id="btn-only-rev" class="rev-toggle" type="button" aria-pressed="false">
+        <span>Solo para repasar / falladas</span>
+        <span id="only-rev-cnt">0</span>
+      </button>
+    </div>
+
+    <div class="side-tools">
+      <button id="btn-export-prog" class="btn" type="button">Exportar progreso</button>
+      <button id="btn-import-prog" class="btn" type="button">Importar progreso</button>
+      <input id="file-import" type="file" accept=".json,application/json" hidden>
+    </div>
+
+    <div class="side-foot">
+      <p class="kbd"><kbd>←</kbd>/<kbd>→</kbd> mover · <kbd>H</kbd> pista · <kbd>M</kbd> mezclar · <kbd>I</kbd> inteligente · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> marcar</p>
+      <span id="sync" class="sync" role="status">Progreso guardado en este navegador</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="deck-head">
+      <div class="deck-bar">
+        <span id="counter" class="counter">0 de 0</span>
+        <div class="deck-actions">
+          <button id="btn-smart-mode" class="pill-btn smart-pill" type="button" aria-pressed="false">
+            <span id="smart-mode-lbl">Estudio inteligente</span>
+          </button>
+          <button id="btn-shuffle-mode" class="pill-btn" type="button" aria-pressed="false">
+            <span id="shuffle-mode-lbl">Aleatorio: OFF</span>
+          </button>
+          <button id="btn-reshuffle" class="pill-btn" type="button">Mezclar ahora</button>
+          <button id="btn-unshuffle" class="pill-btn subtle" type="button" hidden>Orden original</button>
+        </div>
+      </div>
+
+      <div id="smart-strip" class="smart-strip" hidden>
+        <div class="smart-stats">
+          <span class="st-pill bad"><i class="dot"></i><b id="sm-bad">0</b> no la sé</span>
+          <span class="st-pill rev"><i class="dot"></i><b id="sm-rev">0</b> repasar</span>
+          <span class="st-pill ok"><i class="dot"></i><b id="sm-ok">0</b> me la sé</span>
+          <span id="sm-pct" class="sm-pct">0%</span>
+        </div>
+        <div class="smart-strip-right">
+          <div class="bar smart-bar" aria-hidden="true"><i id="sm-bar-k" class="k" style="width:0"></i><i id="sm-bar-r" class="r" style="width:0"></i><i id="sm-bar-b" class="b" style="width:0"></i></div>
+          <button id="btn-smart-reset" class="pill-btn subtle" type="button">Reiniciar mazo</button>
+        </div>
+      </div>
+
+      <div id="pips" class="pips" aria-label="Navegación rápida"></div>
+    </div>
+
+    <section id="card" class="card" tabindex="0" aria-live="polite">
+      <div id="empty-deck" class="empty-box" hidden>
+        <h2>Sin ejercicios en este filtro</h2>
+        <p>Probá combinando otra sección, enfoque o formato para seguir entrenando.</p>
+        <button id="btn-reset-filters" class="primary" type="button">Restablecer filtros</button>
+      </div>
+
+      <div id="smart-done" class="empty-box" hidden>
+        <h2>¡Mazo dominado al 100%!</h2>
+        <p id="smart-done-msg">Todas las preguntas de este filtro quedaron en «Me la sé».</p>
+        <div class="action-row">
+          <button id="btn-smart-restart" class="primary" type="button">Reiniciar este mazo</button>
+          <button id="btn-smart-exit" class="secondary" type="button">Salir de Estudio inteligente</button>
+        </div>
+      </div>
+
+      <div id="exercise-body">
+        <div class="meta">
+          <span id="meta-unit" class="chip unit-chip"></span>
+          <span id="meta-sec" class="chip"></span>
+          <span id="meta-fmt" class="chip fmt-chip"></span>
+          <span id="meta-scope" class="chip"></span>
+          <span id="meta-level" class="chip"></span>
+          <span id="meta-stage" class="chip"></span>
+          <span id="meta-tag" class="chip"></span>
+        </div>
+
+        <p id="prompt" class="prompt"></p>
+
+        <div id="hint-wrap" class="hint-row" hidden>
+          <button id="btn-hint" class="pill-btn subtle" type="button" aria-expanded="false">Ver pista</button>
+        </div>
+        <div id="hint-box" class="hint-box" hidden></div>
+
+        <div id="work-area"></div>
+        <div id="feedback-area"></div>
+      </div>
+    </section>
+
+    <div class="deck-foot">
+      <button id="prev" class="nav-btn" type="button">← Anterior</button>
+      <div class="action-row">
+        <button id="btn-retry" class="nav-btn" type="button" hidden>Reintentar</button>
+      </div>
+      <button id="next" class="nav-btn" type="button">Siguiente →</button>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var INITIAL_DATA = /*__TRAINER_DATA__*/null;
+var META = (INITIAL_DATA && INITIAL_DATA.meta) || {};
+var UNITS = META.units || [];
+var SCOPES = META.scopes || [];
+var FORMATS = META.formats || [];
+var LEVELS = META.levels || [];
+var QUESTIONS = (INITIAL_DATA && INITIAL_DATA.questions) || [];
+var STORAGE_KEY = META.storageKey || "asi_entrenador_apuntes_v1";
+
+var $ = function(id){ return document.getElementById(id); };
+
+function defaultState(){
+  var activeU = UNITS.find(function(u){ return QUESTIONS.some(function(q){ return q.unit === u.n; }); });
+  return {
+    unit: activeU ? activeU.n : 1,
+    section: "all",
+    scope: "all",
+    format: "all",
+    level: 0,
+    onlyReview: false,
+    shuffleMode: false,
+    smartMode: false,
+    status: {},
+    order: {},
+    pos: {},
+    smartQueues: {}
+  };
+}
+
+var state = defaultState();
+var runtime = {}; // estado efímero por id de pregunta: respuestas en curso, barajado de opciones, etc.
+
+function loadLocal(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    var parsed = JSON.parse(raw);
+    if(!parsed || typeof parsed !== "object") return;
+    var def = defaultState();
+    state = Object.assign({}, def, parsed);
+    if(!state.status || typeof state.status !== "object") state.status = {};
+    if(!state.order || typeof state.order !== "object") state.order = {};
+    if(!state.pos || typeof state.pos !== "object") state.pos = {};
+    if(!state.smartQueues || typeof state.smartQueues !== "object") state.smartQueues = {};
+  }catch(e){}
+}
+
+function saveLocal(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+function byId(id){ return QUESTIONS.find(function(q){ return q.id === id; }) || null; }
+function findUnit(n){ return UNITS.find(function(u){ return u.n === n; }) || null; }
+function findSection(unitN, secId){
+  var u = findUnit(unitN);
+  if(!u || !u.sections) return null;
+  return u.sections.find(function(s){ return s.id === secId; }) || null;
+}
+function findScope(id){ return SCOPES.find(function(s){ return s.id === id; }) || null; }
+function findFormat(id){ return FORMATS.find(function(f){ return f.id === id; }) || null; }
+function findLevel(n){ return LEVELS.find(function(l){ return l.n === n; }) || null; }
+function stageOf(id){ return state.status[id] || "dontknow"; }
+
+function shuffleArr(arr, avoidFirstId){
+  var a = arr.slice();
+  for(var i=a.length-1; i>0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  if(avoidFirstId && a.length > 1 && a[0] === avoidFirstId){
+    var swapIdx = 1 + Math.floor(Math.random() * (a.length - 1));
+    var t = a[0]; a[0] = a[swapIdx]; a[swapIdx] = t;
+  }
+  return a;
+}
+
+function filteredQuestions(u, sec, sc, fmt, lv, onlyRev){
+  return QUESTIONS.filter(function(q){
+    if(u && q.unit !== u) return false;
+    if(sec && sec !== "all" && q.section !== sec) return false;
+    if(sc && sc !== "all" && q.scope !== sc) return false;
+    if(fmt && fmt !== "all" && q.format !== fmt) return false;
+    if(lv && q.level !== lv) return false;
+    if(onlyRev && state.status[q.id] === "know") return false;
+    return true;
+  });
+}
+
+function deckKey(){
+  return [state.unit, state.section, state.scope, state.format, state.level, state.onlyReview ? 1 : 0].join(":");
+}
+function smartKey(){
+  return [state.unit, state.section, state.scope, state.format, state.level].join(":");
+}
+
+function buildSmartQueue(baseItems, avoidFirstId){
+  var bad = [], rev = [];
+  baseItems.forEach(function(q){
+    var st = stageOf(q.id);
+    if(st === "review") rev.push(q.id);
+    else if(st !== "know") bad.push(q.id);
+  });
+  return shuffleArr(bad, avoidFirstId).concat(shuffleArr(rev));
+}
+
+function syncSmartQueue(){
+  var sk = smartKey();
+  var baseItems = filteredQuestions(state.unit, state.section, state.scope, state.format, state.level, false);
+  var activeSet = {};
+  baseItems.forEach(function(q){ if(stageOf(q.id) !== "know") activeSet[q.id] = true; });
+  var cur = state.smartQueues[sk];
+  if(!Array.isArray(cur)){
+    var built = buildSmartQueue(baseItems);
+    state.smartQueues[sk] = built;
+    return built;
+  }
+  var seen = {};
+  var cleaned = [];
+  cur.forEach(function(id){
+    if(activeSet[id] && !seen[id]){ seen[id] = true; cleaned.push(id); }
+  });
+  var missing = [];
+  baseItems.forEach(function(q){
+    if(activeSet[q.id] && !seen[q.id]) missing.push(q.id);
+  });
+  if(missing.length) cleaned = cleaned.concat(shuffleArr(missing));
+  state.smartQueues[sk] = cleaned;
+  return cleaned;
+}
+
+function deckIds(){
+  if(state.smartMode) return syncSmartQueue();
+  var base = filteredQuestions(state.unit, state.section, state.scope, state.format, state.level, state.onlyReview).map(function(q){ return q.id; });
+  var k = deckKey();
+  var saved = state.order[k];
+  var baseSet = {};
+  base.forEach(function(id){ baseSet[id] = true; });
+  if(Array.isArray(saved) && saved.length){
+    var valid = saved.filter(function(id){ return baseSet[id]; });
+    var inSaved = {};
+    valid.forEach(function(id){ inSaved[id] = true; });
+    base.forEach(function(id){ if(!inSaved[id]) valid.push(id); });
+    if(valid.length !== saved.length) state.order[k] = valid;
+    return valid;
+  }
+  if(state.shuffleMode && base.length > 1){
+    var sh = shuffleArr(base);
+    state.order[k] = sh;
+    return sh;
+  }
+  return base;
+}
+
+function curPos(){
+  if(state.smartMode) return 0;
+  var ids = deckIds();
+  var p = state.pos[deckKey()] || 0;
+  if(p < 0) p = 0;
+  if(p >= ids.length) p = Math.max(0, ids.length - 1);
+  return p;
+}
+
+function curQuestion(){
+  var ids = deckIds();
+  if(!ids.length) return null;
+  return byId(ids[curPos()]);
+}
+
+/* Evaluación pura de los 5 formatos (reutilizable en tests) */
+function evaluateAnswer(q, payload){
+  if(q.format === "vf"){
+    var chosen = payload;
+    var okVf = chosen === q.answer;
+    return { isCorrect: okVf, status: okVf ? "know" : "dontknow", scoreText: okVf ? "¡Correcto!" : "Incorrecto" };
+  }
+  if(q.format === "single"){
+    var okS = payload === q.correct;
+    return { isCorrect: okS, status: okS ? "know" : "dontknow", scoreText: okS ? "¡Respuesta correcta!" : "Respuesta incorrecta" };
+  }
+  if(q.format === "multi"){
+    var sel = Array.isArray(payload) ? payload : [];
+    var corrSet = {};
+    q.correct.forEach(function(id){ corrSet[id] = true; });
+    var selSet = {};
+    sel.forEach(function(id){ selSet[id] = true; });
+    var hits = 0, wrongExtra = 0;
+    sel.forEach(function(id){ if(corrSet[id]) hits++; else wrongExtra++; });
+    var missed = q.correct.length - hits;
+    var exact = (hits === q.correct.length && wrongExtra === 0);
+    var partial = !exact && hits > 0 && wrongExtra === 0;
+    return {
+      isCorrect: exact,
+      isPartial: partial,
+      hits: hits,
+      missed: missed,
+      wrongExtra: wrongExtra,
+      status: exact ? "know" : (partial ? "review" : "dontknow"),
+      scoreText: exact
+        ? "¡Todas las opciones correctas!"
+        : (partial
+          ? ("Parcialmente correcta (" + hits + "/" + q.correct.length + ", faltó marcar " + missed + ")")
+          : ("Incorrecta (" + hits + " aciertos, " + missed + " faltantes, " + wrongExtra + " sobrantes)"))
+    };
+  }
+  if(q.format === "dnd"){
+    if(q.dndMode === "match"){
+      var placements = payload || {};
+      var good = 0;
+      q.items.forEach(function(it){ if(placements[it.id] === it.zone) good++; });
+      var total = q.items.length;
+      var exactM = good === total;
+      var partM = !exactM && good >= Math.ceil(total * 0.6);
+      return {
+        isCorrect: exactM,
+        isPartial: partM,
+        hits: good,
+        total: total,
+        status: exactM ? "know" : (partM ? "review" : "dontknow"),
+        scoreText: exactM ? "¡Clasificación perfecta (" + good + "/" + total + ")!" : ("Acertaste " + good + " de " + total + " fichas")
+      };
+    }else{
+      var ord = Array.isArray(payload) ? payload : [];
+      var okCount = 0;
+      q.correctOrder.forEach(function(id, idx){ if(ord[idx] === id) okCount++; });
+      var totO = q.correctOrder.length;
+      var exactO = okCount === totO;
+      var partO = !exactO && okCount >= Math.ceil(totO * 0.5);
+      return {
+        isCorrect: exactO,
+        isPartial: partO,
+        hits: okCount,
+        total: totO,
+        status: exactO ? "know" : (partO ? "review" : "dontknow"),
+        scoreText: exactO ? "¡Orden exacto (" + okCount + "/" + totO + ")!" : ("Posiciones correctas: " + okCount + " de " + totO)
+      };
+    }
+  }
+  return { isCorrect: false, status: "dontknow", scoreText: "" };
+}
+
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function formatInline(raw){
+  return esc(raw)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+function renderRich(container, text){
+  container.textContent = "";
+  var lines = String(text || "").split("\n");
+  var ul = null;
+  lines.forEach(function(line){
+    var trimmed = line.trim();
+    if(!trimmed){ ul = null; return; }
+    if(trimmed.indexOf("- ") === 0 || trimmed.indexOf("· ") === 0){
+      if(!ul){ ul = document.createElement("ul"); container.appendChild(ul); }
+      var li = document.createElement("li");
+      li.innerHTML = formatInline(trimmed.slice(2));
+      ul.appendChild(li);
+    }else{
+      ul = null;
+      var p = document.createElement("p");
+      p.innerHTML = formatInline(trimmed);
+      container.appendChild(p);
+    }
+  });
+}
+
+function ensureRuntime(q){
+  if(!runtime[q.id]){
+    var rt = {
+      hintOpen: false,
+      submitted: false,
+      result: null,
+      vfChoice: null,
+      singleChoice: null,
+      multiChoices: [],
+      optOrder: null,
+      selectedItem: null,
+      placements: {},
+      bankOrder: null,
+      orderSeq: null,
+      fcFlipped: false
+    };
+    if((q.format === "single" || q.format === "multi") && Array.isArray(q.options)){
+      rt.optOrder = state.shuffleMode ? shuffleArr(q.options.map(function(o){ return o.id; })) : q.options.map(function(o){ return o.id; });
+    }
+    if(q.format === "dnd"){
+      var ids = q.items.map(function(it){ return it.id; });
+      if(q.dndMode === "match"){
+        rt.bankOrder = shuffleArr(ids);
+      }else{
+        var sh = shuffleArr(ids);
+        if(sh.length > 1 && sh.every(function(id, i){ return id === q.correctOrder[i]; })){
+          var t = sh[0]; sh[0] = sh[1]; sh[1] = t;
+        }
+        rt.orderSeq = sh;
+      }
+    }
+    runtime[q.id] = rt;
+  }
+  return runtime[q.id];
+}
+
+function resetRuntime(q){
+  delete runtime[q.id];
+  return ensureRuntime(q);
+}
+
+function applyAutoGrade(q, res){
+  if(state.smartMode){
+    // Actualiza estado, pero mantiene la tarjeta visible para que el alumno lea la explicación
+    // y recién avanza cuando presiona "Siguiente" o cambia su nota.
+    if(res.status === "know") state.status[q.id] = "know";
+    else if(res.status === "review") state.status[q.id] = "review";
+    else delete state.status[q.id];
+  }else{
+    if(res.status === "know") state.status[q.id] = "know";
+    else if(res.status === "review") state.status[q.id] = "review";
+    else delete state.status[q.id];
+  }
+  saveLocal();
+  renderTotals();
+  renderUnits();
+  renderSections();
+  renderOnlyReview();
+  renderSmartStrip();
+}
+
+function advanceSmartAfterCurrent(targetStatus){
+  var q = curQuestion(); if(!q) return;
+  var prev = stageOf(q.id);
+  var sk = smartKey();
+  var queue = syncSmartQueue().filter(function(id){ return id !== q.id; });
+  var msg = "";
+  if(targetStatus === "dontknow"){
+    delete state.status[q.id];
+    var insB = Math.min(queue.length, 2 + Math.floor(Math.random() * 2));
+    queue.splice(insB, 0, q.id);
+    msg = "Marcada «No la sé» · vuelve en " + insB + " ejercicios";
+  }else if(targetStatus === "review"){
+    state.status[q.id] = "review";
+    var dist = (prev === "dontknow" ? 5 : 4) + Math.floor(Math.random() * 3);
+    var insR = Math.min(queue.length, dist);
+    queue.splice(insR, 0, q.id);
+    msg = "En «Para repasar» · vuelve en " + insR + " ejercicios";
+  }else{
+    state.status[q.id] = "know";
+    msg = "¡Dominada! Quedan " + queue.length + " pendientes";
+  }
+  state.smartQueues[sk] = queue;
+  delete runtime[q.id];
+  saveLocal();
+  $("sync").textContent = msg;
+  render();
+  $("card").scrollTop = 0;
+}
+
+/* Render Sidebar */
+function renderUnits(){
+  var nav = $("units"); nav.textContent = "";
+  UNITS.forEach(function(u){
+    var uItems = QUESTIONS.filter(function(q){ return q.unit === u.n; });
+    var known = uItems.filter(function(q){ return state.status[q.id] === "know"; }).length;
+    var hasItems = uItems.length > 0;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "unit";
+    b.style.setProperty("--hue", "var(" + (u.hue || "--u1") + ")");
+    b.setAttribute("aria-pressed", String(state.unit === u.n));
+    b.disabled = !hasItems;
+    var n = document.createElement("span"); n.className = "n"; n.textContent = "U" + u.n;
+    var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = u.name;
+    var pg = document.createElement("span"); pg.className = "pg";
+    pg.textContent = hasItems ? (known + "/" + uItems.length) : "Próx.";
+    var mini = document.createElement("span"); mini.className = "mini";
+    var fill = document.createElement("i");
+    fill.style.width = (hasItems ? (known / uItems.length * 100) : 0) + "%";
+    mini.appendChild(fill);
+    b.append(n, nm, pg, mini);
+    b.addEventListener("click", function(){
+      state.unit = u.n; state.section = "all";
+      saveLocal(); render();
+    });
+    nav.appendChild(b);
+  });
+}
+
+function renderSections(){
+  var box = $("sections"); box.textContent = "";
+  var u = findUnit(state.unit);
+  var secs = (u && u.sections) ? u.sections : [];
+  $("sections-wrap").hidden = !secs.length;
+  if(!secs.length) return;
+
+  var list = [{ id: "all", short: "Todas las secciones del apunte", name: "Todas" }].concat(secs);
+  list.forEach(function(sec){
+    var items = filteredQuestions(state.unit, sec.id, "all", "all", 0, false);
+    var known = items.filter(function(q){ return state.status[q.id] === "know"; }).length;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "sec-btn";
+    b.setAttribute("aria-pressed", String(state.section === sec.id));
+    b.title = sec.name;
+    var lbl = document.createElement("span"); lbl.textContent = sec.short || sec.name;
+    var cnt = document.createElement("span"); cnt.className = "cnt";
+    cnt.textContent = known + "/" + items.length;
+    var bar = document.createElement("span"); bar.className = "sbar";
+    var fill = document.createElement("i");
+    fill.style.width = (items.length ? (known / items.length * 100) : 0) + "%";
+    bar.appendChild(fill);
+    b.append(lbl, cnt, bar);
+    b.addEventListener("click", function(){
+      state.section = sec.id;
+      saveLocal(); render();
+    });
+    box.appendChild(b);
+  });
+}
+
+function renderScopes(){
+  var box = $("scopes"); box.textContent = "";
+  SCOPES.forEach(function(sc){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "seg-btn" + (sc.id === "tpi" ? " tpi-tab" : sc.id === "flanco" ? " fl-tab" : "");
+    b.setAttribute("aria-pressed", String(state.scope === sc.id));
+    var nm = document.createElement("span"); nm.textContent = sc.name;
+    var cnt = document.createElement("span"); cnt.className = "cnt";
+    cnt.textContent = String(filteredQuestions(state.unit, state.section, sc.id, state.format, state.level, false).length);
+    b.append(nm, cnt);
+    b.addEventListener("click", function(){
+      state.scope = sc.id; saveLocal(); render();
+    });
+    box.appendChild(b);
+  });
+}
+
+function renderFormats(){
+  var box = $("formats"); box.textContent = "";
+  FORMATS.forEach(function(fm){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "seg-btn";
+    b.setAttribute("aria-pressed", String(state.format === fm.id));
+    var nm = document.createElement("span"); nm.textContent = fm.badge || fm.name;
+    var cnt = document.createElement("span"); cnt.className = "cnt";
+    cnt.textContent = String(filteredQuestions(state.unit, state.section, state.scope, fm.id, state.level, false).length);
+    b.append(nm, cnt);
+    b.addEventListener("click", function(){
+      state.format = fm.id; saveLocal(); render();
+    });
+    box.appendChild(b);
+  });
+}
+
+function renderLevels(){
+  var box = $("levels"); box.textContent = "";
+  var list = [{ n: 0, name: "Todos", desc: "Mezcla Conceptos, Aplicación y Casos / ¿Y si...?." }].concat(LEVELS);
+  list.forEach(function(lv){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "seg-btn";
+    b.setAttribute("aria-pressed", String(state.level === lv.n));
+    var nm = document.createElement("span"); nm.textContent = lv.n ? lv.name : "Todos";
+    var cnt = document.createElement("span"); cnt.className = "cnt";
+    cnt.textContent = String(filteredQuestions(state.unit, state.section, state.scope, state.format, lv.n, false).length);
+    b.append(nm, cnt);
+    b.addEventListener("click", function(){
+      state.level = lv.n; saveLocal(); render();
+    });
+    box.appendChild(b);
+  });
+  var curLv = findLevel(state.level);
+  $("level-desc").textContent = curLv ? curLv.desc : "Combina los 3 niveles para entrenar como en defensa oral.";
+}
+
+function renderOnlyReview(){
+  var cnt = filteredQuestions(state.unit, state.section, state.scope, state.format, state.level, true).length;
+  $("only-rev-cnt").textContent = String(cnt);
+  $("btn-only-rev").setAttribute("aria-pressed", String(state.onlyReview));
+}
+
+function renderTotals(){
+  var tot = QUESTIONS.length, k = 0, r = 0;
+  QUESTIONS.forEach(function(q){
+    var s = state.status[q.id];
+    if(s === "know") k++;
+    else if(s === "review") r++;
+  });
+  var b = tot - k - r;
+  $("t-know").textContent = String(k);
+  $("t-all").textContent = String(tot);
+  $("t-rev").textContent = String(r);
+  $("t-bad").textContent = String(b);
+  $("t-bar-k").style.width = (tot ? k / tot * 100 : 0) + "%";
+  $("t-bar-r").style.width = (tot ? r / tot * 100 : 0) + "%";
+  $("t-bar-b").style.width = (tot ? b / tot * 100 : 0) + "%";
+}
+
+function renderSmartStrip(){
+  var baseItems = filteredQuestions(state.unit, state.section, state.scope, state.format, state.level, false);
+  var tot = baseItems.length;
+  var badCnt = 0, revCnt = 0, okCnt = 0;
+  baseItems.forEach(function(q){
+    var st = stageOf(q.id);
+    if(st === "know") okCnt++;
+    else if(st === "review") revCnt++;
+    else badCnt++;
+  });
+  var pct = tot ? Math.round(okCnt / tot * 100) : 0;
+  $("sm-bad").textContent = String(badCnt);
+  $("sm-rev").textContent = String(revCnt);
+  $("sm-ok").textContent = String(okCnt);
+  $("sm-pct").textContent = pct + "%";
+  $("sm-bar-k").style.width = (tot ? okCnt / tot * 100 : 0) + "%";
+  $("sm-bar-r").style.width = (tot ? revCnt / tot * 100 : 0) + "%";
+  $("sm-bar-b").style.width = (tot ? badCnt / tot * 100 : 0) + "%";
+  $("smart-strip").hidden = !(state.smartMode && tot > 0);
+}
+
+function renderPips(ids, p){
+  var box = $("pips"); box.textContent = "";
+  var maxPips = 40;
+  var start = 0, end = ids.length;
+  if(ids.length > maxPips){
+    start = Math.max(0, Math.min(ids.length - maxPips, p - Math.floor(maxPips / 2)));
+    end = start + maxPips;
+  }
+  for(var i = start; i < end; i++){
+    (function(idx){
+      var id = ids[idx];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pip";
+      b.textContent = String(idx + 1);
+      var s = state.status[id];
+      if(s === "know") b.classList.add("k");
+      else if(s === "review") b.classList.add("r");
+      if(idx === p) b.setAttribute("aria-current", "true");
+      b.addEventListener("click", function(){ go(idx); });
+      box.appendChild(b);
+    })(i);
+  }
+}
+
+/* Renderizadores de los 5 formatos */
+function renderVF(q, rt, work){
+  var grid = document.createElement("div");
+  grid.className = "vf-grid";
+  [{ val: true, label: "Verdadero", kbd: "V" }, { val: false, label: "Falso", kbd: "F" }].forEach(function(btnDef){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "vf-btn";
+    b.disabled = rt.submitted;
+    if(rt.submitted){
+      if(btnDef.val === q.answer && rt.vfChoice === btnDef.val) b.classList.add("is-correct");
+      else if(btnDef.val === rt.vfChoice && btnDef.val !== q.answer) b.classList.add("is-wrong");
+      else if(btnDef.val === q.answer) b.classList.add("is-missed");
+    }
+    var lbl = document.createElement("span"); lbl.textContent = btnDef.label;
+    var k = document.createElement("span"); k.className = "opt-key"; k.textContent = btnDef.kbd;
+    b.append(k, lbl);
+    b.addEventListener("click", function(){
+      if(rt.submitted) return;
+      rt.vfChoice = btnDef.val;
+      rt.submitted = true;
+      rt.result = evaluateAnswer(q, btnDef.val);
+      applyAutoGrade(q, rt.result);
+      renderExercise();
+    });
+    grid.appendChild(b);
+  });
+  work.appendChild(grid);
+}
+
+function renderSingle(q, rt, work){
+  var note = document.createElement("p");
+  note.className = "opts-note";
+  note.textContent = "Elegí 1 respuesta (atajos 1–4):";
+  work.appendChild(note);
+
+  var list = document.createElement("div");
+  list.className = "opts";
+  var order = rt.optOrder || q.options.map(function(o){ return o.id; });
+  var letters = ["A", "B", "C", "D", "E"];
+
+  order.forEach(function(oid, idx){
+    var opt = q.options.find(function(o){ return o.id === oid; });
+    if(!opt) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.disabled = rt.submitted;
+    b.setAttribute("aria-checked", String(rt.singleChoice === oid));
+
+    var isChosen = rt.singleChoice === oid;
+    var isCorr = q.correct === oid;
+    if(rt.submitted){
+      if(isCorr) b.classList.add("is-correct");
+      else if(isChosen && !isCorr) b.classList.add("is-wrong");
+    }
+
+    var key = document.createElement("span"); key.className = "opt-key"; key.textContent = letters[idx] || String(idx + 1);
+    var txt = document.createElement("span"); txt.className = "opt-txt"; txt.innerHTML = formatInline(opt.text);
+    b.append(key, txt);
+
+    if(rt.submitted && (isCorr || isChosen)){
+      var bd = document.createElement("span");
+      bd.className = "opt-badge " + (isCorr ? "ok" : "bad");
+      bd.textContent = isCorr ? "✔ Correcta" : "✖ Elegida";
+      b.appendChild(bd);
+    }else{
+      b.appendChild(document.createElement("span"));
+    }
+
+    if(rt.submitted && q.optionFeedback && q.optionFeedback[oid] && (isCorr || isChosen)){
+      var fb = document.createElement("div");
+      fb.className = "opt-fb";
+      fb.innerHTML = formatInline(q.optionFeedback[oid]);
+      b.appendChild(fb);
+    }
+
+    b.addEventListener("click", function(){
+      if(rt.submitted) return;
+      rt.singleChoice = oid;
+      rt.submitted = true;
+      rt.result = evaluateAnswer(q, oid);
+      applyAutoGrade(q, rt.result);
+      renderExercise();
+    });
+    list.appendChild(b);
+  });
+  work.appendChild(list);
+}
+
+function renderMulti(q, rt, work){
+  var note = document.createElement("p");
+  note.className = "opts-note";
+  note.textContent = "Seleccioná una o varias respuestas y presioná «Comprobar»:";
+  work.appendChild(note);
+
+  var list = document.createElement("div");
+  list.className = "opts";
+  var order = rt.optOrder || q.options.map(function(o){ return o.id; });
+
+  order.forEach(function(oid, idx){
+    var opt = q.options.find(function(o){ return o.id === oid; });
+    if(!opt) return;
+    var checked = rt.multiChoices.indexOf(oid) >= 0;
+    var isCorr = q.correct.indexOf(oid) >= 0;
+
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.disabled = rt.submitted;
+    b.setAttribute("aria-checked", String(checked));
+
+    if(rt.submitted){
+      if(checked && isCorr) b.classList.add("is-correct");
+      else if(checked && !isCorr) b.classList.add("is-wrong");
+      else if(!checked && isCorr) b.classList.add("is-missed");
+    }
+
+    var key = document.createElement("span"); key.className = "opt-key"; key.textContent = checked ? "✓" : String(idx + 1);
+    var txt = document.createElement("span"); txt.className = "opt-txt"; txt.innerHTML = formatInline(opt.text);
+    b.append(key, txt);
+
+    if(rt.submitted && (checked || isCorr)){
+      var bd = document.createElement("span");
+      if(checked && isCorr){ bd.className = "opt-badge ok"; bd.textContent = "✔ Correcta"; }
+      else if(!checked && isCorr){ bd.className = "opt-badge miss"; bd.textContent = "⚠ Faltó"; }
+      else { bd.className = "opt-badge bad"; bd.textContent = "✖ Sobrante"; }
+      b.appendChild(bd);
+    }else{
+      b.appendChild(document.createElement("span"));
+    }
+
+    b.addEventListener("click", function(){
+      if(rt.submitted) return;
+      var i = rt.multiChoices.indexOf(oid);
+      if(i >= 0) rt.multiChoices.splice(i, 1);
+      else rt.multiChoices.push(oid);
+      renderExercise();
+    });
+    list.appendChild(b);
+  });
+  work.appendChild(list);
+
+  if(!rt.submitted){
+    var row = document.createElement("div"); row.className = "action-row"; row.style.marginTop = "10px";
+    var chk = document.createElement("button");
+    chk.type = "button"; chk.className = "primary"; chk.textContent = "Comprobar respuesta";
+    chk.disabled = rt.multiChoices.length === 0;
+    chk.addEventListener("click", function(){
+      if(!rt.multiChoices.length || rt.submitted) return;
+      rt.submitted = true;
+      rt.result = evaluateAnswer(q, rt.multiChoices);
+      applyAutoGrade(q, rt.result);
+      renderExercise();
+    });
+    row.appendChild(chk);
+    work.appendChild(row);
+  }
+}
+
+function renderDndMatch(q, rt, work){
+  var help = document.createElement("p");
+  help.className = "dnd-help";
+  help.textContent = "Arrastrá cada ficha a su categoría, o tocala para seleccionarla y luego tocá la categoría (tocá una ubicada para devolverla):";
+  work.appendChild(help);
+
+  var itemMap = {};
+  q.items.forEach(function(it){ itemMap[it.id] = it; });
+  var zoneMap = {};
+  q.zones.forEach(function(z){ zoneMap[z.id] = z; });
+
+  var bankIds = (rt.bankOrder || []).filter(function(id){ return !rt.placements[id]; });
+  var bank = document.createElement("div");
+  bank.className = "dnd-bank";
+  bank.addEventListener("dragover", function(e){ if(!rt.submitted){ e.preventDefault(); bank.classList.add("drag-over"); }});
+  bank.addEventListener("dragleave", function(){ bank.classList.remove("drag-over"); });
+  bank.addEventListener("drop", function(e){
+    if(rt.submitted) return;
+    e.preventDefault(); bank.classList.remove("drag-over");
+    var iid = e.dataTransfer.getData("text/plain");
+    if(iid && itemMap[iid]){ delete rt.placements[iid]; rt.selectedItem = null; renderExercise(); }
+  });
+  bank.addEventListener("click", function(e){
+    if(rt.submitted || e.target !== bank || !rt.selectedItem) return;
+    delete rt.placements[rt.selectedItem]; rt.selectedItem = null; renderExercise();
+  });
+
+  if(!bankIds.length){
+    var emptyB = document.createElement("span");
+    emptyB.className = "zone-empty";
+    emptyB.textContent = rt.submitted ? "Todas las fichas evaluadas." : "Todas las fichas colocadas. Podés comprobar o reubicarlas.";
+    bank.appendChild(emptyB);
+  }else{
+    bankIds.forEach(function(iid){
+      var it = itemMap[iid];
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "dnd-chip" + (rt.selectedItem === iid ? " selected" : "");
+      chip.draggable = !rt.submitted;
+      chip.disabled = rt.submitted;
+      chip.innerHTML = formatInline(it.text);
+      chip.addEventListener("dragstart", function(e){ e.dataTransfer.setData("text/plain", iid); });
+      chip.addEventListener("click", function(){
+        if(rt.submitted) return;
+        rt.selectedItem = (rt.selectedItem === iid) ? null : iid;
+        renderExercise();
+      });
+      bank.appendChild(chip);
+    });
+  }
+  work.appendChild(bank);
+
+  var grid = document.createElement("div");
+  grid.className = "zones-grid";
+  grid.style.marginTop = "10px";
+  q.zones.forEach(function(z){
+    var zBox = document.createElement("div");
+    zBox.className = "zone" + (rt.selectedItem && !rt.submitted ? " can-drop" : "");
+    zBox.addEventListener("dragover", function(e){ if(!rt.submitted){ e.preventDefault(); zBox.classList.add("drag-over"); }});
+    zBox.addEventListener("dragleave", function(){ zBox.classList.remove("drag-over"); });
+    zBox.addEventListener("drop", function(e){
+      if(rt.submitted) return;
+      e.preventDefault(); zBox.classList.remove("drag-over");
+      var iid = e.dataTransfer.getData("text/plain");
+      if(iid && itemMap[iid]){ rt.placements[iid] = z.id; rt.selectedItem = null; renderExercise(); }
+    });
+    zBox.addEventListener("click", function(e){
+      if(rt.submitted || !rt.selectedItem) return;
+      if(e.target.closest(".dnd-chip")) return;
+      rt.placements[rt.selectedItem] = z.id;
+      rt.selectedItem = null;
+      renderExercise();
+    });
+
+    var zh = document.createElement("div"); zh.className = "zone-head";
+    var zt = document.createElement("h3"); zt.className = "zone-title"; zt.textContent = z.title;
+    zh.appendChild(zt);
+    if(z.subtitle){
+      var zs = document.createElement("p"); zs.className = "zone-sub"; zs.textContent = z.subtitle;
+      zh.appendChild(zs);
+    }
+    zBox.appendChild(zh);
+
+    var zi = document.createElement("div"); zi.className = "zone-items";
+    var placed = (rt.bankOrder || []).filter(function(iid){ return rt.placements[iid] === z.id; });
+    if(!placed.length){
+      var emp = document.createElement("span"); emp.className = "zone-empty";
+      emp.textContent = rt.selectedItem ? "Tocá aquí para ubicar" : "Soltá fichas aquí";
+      zi.appendChild(emp);
+    }else{
+      placed.forEach(function(iid){
+        var it = itemMap[iid];
+        var wrap = document.createElement("div");
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "dnd-chip";
+        chip.style.width = "100%";
+        chip.draggable = !rt.submitted;
+        chip.disabled = rt.submitted;
+        if(rt.submitted){
+          chip.classList.add(it.zone === z.id ? "is-correct" : "is-wrong");
+        }
+        chip.innerHTML = formatInline(it.text);
+        chip.addEventListener("dragstart", function(e){ e.dataTransfer.setData("text/plain", iid); });
+        chip.addEventListener("click", function(){
+          if(rt.submitted) return;
+          delete rt.placements[iid];
+          rt.selectedItem = null;
+          renderExercise();
+        });
+        wrap.appendChild(chip);
+        if(rt.submitted && it.zone !== z.id){
+          var fix = document.createElement("div"); fix.className = "dnd-fix";
+          fix.textContent = "→ Va en: " + (zoneMap[it.zone] ? zoneMap[it.zone].title : it.zone);
+          wrap.appendChild(fix);
+        }
+        zi.appendChild(wrap);
+      });
+    }
+    zBox.appendChild(zi);
+    grid.appendChild(zBox);
+  });
+  work.appendChild(grid);
+
+  if(!rt.submitted){
+    var placedCount = Object.keys(rt.placements).length;
+    var row = document.createElement("div"); row.className = "action-row"; row.style.marginTop = "11px";
+    var chk = document.createElement("button");
+    chk.type = "button"; chk.className = "primary";
+    chk.textContent = "Comprobar (" + placedCount + "/" + q.items.length + ")";
+    chk.disabled = placedCount < q.items.length;
+    chk.addEventListener("click", function(){
+      if(Object.keys(rt.placements).length < q.items.length || rt.submitted) return;
+      rt.submitted = true;
+      rt.selectedItem = null;
+      rt.result = evaluateAnswer(q, rt.placements);
+      applyAutoGrade(q, rt.result);
+      renderExercise();
+    });
+    var clr = document.createElement("button");
+    clr.type = "button"; clr.className = "secondary"; clr.textContent = "Limpiar tablero";
+    clr.disabled = placedCount === 0;
+    clr.addEventListener("click", function(){ rt.placements = {}; rt.selectedItem = null; renderExercise(); });
+    row.append(chk, clr);
+    work.appendChild(row);
+  }
+}
+
+function renderDndOrder(q, rt, work){
+  var help = document.createElement("p");
+  help.className = "dnd-help";
+  help.textContent = "Arrastrá los pasos o usá las flechas ↑/↓ para dejarlos en el orden correcto:";
+  work.appendChild(help);
+
+  var itemMap = {};
+  q.items.forEach(function(it){ itemMap[it.id] = it; });
+
+  var list = document.createElement("div");
+  list.className = "order-list";
+  rt.orderSeq.forEach(function(iid, idx){
+    var it = itemMap[iid];
+    var row = document.createElement("div");
+    row.className = "order-row";
+    row.draggable = !rt.submitted;
+    if(rt.submitted){
+      row.classList.add(q.correctOrder[idx] === iid ? "is-correct" : "is-wrong");
+    }
+    row.addEventListener("dragstart", function(e){ e.dataTransfer.setData("text/plain", String(idx)); });
+    row.addEventListener("dragover", function(e){ if(!rt.submitted){ e.preventDefault(); row.classList.add("drag-over"); }});
+    row.addEventListener("dragleave", function(){ row.classList.remove("drag-over"); });
+    row.addEventListener("drop", function(e){
+      if(rt.submitted) return;
+      e.preventDefault(); row.classList.remove("drag-over");
+      var from = parseInt(e.dataTransfer.getData("text/plain"), 10);
+      if(isNaN(from) || from === idx) return;
+      var moved = rt.orderSeq.splice(from, 1)[0];
+      rt.orderSeq.splice(idx, 0, moved);
+      renderExercise();
+    });
+
+    var num = document.createElement("span"); num.className = "order-num"; num.textContent = String(idx + 1);
+    var txt = document.createElement("span"); txt.className = "opt-txt"; txt.innerHTML = formatInline(it.text);
+    row.append(num, txt);
+
+    if(!rt.submitted){
+      var arrows = document.createElement("div"); arrows.className = "order-arrows";
+      var up = document.createElement("button"); up.type = "button"; up.className = "ord-btn"; up.textContent = "↑";
+      up.disabled = idx === 0;
+      up.setAttribute("aria-label", "Subir paso");
+      up.addEventListener("click", function(){
+        var tmp = rt.orderSeq[idx - 1]; rt.orderSeq[idx - 1] = rt.orderSeq[idx]; rt.orderSeq[idx] = tmp;
+        renderExercise();
+      });
+      var dn = document.createElement("button"); dn.type = "button"; dn.className = "ord-btn"; dn.textContent = "↓";
+      dn.disabled = idx === rt.orderSeq.length - 1;
+      dn.setAttribute("aria-label", "Bajar paso");
+      dn.addEventListener("click", function(){
+        var tmp = rt.orderSeq[idx + 1]; rt.orderSeq[idx + 1] = rt.orderSeq[idx]; rt.orderSeq[idx] = tmp;
+        renderExercise();
+      });
+      arrows.append(up, dn);
+      row.appendChild(arrows);
+    }else{
+      var posOk = q.correctOrder[idx] === iid;
+      var bd = document.createElement("span");
+      bd.className = "opt-badge " + (posOk ? "ok" : "bad");
+      bd.textContent = posOk ? "✔" : ("#" + (q.correctOrder.indexOf(iid) + 1));
+      row.appendChild(bd);
+    }
+    list.appendChild(row);
+  });
+  work.appendChild(list);
+
+  if(!rt.submitted){
+    var act = document.createElement("div"); act.className = "action-row"; act.style.marginTop = "11px";
+    var chk = document.createElement("button"); chk.type = "button"; chk.className = "primary"; chk.textContent = "Comprobar orden";
+    chk.addEventListener("click", function(){
+      rt.submitted = true;
+      rt.result = evaluateAnswer(q, rt.orderSeq);
+      applyAutoGrade(q, rt.result);
+      renderExercise();
+    });
+    act.appendChild(chk);
+    work.appendChild(act);
+  }
+}
+
+function renderFlashcard(q, rt, work){
+  if(!rt.fcFlipped){
+    var act = document.createElement("div"); act.className = "action-row";
+    var flipBtn = document.createElement("button"); flipBtn.type = "button"; flipBtn.className = "primary";
+    flipBtn.textContent = "Ver respuesta y explicación (Espacio)";
+    flipBtn.addEventListener("click", function(){ rt.fcFlipped = true; renderExercise(); });
+    act.appendChild(flipBtn);
+    work.appendChild(act);
+    return;
+  }
+
+  var ansBox = document.createElement("div");
+  ansBox.className = "fc-ans";
+  renderRich(ansBox, q.answer);
+  work.appendChild(ansBox);
+}
+
+function buildRateButtons(q){
+  var row = document.createElement("div"); row.className = "rate-row";
+  var lbl = document.createElement("span"); lbl.className = "rate-lbl"; lbl.textContent = "Estado:";
+  row.appendChild(lbl);
+  var curSt = stageOf(q.id);
+
+  [
+    { id: "dontknow", cls: "bad", text: "1 · No la sé" },
+    { id: "review", cls: "rev", text: "2 · Para repasar" },
+    { id: "know", cls: "know", text: "3 · Me la sé" }
+  ].forEach(function(btn){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "rate " + btn.cls;
+    b.setAttribute("aria-pressed", String(curSt === btn.id));
+    b.textContent = btn.text;
+    b.addEventListener("click", function(){
+      if(state.smartMode){
+        advanceSmartAfterCurrent(btn.id);
+      }else{
+        if(btn.id === "dontknow") delete state.status[q.id];
+        else state.status[q.id] = btn.id;
+        saveLocal();
+        render();
+      }
+    });
+    row.appendChild(b);
+  });
+  return row;
+}
+
+function renderFeedback(q, rt, fbArea){
+  fbArea.textContent = "";
+  var showExplain = (q.format === "flashcard" && rt.fcFlipped) || (q.format !== "flashcard" && rt.submitted);
+  if(!showExplain) return;
+
+  var box = document.createElement("div");
+  if(q.format === "flashcard"){
+    box.className = "feedback";
+  }else{
+    var cls = rt.result.isCorrect ? "ok" : (rt.result.isPartial ? "partial" : "bad");
+    box.className = "feedback " + cls;
+    var head = document.createElement("div"); head.className = "fb-head";
+    var title = document.createElement("h3"); title.className = "fb-title"; title.textContent = rt.result.scoreText;
+    head.appendChild(title);
+    box.appendChild(head);
+  }
+
+  var exp = document.createElement("div"); exp.className = "fb-explain";
+  var expLbl = document.createElement("p"); expLbl.className = "fb-explain-lbl"; expLbl.textContent = "Explicación sencilla";
+  exp.appendChild(expLbl);
+  var expBody = document.createElement("div");
+  renderRich(expBody, q.explanation);
+  exp.appendChild(expBody);
+  box.appendChild(exp);
+
+  var src = document.createElement("div"); src.className = "fb-src";
+  src.textContent = "Fuente: " + q.source;
+  box.appendChild(src);
+
+  box.appendChild(buildRateButtons(q));
+
+  if(state.smartMode){
+    var nextRow = document.createElement("div"); nextRow.className = "action-row";
+    var advBtn = document.createElement("button");
+    advBtn.type = "button"; advBtn.className = "primary";
+    var stNow = stageOf(q.id);
+    advBtn.textContent = "Confirmar y pasar al siguiente →";
+    advBtn.addEventListener("click", function(){ advanceSmartAfterCurrent(stNow); });
+    nextRow.appendChild(advBtn);
+    box.appendChild(nextRow);
+  }
+  fbArea.appendChild(box);
+}
+
+function renderExercise(){
+  var baseItems = filteredQuestions(state.unit, state.section, state.scope, state.format, state.level, state.smartMode ? false : state.onlyReview);
+  var ids = deckIds();
+  var p = curPos();
+  var q = ids.length ? byId(ids[p]) : null;
+  var k = deckKey();
+  var isShuffled = !!(state.order && Array.isArray(state.order[k]) && state.order[k].length);
+
+  var uObj = q ? findUnit(q.unit) : findUnit(state.unit);
+  $("card").style.setProperty("--hue", "var(" + (uObj && uObj.hue ? uObj.hue : "--u1") + ")");
+
+  $("btn-smart-mode").setAttribute("aria-pressed", String(!!state.smartMode));
+  $("smart-mode-lbl").textContent = state.smartMode ? "Estudio inteligente: ON" : "Estudio inteligente";
+  var rstBtn = $("btn-smart-reset");
+  rstBtn.classList.remove("armed"); rstBtn.textContent = "Reiniciar mazo";
+
+  $("btn-reshuffle").disabled = ids.length < 2;
+
+  if(state.smartMode){
+    renderSmartStrip();
+    $("pips").hidden = true;
+    $("btn-shuffle-mode").hidden = true;
+    $("btn-unshuffle").hidden = true;
+    $("counter").textContent = "Pendientes: " + ids.length + " de " + baseItems.length + " · Inteligente";
+    $("prev").disabled = true;
+    $("next").disabled = ids.length < 2;
+    $("next").textContent = "Saltar →";
+  }else{
+    $("smart-strip").hidden = true;
+    $("pips").hidden = false;
+    $("btn-shuffle-mode").hidden = false;
+    $("counter").textContent = "Ejercicio " + (ids.length ? (p + 1) : 0) + " de " + ids.length + (isShuffled && ids.length > 1 ? " · Aleatorio" : "");
+    $("btn-shuffle-mode").setAttribute("aria-pressed", String(!!state.shuffleMode));
+    $("shuffle-mode-lbl").textContent = state.shuffleMode ? "Aleatorio: ON" : "Aleatorio: OFF";
+    $("btn-unshuffle").hidden = !!state.shuffleMode || !isShuffled || ids.length < 2;
+    renderPips(ids, p);
+    $("prev").disabled = p <= 0 || !ids.length;
+    $("next").disabled = p >= ids.length - 1 || !ids.length;
+    $("next").textContent = "Siguiente →";
+  }
+
+  if(!q){
+    $("exercise-body").hidden = true;
+    $("btn-retry").hidden = true;
+    if(state.smartMode && baseItems.length > 0){
+      $("smart-done").hidden = false;
+      $("empty-deck").hidden = true;
+      $("smart-done-msg").textContent = "Los " + baseItems.length + " ejercicios de este filtro están en «Me la sé».";
+    }else{
+      $("empty-deck").hidden = false;
+      $("smart-done").hidden = true;
+    }
+    return;
+  }
+
+  $("empty-deck").hidden = true;
+  $("smart-done").hidden = true;
+  $("exercise-body").hidden = false;
+
+  var secObj = findSection(q.unit, q.section);
+  var fmtObj = findFormat(q.format);
+  var scObj = findScope(q.scope);
+  var lvObj = findLevel(q.level);
+  var st = stageOf(q.id);
+
+  $("meta-unit").textContent = "U" + q.unit;
+  $("meta-sec").textContent = secObj ? secObj.short : q.section;
+  $("meta-fmt").textContent = fmtObj ? (fmtObj.badge || fmtObj.name) : q.format;
+  $("meta-scope").textContent = scObj ? scObj.name : q.scope;
+  $("meta-scope").className = "chip " + (q.scope === "tpi" ? "tpi-chip" : q.scope === "flanco" ? "fl-chip" : "");
+  $("meta-level").textContent = "N" + q.level + (lvObj ? " · " + lvObj.name : "");
+  $("meta-stage").textContent = st === "know" ? "Me la sé" : st === "review" ? "Para repasar" : "No la sé";
+  $("meta-stage").className = "chip " + (st === "know" ? "stage-ok" : st === "review" ? "stage-rev" : "stage-bad");
+  $("meta-tag").textContent = q.tag || "";
+  $("meta-tag").hidden = !q.tag;
+
+  var rt = ensureRuntime(q);
+  $("prompt").innerHTML = formatInline(q.prompt);
+
+  if(q.hint){
+    $("hint-wrap").hidden = false;
+    $("btn-hint").textContent = rt.hintOpen ? "Ocultar pista" : "Ver pista (H)";
+    $("btn-hint").setAttribute("aria-expanded", String(rt.hintOpen));
+    $("hint-box").hidden = !rt.hintOpen;
+    $("hint-box").innerHTML = "<strong>Pista:</strong> " + formatInline(q.hint);
+  }else{
+    $("hint-wrap").hidden = true;
+    $("hint-box").hidden = true;
+  }
+
+  var work = $("work-area"); work.textContent = "";
+  if(q.format === "vf") renderVF(q, rt, work);
+  else if(q.format === "single") renderSingle(q, rt, work);
+  else if(q.format === "multi") renderMulti(q, rt, work);
+  else if(q.format === "dnd" && q.dndMode === "match") renderDndMatch(q, rt, work);
+  else if(q.format === "dnd" && q.dndMode === "order") renderDndOrder(q, rt, work);
+  else if(q.format === "flashcard") renderFlashcard(q, rt, work);
+
+  renderFeedback(q, rt, $("feedback-area"));
+  $("btn-retry").hidden = !(rt.submitted || rt.fcFlipped);
+}
+
+function render(){
+  renderUnits();
+  renderSections();
+  renderScopes();
+  renderFormats();
+  renderLevels();
+  renderOnlyReview();
+  renderExercise();
+  renderTotals();
+}
+
+function go(idx){
+  var ids = deckIds();
+  if(idx < 0 || idx >= ids.length) return;
+  state.pos[deckKey()] = idx;
+  saveLocal();
+  renderExercise();
+  $("card").scrollTop = 0;
+  $("exercise-body").classList.remove("show-anim");
+  void $("exercise-body").offsetWidth;
+  $("exercise-body").classList.add("show-anim");
+}
+
+function skipSmart(){
+  var sk = smartKey();
+  var q = syncSmartQueue();
+  if(q.length < 2) return;
+  var first = q.shift();
+  q.splice(Math.min(q.length, 4), 0, first);
+  state.smartQueues[sk] = q;
+  saveLocal();
+  renderExercise();
+  $("card").scrollTop = 0;
+}
+
+function shuffleCurrentDeck(){
+  var ids = deckIds();
+  if(ids.length < 2) return;
+  var cur = curQuestion();
+  if(state.smartMode){
+    var baseItems = filteredQuestions(state.unit, state.section, state.scope, state.format, state.level, false);
+    state.smartQueues[smartKey()] = buildSmartQueue(baseItems, cur ? cur.id : null);
+    saveLocal(); render();
+    $("sync").textContent = "Cola inteligente re-mezclada";
+    return;
+  }
+  var k = deckKey();
+  state.order[k] = shuffleArr(ids, cur ? cur.id : null);
+  state.pos[k] = 0;
+  saveLocal(); render();
+  $("sync").textContent = "Mazo mezclado (" + ids.length + " ejercicios)";
+}
+
+function toggleShuffleMode(){
+  var cur = curQuestion();
+  state.shuffleMode = !state.shuffleMode;
+  state.order = {};
+  state.pos = {};
+  var k = deckKey();
+  var base = filteredQuestions(state.unit, state.section, state.scope, state.format, state.level, state.onlyReview).map(function(q){ return q.id; });
+  if(state.shuffleMode && base.length > 1){
+    state.order[k] = shuffleArr(base, cur ? cur.id : null);
+  }
+  runtime = {};
+  saveLocal(); render();
+  $("sync").textContent = state.shuffleMode ? "Modo aleatorio activado" : "Modo aleatorio desactivado";
+}
+
+function toggleSmartMode(){
+  state.smartMode = !state.smartMode;
+  if(state.smartMode){
+    state.onlyReview = false;
+    syncSmartQueue();
+  }
+  saveLocal(); render();
+  $("sync").textContent = state.smartMode ? "Estudio inteligente activado" : "Modo libre activado";
+}
+
+function resetSmartDeck(){
+  var baseItems = filteredQuestions(state.unit, state.section, state.scope, state.format, state.level, false);
+  baseItems.forEach(function(q){ delete state.status[q.id]; delete runtime[q.id]; });
+  state.smartQueues[smartKey()] = buildSmartQueue(baseItems);
+  saveLocal(); render();
+  $("sync").textContent = "Mazo reiniciado (" + baseItems.length + " en «No la sé»)";
+}
+
+/* Eventos */
+$("prev").addEventListener("click", function(){ if(!state.smartMode) go(curPos() - 1); });
+$("next").addEventListener("click", function(){ state.smartMode ? skipSmart() : go(curPos() + 1); });
+$("btn-retry").addEventListener("click", function(){
+  var q = curQuestion(); if(!q) return;
+  resetRuntime(q);
+  renderExercise();
+});
+$("btn-hint").addEventListener("click", function(){
+  var q = curQuestion(); if(!q) return;
+  var rt = ensureRuntime(q);
+  rt.hintOpen = !rt.hintOpen;
+  renderExercise();
+});
+$("btn-smart-mode").addEventListener("click", toggleSmartMode);
+$("btn-shuffle-mode").addEventListener("click", toggleShuffleMode);
+$("btn-reshuffle").addEventListener("click", shuffleCurrentDeck);
+$("btn-unshuffle").addEventListener("click", function(){
+  delete state.order[deckKey()];
+  state.pos[deckKey()] = 0;
+  saveLocal(); render();
+  $("sync").textContent = "Orden original restaurado";
+});
+$("btn-smart-restart").addEventListener("click", resetSmartDeck);
+$("btn-smart-exit").addEventListener("click", function(){ if(state.smartMode) toggleSmartMode(); });
+$("btn-smart-reset").addEventListener("click", function(){
+  var b = $("btn-smart-reset");
+  if(!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent = "¿Confirmar?"; return; }
+  resetSmartDeck();
+});
+$("btn-only-rev").addEventListener("click", function(){
+  state.onlyReview = !state.onlyReview;
+  if(state.onlyReview) state.smartMode = false;
+  saveLocal(); render();
+});
+$("btn-reset-filters").addEventListener("click", function(){
+  state.section = "all"; state.scope = "all"; state.format = "all"; state.level = 0; state.onlyReview = false;
+  saveLocal(); render();
+});
+
+/* Exportar / Importar progreso */
+$("btn-export-prog").addEventListener("click", function(){
+  var payload = {
+    app: STORAGE_KEY,
+    exportedAt: new Date().toISOString(),
+    status: state.status
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = "asi-entrenador-progreso.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+});
+$("btn-import-prog").addEventListener("click", function(){ $("file-import").click(); });
+$("file-import").addEventListener("change", function(e){
+  var file = e.target.files && e.target.files[0]; if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var parsed = JSON.parse(String(reader.result || ""));
+      if(!parsed || typeof parsed.status !== "object") throw new Error("JSON sin 'status'");
+      state.status = parsed.status;
+      state.smartQueues = {};
+      saveLocal(); render();
+      $("sync").textContent = "Progreso importado correctamente";
+    }catch(err){ alert("No se pudo importar: " + err.message); }
+  };
+  reader.readAsText(file, "utf-8");
+  e.target.value = "";
+});
+
+/* Atajos de teclado */
+document.addEventListener("keydown", function(e){
+  var tag = (e.target && e.target.tagName) || "";
+  if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  var q = curQuestion();
+  if(e.key === "ArrowRight"){ e.preventDefault(); state.smartMode ? skipSmart() : go(curPos() + 1); }
+  else if(e.key === "ArrowLeft"){ e.preventDefault(); if(!state.smartMode) go(curPos() - 1); }
+  else if((e.key === "h" || e.key === "H") && q && q.hint){
+    e.preventDefault(); var rtH = ensureRuntime(q); rtH.hintOpen = !rtH.hintOpen; renderExercise();
+  }
+  else if((e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey){
+    e.preventDefault(); shuffleCurrentDeck();
+  }
+  else if((e.key === "i" || e.key === "I") && !e.ctrlKey && !e.metaKey){
+    e.preventDefault(); toggleSmartMode();
+  }
+  else if(e.key === " " && q && q.format === "flashcard"){
+    var rtF = ensureRuntime(q);
+    if(!rtF.fcFlipped){ e.preventDefault(); rtF.fcFlipped = true; renderExercise(); }
+  }
+  else if(q && (e.key === "1" || e.key === "2" || e.key === "3" || e.key === "4")){
+    var rtN = ensureRuntime(q);
+    if(q.format === "single" && !rtN.submitted){
+      var idx = parseInt(e.key, 10) - 1;
+      var oid = (rtN.optOrder || [])[idx];
+      if(oid){
+        e.preventDefault();
+        rtN.singleChoice = oid; rtN.submitted = true;
+        rtN.result = evaluateAnswer(q, oid); applyAutoGrade(q, rtN.result); renderExercise();
+      }
+      return;
+    }
+    if((rtN.submitted || rtN.fcFlipped) && (e.key === "1" || e.key === "2" || e.key === "3")){
+      e.preventDefault();
+      var target = e.key === "1" ? "dontknow" : e.key === "2" ? "review" : "know";
+      if(state.smartMode) advanceSmartAfterCurrent(target);
+      else{
+        if(target === "dontknow") delete state.status[q.id];
+        else state.status[q.id] = target;
+        saveLocal(); render();
+      }
+    }
+  }
+  else if(q && q.format === "vf" && (e.key === "v" || e.key === "V" || e.key === "f" || e.key === "F")){
+    var rtV = ensureRuntime(q);
+    if(!rtV.submitted){
+      e.preventDefault();
+      var val = (e.key === "v" || e.key === "V");
+      rtV.vfChoice = val; rtV.submitted = true;
+      rtV.result = evaluateAnswer(q, val); applyAutoGrade(q, rtV.result); renderExercise();
+    }
+  }
+});
+
+/* Drawer móvil, Tema y Tamaño de fuente */
+function setDrawer(open){
+  $("sidebar").classList.toggle("open", open);
+  $("backdrop").classList.toggle("open", open);
+  $("btn-close-drawer").hidden = !open;
+}
+$("btn-drawer").addEventListener("click", function(){ setDrawer(true); });
+$("btn-close-drawer").addEventListener("click", function(){ setDrawer(false); });
+$("backdrop").addEventListener("click", function(){ setDrawer(false); });
+
+var FS = ["0.93rem", "1.02rem", "1.14rem"], fsI = 1;
+try{ var f = parseInt(localStorage.getItem("asi-final-fs"), 10); if(f >= 0 && f < 3) fsI = f; }catch(e){}
+function applyFs(){ document.documentElement.style.setProperty("--fs", FS[fsI]); }
+applyFs();
+function cycleFs(){ fsI = (fsI + 1) % 3; applyFs(); try{ localStorage.setItem("asi-final-fs", String(fsI)); }catch(e){} }
+$("btn-font").addEventListener("click", cycleFs);
+$("m-font").addEventListener("click", cycleFs);
+
+var theme = "";
+try{ theme = localStorage.getItem("asi-final-theme") || ""; }catch(e){}
+function applyTheme(){
+  if(theme === "dark" || theme === "light") document.documentElement.setAttribute("data-theme", theme);
+  else document.documentElement.removeAttribute("data-theme");
+  var icon = theme === "dark" ? "☀" : "☾";
+  $("btn-theme").textContent = icon;
+  $("m-theme").textContent = icon;
+}
+applyTheme();
+function toggleTheme(){
+  theme = theme === "dark" ? "light" : "dark";
+  applyTheme();
+  try{ localStorage.setItem("asi-final-theme", theme); }catch(e){}
+}
+$("btn-theme").addEventListener("click", toggleTheme);
+$("m-theme").addEventListener("click", toggleTheme);
+
+if(META.title) $("app-title").textContent = META.title;
+if(META.subtitle) $("app-sub").textContent = META.subtitle;
+
+loadLocal();
+render();
+
+if(typeof window !== "undefined"){
+  window.__TRAINER_API__ = {
+    evaluateAnswer: evaluateAnswer,
+    filteredQuestions: filteredQuestions,
+    questions: QUESTIONS
+  };
+}
+})();
+</script>
+</body>
+</html>

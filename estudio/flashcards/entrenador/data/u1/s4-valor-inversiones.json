@@ -1,0 +1,242 @@
+[
+  {
+    "id": "u1-s4-01",
+    "unit": 1,
+    "section": "s4",
+    "scope": "teoria",
+    "level": 1,
+    "format": "vf",
+    "tag": "Robson Cap. 7",
+    "prompt": "En la clasificación de inversiones de Robson (Cap. 7), una inversión clasificada como «Infraestructura» (por ejemplo, APIs de interoperabilidad) genera ahorros directos inmediatos por sí sola.",
+    "hint": "Pensá qué diferencia una capacidad común habilitadora de un sistema operativo concreto.",
+    "answer": false,
+    "explanation": "Falso. Las inversiones de **Infraestructura** (redes, servidores, APIs de integración) tienen horizonte mediano y **no generan ahorro directo aislado**, sino que **habilitan** la construcción y comunicación de futuros proyectos de negocio.",
+    "source": "Apunte Bloque A · Sec. 4.1 (Robson Cap. 7)"
+  },
+  {
+    "id": "u1-s4-02",
+    "unit": 1,
+    "section": "s4",
+    "scope": "tpi",
+    "level": 2,
+    "format": "dnd",
+    "dndMode": "match",
+    "tag": "Inversiones DVP",
+    "prompt": "Clasificá los sistemas y ejes de la DVP (TP1 pp. 23–24) en las 4 categorías de las 2 visiones de inversión de Robson:",
+    "hint": "Impacto deseado: Operacional vs. Estratégico. Necesidad: Umbral (obligatoria para operar/cumplir) vs. Infraestructura (habilitadora).",
+    "zones": [
+      { "id": "est", "title": "Valor Estratégico", "subtitle": "Hacer cosas nuevas / decidir estratégicamente" },
+      { "id": "ope", "title": "Valor Operacional", "subtitle": "Hacer mejor lo transaccional a corto plazo" },
+      { "id": "umb", "title": "Umbral", "subtitle": "Mínima obligatoria para no quedar fuera de norma" },
+      { "id": "inf", "title": "Infraestructura", "subtitle": "Capacidad común habilitadora" }
+    ],
+    "items": [
+      { "id": "v1", "text": "`ERP Vial`, `GeoVial` y `DVP-BI`", "zone": "est" },
+      { "id": "v2", "text": "`SiCC Móvil`, `LabVial` y `Legajo Digital Único`", "zone": "ope" },
+      { "id": "v3", "text": "`LexDoctor` (renovación obligatoria para gestión jurídica)", "zone": "umb" },
+      { "id": "v4", "text": "APIs de interoperabilidad entre módulos", "zone": "inf" }
+    ],
+    "explanation": "Robson combina dos visiones complementarias (no excluyentes): por impacto (`ERP`, `GeoVial`, `DVP-BI` dan Valor Estratégico; `SiCC`, `LabVial`, `Legajo` dan Valor Operacional) y por necesidad (`LexDoctor` es Umbral para cumplir el marco jurídico; las APIs son Infraestructura habilitadora). *Ojo:* TP1 olvidó clasificar `GesTaller` bajo Robson.",
+    "source": "Apunte Bloque A · Sec. 4.1 (TP1 pp. 23–24)"
+  },
+  {
+    "id": "u1-s4-03",
+    "unit": 1,
+    "section": "s4",
+    "scope": "teoria",
+    "level": 2,
+    "format": "single",
+    "tag": "Valor Esperado",
+    "prompt": "Al aplicar la ecuación del «Valor Esperado de la Información» de Robson, ¿cuál es el error clásico de examen que advierte la cátedra?",
+    "hint": "Recordá la fórmula: Ganancia CON la info menos Ganancia SIN la info.",
+    "options": [
+      { "id": "a", "text": "Multiplicar el costo del hardware por 4." },
+      { "id": "b", "text": "Olvidar calcular la ganancia posible SIN la información, asumiendo que sin el sistema la organización quedaría estática." },
+      { "id": "c", "text": "Restar la capacitación de Hochstrasser & Griffiths." },
+      { "id": "d", "text": "Usar tasas de interés en lugar de porcentajes de ROI." }
+    ],
+    "correct": "b",
+    "explanation": "La fórmula exacta es **Valor esperado = Ganancia posible CON la información − Ganancia posible SIN la información**. El error clásico es omitir el segundo término pensando que sin el sistema la ganancia sería cero o estática.",
+    "source": "Apunte Bloque A · Sec. 4.2 (Robson)"
+  },
+  {
+    "id": "u1-s4-04",
+    "unit": 1,
+    "section": "s4",
+    "scope": "teoria",
+    "level": 2,
+    "format": "multi",
+    "tag": "Parker & Benson",
+    "prompt": "En la ficha de Economía de la Información de Parker & Benson (Robson Fig. 7.33), ¿qué afirmaciones son correctas?",
+    "hint": "Extiende el RoI (no lo reemplaza) combinando Dominio Empresarial y Dominio Tecnológico.",
+    "options": [
+      { "id": "a", "text": "No reemplaza al análisis costo-beneficio tradicional (RoI), sino que lo extiende con factores cualitativos y riesgos." },
+      { "id": "b", "text": "En el Dominio Empresarial suma Adecuación estratégica, Ventaja competitiva, Apoyo al management y Reacción competitiva, y resta Riesgo organizacional." },
+      { "id": "c", "text": "En el Dominio Tecnológico suma Arquitectura estratégica de IS y resta Incertidumbre de decisión, Incertidumbre técnica y Riesgo de infraestructura." },
+      { "id": "d", "text": "Elimina por completo el cálculo financiero porque solo usa opiniones cualitativas." }
+    ],
+    "correct": ["a", "b", "c"],
+    "explanation": "Parker & Benson funciona como un **RoI ampliado**: mantiene el RoI como categoría base y le suma 5 categorías cualitativas y 4 factores de riesgo/incertidumbre divididos en dos dominios (Empresarial y Tecnológico). TP1 no aplicó esta ficha, por lo que es una brecha muy útil para defender `ERP Vial` y `GeoVial`.",
+    "source": "Apunte Bloque A · Sec. 4.2 (Parker & Benson / Robson Fig. 7.33)"
+  },
+  {
+    "id": "u1-s4-05",
+    "unit": 1,
+    "section": "s4",
+    "scope": "teoria",
+    "level": 2,
+    "format": "single",
+    "tag": "Regla de Keen",
+    "prompt": "Según la Regla de Keen (1991, en Robson Cap. 7), si la DVP invierte USD 1 millón en desarrollo inicial de software, ¿qué compromiso de gastos futuros no discrecionales asume en los 5 años siguientes?",
+    "hint": "Sumá $0,20/año de operación + $0,40/año de mantenimiento por dólar inicial.",
+    "options": [
+      { "id": "a", "text": "USD 500 mil adicionales en total." },
+      { "id": "b", "text": "USD 1 millón adicional (igual al costo inicial)." },
+      { "id": "c", "text": "USD 4 millones adicionales en 5 años ($0,20/año de operación + $0,40/año de mantenimiento)." },
+      { "id": "d", "text": "Ningún gasto adicional si el desarrollo se hace In-House con software libre." }
+    ],
+    "correct": "c",
+    "explanation": "Keen demuestra que el desarrollo inicial es solo la punta del iceberg: cada USD 1 millón inicial compromete **USD 4 millones más en 5 años** en operación y mantenimiento no discrecionales (aunque el código sea In-House y Open Source, el mantenimiento y operación de servidores/datos siguen existiendo).",
+    "source": "Apunte Bloque A · Sec. 4.3 (Keen 1991 / Robson Cap. 7)"
+  },
+  {
+    "id": "u1-s4-06",
+    "unit": 1,
+    "section": "s4",
+    "scope": "flanco",
+    "level": 3,
+    "format": "multi",
+    "tag": "Flanco Fase IV TP1",
+    "prompt": "¿Qué debilidades económicas y de costos ocultos aparecen en la Fase IV de TP1 (pp. 24–26) al contrastarlo con Keen y Hochstrasser & Griffiths?",
+    "hint": "Revisá el tamaño del equipo propuesto para 12–18 meses y los rubros omitidos.",
+    "options": [
+      { "id": "a", "text": "Promete construir GIS + ERP propio + Data Warehouse en 12–18 meses con solo 1 Analista Funcional y 1 Programador Senior." },
+      { "id": "b", "text": "Omite la Regla de Keen: no presupuesta operación ni mantenimiento plurianual a 5 años para el ERP propio." },
+      { "id": "c", "text": "Deja sin cuantificar varios de los 10 rubros de Hochstrasser & Griffiths (data entry desde papel, capacitación en 5 delegaciones, red/seguridad, retención salarial TIC)." },
+      { "id": "d", "text": "Pagar licencias privativas millonarias por usar PostgreSQL y Node.js." }
+    ],
+    "correct": ["a", "b", "c"],
+    "explanation": "Usar Open Source (PostgreSQL, PostGIS, Node.js) sí reduce licencias (por eso la opción D es falsa), pero el flanco crítico de TP1 es **subdimensionar el equipo** y **ignorar los costos ocultos de Keen y Hochstrasser & Griffiths** (en especial **Capacitación**, que es el rubro más subestimado).",
+    "source": "Apunte Bloque A · Sec. 4.3 (Flanco crítico Fase IV TP1)"
+  },
+  {
+    "id": "u1-s4-07",
+    "unit": 1,
+    "section": "s4",
+    "scope": "teoria",
+    "level": 1,
+    "format": "single",
+    "tag": "Hochstrasser",
+    "prompt": "Entre los 10 rubros de costos de Hochstrasser & Griffiths (en Robson Cap. 7), ¿cuál advierte la cátedra que suele ser el más subestimado e indocumentado en los proyectos?",
+    "hint": "Sin ella, los usuarios no adoptan el sistema (conectalo con Tavistock).",
+    "options": [
+      { "id": "a", "text": "Hardware centralizado." },
+      { "id": "b", "text": "Licencias de sistema operativo." },
+      { "id": "c", "text": "Capacitación de usuarios y personal." },
+      { "id": "d", "text": "Mobiliario de oficina." }
+    ],
+    "correct": "c",
+    "explanation": "La **Capacitación** es sistemáticamente el rubro más subestimado e indocumentado de los 10 rubros (Hardware, Software, Instalación, Entorno, Funcionamiento, Mantenimiento, Seguridad, Red, Capacitación y Costos amplios organizacionales).",
+    "source": "Apunte Bloque A · Sec. 4.3 (Hochstrasser & Griffiths)"
+  },
+  {
+    "id": "u1-s4-08",
+    "unit": 1,
+    "section": "s4",
+    "scope": "teoria",
+    "level": 1,
+    "format": "vf",
+    "tag": "Clarke McKee",
+    "prompt": "Según la Regla del 30% de Clarke McKee (Robson Cap. 7), en más del 80% de las organizaciones los beneficios intangibles representan al menos el 30% del valor total aportado por los SI.",
+    "hint": "Pensá por qué no alcanza exigir solo ahorros duros contables a un DSS o GIS.",
+    "answer": true,
+    "explanation": "Verdadero. Clarke McKee demuestra empíricamente que en **>80% de las empresas** al menos el **30% del valor** proviene de **beneficios intangibles** (mejor información, coordinación, imagen, toma de decisiones), imposibles de capturar con un simple ahorro de sueldos.",
+    "source": "Apunte Bloque A · Sec. 4.4 (Clarke McKee)"
+  },
+  {
+    "id": "u1-s4-09",
+    "unit": 1,
+    "section": "s4",
+    "scope": "teoria",
+    "level": 2,
+    "format": "dnd",
+    "dndMode": "match",
+    "tag": "Regla 1 a 1 Cátedra",
+    "prompt": "Asociá las 3 Eras (Tapscott & Caston / Remenyi), Niveles y Beneficios Genéricos de Silk según la Regla 1 a 1 aplicada por la cátedra:",
+    "hint": "E1 mira eficiencia interna (B1), E2 efectividad/DSS (B1×10), E3 transformación hacia afuera (B1×100).",
+    "zones": [
+      { "id": "e1", "title": "E1 · Automatizar (Operacional)", "subtitle": "Escala B1 · Justificación dura" },
+      { "id": "e2", "title": "E2 · Informar (Táctico / DSS)", "subtitle": "Escala B2 = B1×10 · Justificación blanda" },
+      { "id": "e3", "title": "E3 · Transformar (Estratégico)", "subtitle": "Escala B3 = B1×100 · Acto de fe" }
+    ],
+    "items": [
+      { "id": "b1", "text": "Eficiencia (hacia adentro): ahorro tangible de costos/tiempo en tarea existente (ej. `SiCC Móvil`, `LabVial`)", "zone": "e1" },
+      { "id": "b2", "text": "Efectividad (hacia adentro): mejor decisión, coordinación entre áreas o mayor RoA (ej. `DVP-BI`)", "zone": "e2" },
+      { "id": "b3", "text": "Avance Estratégico / Competitividad (hacia afuera): valor ante entorno/ciudadanía (ej. `GeoVial`, portal contratistas)", "zone": "e3" }
+    ],
+    "explanation": "Aunque Robson aclara que en la realidad forman una matriz 3×3, para resolver casos de examen la cátedra usa esta **Regla 1 a 1**: Automatizar→Operacional→Eficiencia (B1); Informar→Táctico→Efectividad (B1×10); Transformar→Estratégico→Avance Estratégico hacia afuera (B1×100).",
+    "source": "Apunte Bloque A · Sec. 4.4 (Robson Figs. 7.17 y 7.23)"
+  },
+  {
+    "id": "u1-s4-10",
+    "unit": 1,
+    "section": "s4",
+    "scope": "flanco",
+    "level": 3,
+    "format": "vf",
+    "tag": "Trampa 45→12 días",
+    "prompt": "Reducir el circuito de certificaciones de obra de 45 a 12 días integrando Construcciones, Administración y Tesorería es siempre un beneficio de simple Eficiencia (E1) porque ahorra tiempo.",
+    "hint": "Recordá la Trampa #3 de cátedra y la nota de `Unidad I` 6.2.3: «un ahorro de tiempo no siempre es eficiencia».",
+    "answer": false,
+    "explanation": "Falso. Evitar USD 35k de intereses por mora sí es Eficiencia (E1), pero bajar el circuito de 45 a 12 días coordinando áreas distintas es **vinculación y aceleración del valor (Parker)**, lo que corresponde a **Efectividad (E2)** y no a mera eficiencia interna de una tarea.",
+    "source": "Apunte Bloque A · Sec. 4.4 y Guía Rápida 04 (Trampa #3)"
+  },
+  {
+    "id": "u1-s4-11",
+    "unit": 1,
+    "section": "s4",
+    "scope": "flanco",
+    "level": 3,
+    "format": "multi",
+    "tag": "Flancos Beneficios TP1",
+    "prompt": "¿Qué flancos y tensiones debés aclarar en defensa oral sobre los beneficios estimados en TP1 (pp. 19–21)?",
+    "hint": "Pensá en la fuente de los montos en dólares, las certificaciones 45→12d y `Legajo Digital`.",
+    "options": [
+      { "id": "a", "text": "Las cifras de ahorro (USD 18k en `SiCC`, USD 25k en stock, USD 35k en mora, -8% bacheo) no figuran en `Escenario.pdf`: son supuestos ilustrativos que deben validar las áreas usuarias (Andreu Regla #4)." },
+      { "id": "b", "text": "La reducción de 45 a 12 días integrando 3 direcciones es vinculación/aceleración del valor (Parker → E2 Efectividad), más allá del ahorro de mora (E1)." },
+      { "id": "c", "text": "`Legajo Digital Único` figura en beneficio E2 aunque en cartera es De Apoyo y en inversión Valor Operacional." },
+      { "id": "d", "text": "Que en un ente público sin fines de lucro es imposible aplicar E3 porque no vende productos." }
+    ],
+    "correct": ["a", "b", "c"],
+    "explanation": "La D es falsa: en un organismo público como la DVP, el beneficio **E3 (hacia afuera)** no es lucro comercial sino **avance estratégico ante el entorno**: conectividad vial, reducción de siniestralidad y transparencia frente a contratistas. Las otras tres (A, B, C) son flancos reales a blindar en el oral.",
+    "source": "Apunte Bloque A · Sec. 4.4 (Flancos y trampas TP1)"
+  },
+  {
+    "id": "u1-s4-12",
+    "unit": 1,
+    "section": "s4",
+    "scope": "teoria",
+    "level": 2,
+    "format": "flashcard",
+    "tag": "Computación vs Info",
+    "prompt": "Distinguí «Management de Computación» vs. «Management de Información» y explicá para qué sirve la Auditoría de Costos en Robson (Cap. 7).",
+    "hint": "Uno ve al SI como gasto a recortar; el otro como inversión de capital.",
+    "answer": "- **Management de Computación:** trata al SI como un **gasto operativo** que debe minimizarse para ganar eficiencia técnica.\n- **Management de Información:** trata a la información como un **recurso corporativo / inversión de capital**, buscando maximizar los beneficios del negocio.\n- **Auditoría de costos:** contrasta el **balance de activos de SI** (valor vigente de lo invertido en hardware, software y datos) frente a la **declaración de beneficios** (valor realmente obtenido/pretendido).",
+    "explanation": "Esta distinción explica por qué dos gerentes discuten distinto un mismo presupuesto: quien mira computación pregunta «¿cómo gasto menos?»; quien mira información pregunta «¿qué valor de negocio habilita?».",
+    "source": "Apunte Bloque A · Sec. 4.3 (Robson Cap. 7)"
+  },
+  {
+    "id": "u1-s4-13",
+    "unit": 1,
+    "section": "s4",
+    "scope": "teoria",
+    "level": 2,
+    "format": "flashcard",
+    "tag": "Parker et al.",
+    "prompt": "Explicá los 3 tipos de aplicaciones según Parker et al. (Edwards Cap. 6) y las 4 técnicas que suma cuando el RoI tradicional no alcanza.",
+    "hint": "Sustitutivas, Complementarias e Innovadoras + técnicas de valor.",
+    "answer": "- **3 tipos de aplicaciones (Parker):**\n  - **Sustitutivas:** reemplazan mano de obra/rutinas por sistemas buscando economía/eficiencia (*Apoyo / Clave*).\n  - **Complementarias:** elevan productividad y eficacia de las personas haciendo distinto el trabajo (*Clave / Estratégicas*).\n  - **Innovadoras:** crean ventaja competitiva cambiando prácticas o abriendo nuevas capacidades (*Estratégicas / Alto Potencial*).\n- **Técnicas complementarias al RoI:** **vinculación del valor** (coordinar tareas entre áreas), **aceleración del valor** (obtener resultados antes), **reestructuración del valor** y **valoración de la innovación**.",
+    "explanation": "Parker te permite explicar por qué un sistema como `ERP Vial` o `GeoVial` vale mucho más que los sueldos que ahorra: acelera y vincula procesos entre direcciones enteras.",
+    "source": "Apunte Bloque A · Sec. 4.4 (Parker / Edwards Cap. 6)"
+  }
+]

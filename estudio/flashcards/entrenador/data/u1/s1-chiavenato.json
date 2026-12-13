@@ -1,0 +1,220 @@
+[
+  {
+    "id": "u1-s1-01",
+    "unit": 1,
+    "section": "s1",
+    "scope": "teoria",
+    "level": 1,
+    "format": "vf",
+    "tag": "Tavistock",
+    "prompt": "Según el enfoque sociotécnico de Tavistock (Chiavenato), el sistema técnico determina la eficiencia real de la organización, mientras que el sistema social fija solo la eficiencia potencial.",
+    "hint": "Pensá en la diferencia entre el techo teórico de una máquina y cuánto se logra en la práctica con las personas.",
+    "answer": false,
+    "explanation": "Es al revés: el **sistema técnico** (tecnología, flujos, equipos) fija la **eficiencia potencial** (el techo teórico), pero es el **sistema social** (cultura, motivación, normas informales, actitudes) el que determina la **eficiencia real** que se concreta en la práctica.",
+    "source": "Apunte Bloque A · Sec. 1.1 (Chiavenato Cap. 1 · Tavistock)"
+  },
+  {
+    "id": "u1-s1-02",
+    "unit": 1,
+    "section": "s1",
+    "scope": "teoria",
+    "level": 1,
+    "format": "single",
+    "tag": "Tavistock",
+    "prompt": "En el modelo sociotécnico de Tavistock, ¿qué función cumple el subsistema gerencial o administrativo?",
+    "hint": "Actúa como puente regulador entre los fierros/tareas y las personas.",
+    "options": [
+      { "id": "a", "text": "Reemplazar por completo al sistema social mediante automatización estricta." },
+      { "id": "b", "text": "Optimizar la relación entre el sistema técnico y el sistema social mediante estructura, políticas, reglas e incentivos." },
+      { "id": "c", "text": "Fijar exclusivamente el techo técnico comprando mejor hardware y licencias." },
+      { "id": "d", "text": "Gestionar solo la contabilidad financiera sin intervenir en los flujos de trabajo." }
+    ],
+    "correct": "b",
+    "optionFeedback": {
+      "a": "Incorrecto: Tavistock demuestra que lo social no se elimina; si se ignora, sabotea el techo técnico.",
+      "b": "Correcto: políticas, procedimientos, estructura y recompensas buscan equilibrar ambos subsistemas.",
+      "c": "Incorrecto: eso pertenece al sistema técnico.",
+      "d": "Incorrecto: abarca estructura, decisiones, reglas y equilibrio sociotécnico."
+    },
+    "explanation": "El subsistema gerencial no programa ni opera las máquinas: diseña la **estructura, políticas, reglas, incentivos y toma de decisiones** para que el sistema técnico y el social trabajen alineados y la eficiencia real se acerque a la potencial.",
+    "source": "Apunte Bloque A · Sec. 1.1 (Chiavenato Cap. 1)"
+  },
+  {
+    "id": "u1-s1-03",
+    "unit": 1,
+    "section": "s1",
+    "scope": "flanco",
+    "level": 3,
+    "format": "single",
+    "tag": "Tavistock + DVP",
+    "prompt": "Brecha de defensa en TP1: TP1 no cita explícitamente a Tavistock. Si en mesa preguntan por qué `SiCC Móvil` o `ERP Vial` podrían fracasar aun estando bien programados en Node.js/PostgreSQL, ¿qué respondés?",
+    "hint": "Conectá software impecable (techo) con campamentos acostumbrados al papel (realidad).",
+    "options": [
+      { "id": "a", "text": "Que el problema sería cambiar de lenguaje de programación porque el sistema técnico define el 100% del resultado." },
+      { "id": "b", "text": "Que bajo Tavistock el software fija la eficiencia potencial, pero la cultura de campamentos/delegaciones determina la eficiencia real; por eso el subsistema gerencial debe acompañar con capacitación y key users." },
+      { "id": "c", "text": "Que solo alcanza con imponer sanciones disciplinarias sin capacitación ni participación." },
+      { "id": "d", "text": "Que el sistema social no influye si la base de datos está normalizada." }
+    ],
+    "correct": "b",
+    "explanation": "Esta es la bajada directa de Tavistock al caso DVP: la calidad del código (`ERP Vial` / `SiCC Móvil`) da la **eficiencia potencial**, pero si los playeros y delegaciones resisten dejar el papel, la **eficiencia real** cae. Por eso justificás el rol de *key users* y capacitación de TP1 p. 25 con Tavistock.",
+    "source": "Apunte Bloque A · Sec. 1.1 y Guía Rápida 01 · Sec. 4"
+  },
+  {
+    "id": "u1-s1-04",
+    "unit": 1,
+    "section": "s1",
+    "scope": "teoria",
+    "level": 1,
+    "format": "vf",
+    "tag": "5 Recursos",
+    "prompt": "Según Chiavenato (pp. 126–133), administrar los Recursos Humanos es función exclusiva de línea del departamento de ARH, sin responsabilidad directa de los jefes de otras áreas.",
+    "hint": "Recordá dónde están presentes las personas y qué distingue responsabilidad de línea de función de staff.",
+    "answer": false,
+    "explanation": "Es exactamente al revés: como el recurso humano atraviesa toda la organización, **administrar RRHH es responsabilidad de línea de cada jefe** (porque dirige personas) y **función de staff del área de ARH** (que asesora y da soporte técnico).",
+    "source": "Apunte Bloque A · Sec. 1.2 (Chiavenato pp. 126–133)"
+  },
+  {
+    "id": "u1-s1-05",
+    "unit": 1,
+    "section": "s1",
+    "scope": "tpi",
+    "level": 2,
+    "format": "dnd",
+    "dndMode": "match",
+    "tag": "5 Recursos en DVP",
+    "prompt": "Clasificá cada elemento real de la DVP Chaco dentro de los 5 Recursos Organizacionales de Chiavenato:",
+    "hint": "Pensá qué aporta el dinero, qué es soporte material, quién decide/opera y qué coordina.",
+    "zones": [
+      { "id": "fis", "title": "Físicos / Materiales", "subtitle": "Infraestructura y soporte material" },
+      { "id": "fin", "title": "Financieros", "subtitle": "Capital y presupuesto" },
+      { "id": "hum", "title": "Humanos", "subtitle": "Recurso vivo transversal" },
+      { "id": "mer", "title": "Mercadológicos", "subtitle": "Vínculo con usuarios/destinatarios" },
+      { "id": "adm", "title": "Administrativos", "subtitle": "Planeamiento, normas y control" }
+    ],
+    "items": [
+      { "id": "i1", "text": "Fondo Provincial de Vialidad y partidas presupuestarias", "zone": "fin" },
+      { "id": "i2", "text": "Maquinarias viales, laboratorios, camiones y red de rutas", "zone": "fis" },
+      { "id": "i3", "text": "Ingenieros, inspectores, playeros y personal en 5 delegaciones", "zone": "hum" },
+      { "id": "i4", "text": "Ciudadanos y municipios usuarios destinatarios de las rutas", "zone": "mer" },
+      { "id": "i5", "text": "Normativas, planes de gestión y sistemas de información de apoyo", "zone": "adm" }
+    ],
+    "explanation": "En Chiavenato, el **Recurso Humano** es el único vivo y dinámico presente en todas las áreas (por eso Informática sola no puede hacer el Plan de SI/TI); los demás recursos (Fondo Vial, máquinas/rutas, destinatarios y normas/sistemas) dependen de cómo las personas los combinan.",
+    "source": "Apunte Bloque A · Sec. 1.2 (Bajada DVP)"
+  },
+  {
+    "id": "u1-s1-06",
+    "unit": 1,
+    "section": "s1",
+    "scope": "teoria",
+    "level": 1,
+    "format": "multi",
+    "tag": "Eficiencia vs Eficacia",
+    "prompt": "Marcá las afirmaciones correctas sobre Eficiencia y Eficacia (Reddin / Chiavenato pp. 33–38):",
+    "hint": "Eficiencia = medios (P/R); Eficacia = fines/resultados.",
+    "options": [
+      { "id": "a", "text": "La Eficiencia (E = P/R) pone el énfasis en los medios y en «hacer bien las cosas» reduciendo costos." },
+      { "id": "b", "text": "La Eficacia pone el énfasis en los resultados y fines: «hacer las cosas correctas» y agregar valor." },
+      { "id": "c", "text": "El Nivel Institucional (cúpula) opera como sistema cerrado buscando solo eficiencia técnica." },
+      { "id": "d", "text": "El Nivel Operacional (núcleo técnico) opera como sistema cerrado buscando certeza y eficiencia." }
+    ],
+    "correct": ["a", "b", "d"],
+    "explanation": "La única incorrecta es la **C**: el **Nivel Institucional** (Directorio/cúpula) enfrenta la incertidumbre del entorno como **sistema abierto** buscando **eficacia** (qué objetivos perseguir). El **Nivel Operacional** funciona como **sistema cerrado** buscando eficiencia, y el **Nivel Intermedio** amortigua y articula ambos.",
+    "source": "Apunte Bloque A · Sec. 1.3 (Chiavenato / Reddin)"
+  },
+  {
+    "id": "u1-s1-07",
+    "unit": 1,
+    "section": "s1",
+    "scope": "tpi",
+    "level": 2,
+    "format": "dnd",
+    "dndMode": "match",
+    "tag": "5 Racionalidades",
+    "prompt": "Ubicá cada condicionante real de la DVP en la dimensión de Racionalidad Organizacional de Chiavenato correspondiente:",
+    "hint": "Toda decisión convive con 5 racionalidades en tensión: Económica, Legal, Social, Política y Técnica.",
+    "zones": [
+      { "id": "eco", "title": "Económica", "subtitle": "Costos, fondos y presupuesto" },
+      { "id": "leg", "title": "Legal", "subtitle": "Leyes y órganos de control" },
+      { "id": "soc", "title": "Social", "subtitle": "Condiciones laborales y bienestar" },
+      { "id": "pol", "title": "Política", "subtitle": "Poder, mandatos y prioridades" },
+      { "id": "tec", "title": "Técnica", "subtitle": "Métodos, arquitectura y SW" }
+    ],
+    "items": [
+      { "id": "r1", "text": "Uso óptimo del Fondo Provincial de Vialidad sin despilfarro", "zone": "eco" },
+      { "id": "r2", "text": "Cumplir Ley 4.787, Contaduría y Tribunal de Cuentas", "zone": "leg" },
+      { "id": "r3", "text": "Condiciones dignas en campamentos y seguridad vial ciudadana", "zone": "soc" },
+      { "id": "r4", "text": "Mandatos de 4 años del Poder Ejecutivo que redefinen prioridades", "zone": "pol" },
+      { "id": "r5", "text": "Arquitectura en PostgreSQL, PostGIS y Node.js", "zone": "tec" }
+    ],
+    "explanation": "Regla clave de Chiavenato: **maximizar una sola racionalidad al extremo daña a las demás**. Por ejemplo, imponer una arquitectura técnica sofisticada sin diálogo en campamentos rompe la racionalidad social; saltar validaciones contables por ir rápido rompe la legal.",
+    "source": "Apunte Bloque A · Sec. 1.3 (Chiavenato pp. 33–38)"
+  },
+  {
+    "id": "u1-s1-08",
+    "unit": 1,
+    "section": "s1",
+    "scope": "flanco",
+    "level": 3,
+    "format": "single",
+    "tag": "¿Y si...? Político",
+    "prompt": "Escenario «¿Y si...?»: A los 4 años cambia el gobernador/Directorio y decide priorizar rutas urbanas (`Vialidad Urbana`) por encima de los consorcios rurales. ¿Cómo se explica y resuelve desde Chiavenato?",
+    "hint": "Pensá qué nivel redefine qué es «eficacia» y qué rol cumple el Nivel Intermedio.",
+    "options": [
+      { "id": "a", "text": "Se debe descartar toda la base de datos del ERP Vial y programar un sistema desde cero." },
+      { "id": "b", "text": "La racionalidad política en el Nivel Institucional redefine qué es eficaz, obligando a repriorizar módulos de SI, mientras la arquitectura común articulada por el Nivel Intermedio evita destruir el núcleo operativo." },
+      { "id": "c", "text": "El Nivel Operacional rechaza la orden porque opera como sistema cerrado." },
+      { "id": "d", "text": "La racionalidad técnica anula las decisiones políticas en entes autárquicos." }
+    ],
+    "correct": "b",
+    "explanation": "El **Nivel Institucional** (Directorio/Gobierno) define qué es **eficacia** bajo **racionalidad política**. Cuando esa prioridad cambia, el **Nivel Intermedio** traduce las nuevas metas en prioridades de SI (reorientando módulos o incorporando `Vialidad Urbana`) sin destruir la base de datos integrada del **Nivel Operacional**.",
+    "source": "Apunte Bloque A · Sec. 1.3 (Escenario ¿Y si...? DVP)"
+  },
+  {
+    "id": "u1-s1-09",
+    "unit": 1,
+    "section": "s1",
+    "scope": "teoria",
+    "level": 2,
+    "format": "multi",
+    "tag": "3 Niveles Chiavenato",
+    "prompt": "¿Qué características corresponden al Nivel Intermedio (gerencial) en los 3 niveles de Chiavenato (p. 38)?",
+    "hint": "Está en el medio entre el entorno incierto (cúpula) y las rutinas cerradas (operación).",
+    "options": [
+      { "id": "a", "text": "Actúa como amortiguador entre la incertidumbre externa del Nivel Institucional y la certeza del Nivel Operacional." },
+      { "id": "b", "text": "Traduce las decisiones estratégicas generales en planes de acción y programas concretos." },
+      { "id": "c", "text": "Opera completamente aislado de los mandos medios y de la operación diaria." },
+      { "id": "d", "text": "Articula la eficacia buscada arriba con la eficiencia ejecutada abajo." }
+    ],
+    "correct": ["a", "b", "d"],
+    "explanation": "El **Nivel Intermedio** es el articulador clave: toma la incertidumbre del entorno que absorbe el Nivel Institucional (eficacia) y la transforma en programas estables y ejecutables para el Nivel Operacional (eficiencia).",
+    "source": "Apunte Bloque A · Sec. 1.3 (Chiavenato p. 38)"
+  },
+  {
+    "id": "u1-s1-10",
+    "unit": 1,
+    "section": "s1",
+    "scope": "teoria",
+    "level": 2,
+    "format": "flashcard",
+    "tag": "Racionalidad",
+    "prompt": "¿Por qué una organización hiper-reglamentada que solo persigue eficiencia técnica puede terminar volviéndose ineficaz o disfuncional según Chiavenato?",
+    "hint": "Recordá qué pasa cuando las personas son tratadas como simples engranajes.",
+    "answer": "- **Racionalidad técnica extrema:** al reglamentar todo al milímetro para maximizar $E = P/R$, la organización trata a las personas como engranajes de una máquina.\n- **Consecuencia:** los trabajadores pierden el sentido de para qué hacen su tarea (**pierden de vista la eficacia**) y se daña la **racionalidad social** (desmotivación, burocracia rígida, apego ciego a la norma aunque perjudique al ciudadano/cliente).",
+    "explanation": "La eficiencia sin eficacia es hacer muy rápido y barato algo que ya no sirve para el objetivo real. Por eso Chiavenato exige equilibrar las 5 racionalidades y cuidar el subsistema social.",
+    "source": "Apunte Bloque A · Sec. 1.3 (Chiavenato pp. 33–38)"
+  },
+  {
+    "id": "u1-s1-11",
+    "unit": 1,
+    "section": "s1",
+    "scope": "tpi",
+    "level": 2,
+    "format": "flashcard",
+    "tag": "Síntesis Chiavenato DVP",
+    "prompt": "¿Por qué el Plan de SI/TI de la DVP NO puede elaborarlo solo el área de Informática (sin participación de las 10 direcciones ni de ARH)?",
+    "hint": "Apoyate en los 5 Recursos y en Tavistock.",
+    "answer": "- **Por los 5 Recursos (Chiavenato):** el **Recurso Humano** es el único recurso vivo que atraviesa todas las áreas y decide cómo usar los demás; administrar personas es **responsabilidad de línea de cada jefe** (y staff de ARH). Todos los jefes administran personas que producen y usan información.\n- **Por Tavistock:** Informática sola diseñaría un **sistema técnico** (techo potencial), pero sin el **sistema social** de las 10 direcciones y 5 delegaciones la **eficiencia real** fracasa.",
+    "explanation": "Unir los 5 Recursos con Tavistock te da una respuesta redonda en oral: los sistemas no fracasan por falta de código sino cuando el área técnica planifica divorciada de los usuarios y jefes de línea.",
+    "source": "Apunte Bloque A · Sec. 1.1 y 1.2"
+  }
+]

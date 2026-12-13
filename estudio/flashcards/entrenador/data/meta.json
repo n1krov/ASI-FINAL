@@ -1,0 +1,102 @@
+{
+  "title": "ASI-FINAL · Entrenador por Apuntes",
+  "subtitle": "Teoría Oficial + TPI DVP Chaco + Blindaje de Flancos y ¿Y si...?",
+  "version": "1.0.0",
+  "storageKey": "asi_entrenador_apuntes_v1",
+  "units": [
+    {
+      "n": 1,
+      "name": "Planificación Estratégica de SI/TI",
+      "short": "U1 · Bloque A",
+      "hue": "--u1",
+      "apunte": "estudio/apuntes/01-apunte-bloque-a-unidad-i-tp1.md",
+      "status": "activo",
+      "sections": [
+        {
+          "id": "s0",
+          "short": "Contexto DVP",
+          "name": "Mapa de Lectura y Contexto de la DVP"
+        },
+        {
+          "id": "s1",
+          "short": "1. Chiavenato",
+          "name": "1. Fundamentos Organizacionales (Chiavenato): Tavistock, 5 Recursos, Racionalidad y Niveles"
+        },
+        {
+          "id": "s2",
+          "short": "2. SI y TI (Andreu)",
+          "name": "2. Sistemas de Información, Cadena de Valor y Rol de las TI (Andreu, Ricart y Valor)"
+        },
+        {
+          "id": "s3",
+          "short": "3. Planificación",
+          "name": "3. Planificación Estratégica y Alineamiento SI/TI (Palom, Edwards, Gibson & Nolan, Andreu)"
+        },
+        {
+          "id": "s4",
+          "short": "4. Valor e Inversiones",
+          "name": "4. Valor de la Información, Inversiones, Costos y Beneficios (Robson, Parker & Benson, Keen, Silk)"
+        },
+        {
+          "id": "s5",
+          "short": "5. Cartera y Parsons",
+          "name": "5. Cartera de Aplicaciones, Estrategias Genéricas, Migraciones y Prioridades (McFarlan, Parsons, Edwards)"
+        },
+        {
+          "id": "s6",
+          "short": "6. Niveles, Kendall e IA",
+          "name": "6. Mapa Integral de 4 Niveles, Conversión Técnica (Kendall & Kendall) e IA"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Aplicación: RRHH, RUO y HW/SW",
+      "short": "U3 · Bloque B",
+      "hue": "--u3",
+      "apunte": "estudio/apuntes/02-apunte-bloque-b-unidad-iii-tp2.md",
+      "status": "proximamente",
+      "sections": []
+    },
+    {
+      "n": 6,
+      "name": "Seguridad, Delito y Auditoría",
+      "short": "U6 · Bloque C",
+      "hue": "--u6",
+      "apunte": "estudio/apuntes/03-apunte-bloque-c-unidad-vi-tp2.md",
+      "status": "proximamente",
+      "sections": []
+    }
+  ],
+  "scopes": [
+    { "id": "all", "name": "Todos" },
+    { "id": "teoria", "name": "Teoría" },
+    { "id": "tpi", "name": "TPI · DVP" },
+    { "id": "flanco", "name": "Flancos / ¿Y si?" }
+  ],
+  "formats": [
+    { "id": "all", "name": "Todos", "badge": "Todos" },
+    { "id": "vf", "name": "Verdadero / Falso", "badge": "V / F" },
+    { "id": "single", "name": "1 Opción", "badge": "1 Opción" },
+    { "id": "multi", "name": "Selección múltiple", "badge": "Múltiple" },
+    { "id": "dnd", "name": "Drag & Drop", "badge": "Drag & Drop" },
+    { "id": "flashcard", "name": "Flashcard clásica", "badge": "Flashcard" }
+  ],
+  "levels": [
+    {
+      "n": 1,
+      "name": "Conceptos",
+      "desc": "Entender qué es, por qué existe y cómo funciona cada modelo desde cero."
+    },
+    {
+      "n": 2,
+      "name": "Aplicación",
+      "desc": "Cruzar clasificaciones, fórmulas, decisiones de diseño y casos reales de la DVP."
+    },
+    {
+      "n": 3,
+      "name": "Casos y ¿Y si...?",
+      "desc": "Detectar trampas, defender flancos débiles del TP y resolver cambios de escenario."
+    }
+  ]
+}

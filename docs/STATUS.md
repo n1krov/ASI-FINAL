@@ -6,12 +6,26 @@
 
 ## Estado Actual
 
-- **Fecha de última actualización:** 2026-12-10
-- **Rama activa:** `master`
-- **Fase actual:** **Infraestructura Editorial COMPLETADA (`toolchain/` + CI/CD GitHub Releases) | Fases 1–5 de estudio listas** (Fase 6 post-14/12)
+- **Fecha de última actualización:** 2026-12-13
+- **Rama activa:** `n1krov/flashcards` (worktree sobre `master` @ `302b002`)
+- **Fase actual:** **Tablero CLI (`board`) + Entrenador Interactivo por Apuntes (Unidad I + TP1 completado, 72 ejercicios en 5 formatos)** | Fases 1–5 de estudio listas (Fase 6 post-14/12)
 - **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
-- **Directorio `estudio/`:** Contiene `guias-rapidas/` (Fase 2), `apuntes/` (Fase 3), `diagramas/` (Fase 4) y `flashcards/` (Fase 5 — JSON maestro de 120 tarjetas + builder + app HTML offline).
+- **Directorio `estudio/`:** Contiene `guias-rapidas/` (Fase 2), `apuntes/` (Fase 3), `diagramas/` (Fase 4) y `flashcards/` (Fase 5 — mazo clásico de 120 tarjetas preservado + `entrenador/` multi-formato por secciones de apunte).
 - **Directorio `build/`:** Ignorado en `.gitignore` y eliminado localmente tras verificar pruebas (0 bytes en disco; la compilación automática se ejecuta en GitHub Actions y publica en Releases `estudio-al-dia`).
+
+---
+
+## Completado en Entrenador Interactivo por Apuntes + Tablero CLI (12–13/12/2026)
+
+1. **Tablero de estado y renderizador visual en consola:**
+   - `board.json` — estado estructurado del proyecto (4 columnas, 16 tarjetas, 5 KPIs, fechas clave y artefactos trazables).
+   - `toolchain/bin/board` — CLI Python 3 sin dependencias externas con TrueColor 24-bit, bordes Unicode, tira de KPIs, barra de progreso global, grilla Kanban responsiva y flags (`--compact`, `--verbose`, `--list`, `--col`, `--tag`, `--search`, `--no-color`, `--json-check`).
+2. **Especificación SDD del Entrenador por Apuntes:** `docs/specs/flashcards/SPEC-entrenador-apuntes.md`.
+3. **Entrenador Interactivo Multi-Formato (`estudio/flashcards/entrenador/`):**
+   - `data/meta.json` — registro escalable de unidades (`U1` activa con secciones `s0`..`s6`; `U3` y `U6` listas como próximas), enfoques (`teoria`, `tpi`, `flanco`), formatos (`vf`, `single`, `multi`, `dnd`, `flashcard`) y niveles (`1..3`).
+   - `data/u1/s0..s6.json` — **72 preguntas de Unidad I + TP1 DVP** (`vf=15`, `single=18`, `multi=14`, `dnd=13`, `flashcard=12` | `teoria=44`, `tpi=14`, `flanco=14`), todas con **explicación sencilla** y fuente oficial, dejando intacto el mazo clásico `ASI-FINAL_Flashcards.html` y `material/`.
+   - `template.html` + `build.py` → `ASI-FINAL_Entrenador.html` offline (`file://`) con Drag & Drop (arrastre + click/tap), Estudio Inteligente (`I`), Aleatorio persistente (`M`), filtros combinados, tema Claro/Oscuro y Exportar/Importar progreso JSON.
+4. **Verificación:** `./toolchain/bin/board --json-check` (OK, 39 artefactos), chequeos de alineación en anchos `144`/`100`/`68`, `python3 estudio/flashcards/entrenador/build.py` (72 preguntas), `node --check`, pruebas conductuales en Node (5 formatos + filtros + persistencia `localStorage`), `0` términos externos prohibidos y `material/` intacto.
 
 ---
 
@@ -130,4 +144,5 @@
 | 2026-12-10 | `master` | `07d1ed5` | `estudio: mejorar claridad y justificación teórica de las 120 flashcards y recompilar HTML` (`estudio/flashcards/flashcards-data.json`, `estudio/flashcards/ASI-FINAL_Flashcards.html`, `docs/STATUS.md` — 120 tarjetas con justificación teórica explícita, 0 asteriscos simples y sintaxis JS validada). |
 | 2026-12-10 | `master` | `c477328` | `chore: ignorar directorio ASI-test/ en .gitignore` (`.gitignore` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `ff952c8` | `spec: definir especificación de toolchain editorial y publicación en Releases` (`docs/specs/toolchain/SPEC.md` y `docs/STATUS.md`). |
-| 2026-12-10 | `master` | *(este commit)* | `feat: agregar toolchain editorial (MD->LaTeX/PDF/EPUB + Mermaid) y publicación automática en GitHub Releases` (`.gitignore`, `.github/workflows/publicar-estudio.yml`, `toolchain/`, `docs/01-arquitectura-repo.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `302b002` | `feat: agregar toolchain editorial (MD->LaTeX/PDF/EPUB + Mermaid) y publicación automática en GitHub Releases` (`.gitignore`, `.github/workflows/publicar-estudio.yml`, `toolchain/`, `docs/01-arquitectura-repo.md` y `docs/STATUS.md`). |
+| 2026-12-13 | `n1krov/flashcards` | *(este commit)* | `estudio: agregar tablero CLI (board) y entrenador multi-formato por apuntes para Unidad I + TP1` (`board.json`, `toolchain/bin/board`, `docs/specs/flashcards/SPEC-entrenador-apuntes.md`, `estudio/flashcards/entrenador/`, `docs/STATUS.md`). |

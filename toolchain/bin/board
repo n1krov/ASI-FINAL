@@ -1,0 +1,851 @@
+#!/usr/bin/env python3
+"""Renderizador CLI visual para el tablero Kanban de ASI-FINAL (board.json)."""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+import unicodedata
+from typing import Any
+
+ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
+
+# Paleta TrueColor 24-bit (estilo Catppuccin Mocha)
+PALETTE: dict[str, tuple[int, int, int]] = {
+    "green": (166, 227, 161),
+    "yellow": (249, 226, 175),
+    "cyan": (137, 220, 235),
+    "magenta": (203, 166, 247),
+    "blue": (137, 180, 250),
+    "red": (243, 139, 168),
+    "peach": (250, 179, 135),
+    "text": (205, 214, 244),
+    "subtext": (166, 173, 200),
+    "muted": (108, 112, 134),
+    "border": (69, 71, 90),
+    "surface": (49, 50, 68),
+    "bg_green": (30, 58, 47),
+    "bg_yellow": (59, 48, 24),
+    "bg_cyan": (24, 52, 61),
+    "bg_magenta": (47, 35, 66),
+    "bg_blue": (30, 42, 74),
+    "bg_red": (64, 30, 42),
+    "bg_muted": (49, 50, 68),
+}
+
+TONE_BG = {
+    "green": "bg_green",
+    "yellow": "bg_yellow",
+    "cyan": "bg_cyan",
+    "magenta": "bg_magenta",
+    "blue": "bg_blue",
+    "red": "bg_red",
+    "muted": "bg_muted",
+}
+
+PRIORITY_STYLE = {
+    "hecho": ("✔", "green", "Hecho"),
+    "alta": ("●", "red", "Alta"),
+    "media": ("●", "yellow", "Media"),
+    "baja": ("●", "blue", "Baja"),
+}
+
+
+class Styler:
+    """Gestiona estilos ANSI TrueColor con degradación limpia a texto plano."""
+
+    def __init__(self, use_color: bool = True) -> None:
+        self.use_color = use_color
+
+    def fg(self, name: str, bold: bool = False, dim: bool = False) -> str:
+        if not self.use_color:
+            return ""
+        r, g, b = PALETTE.get(name, PALETTE["text"])
+        parts = []
+        if bold:
+            parts.append("1")
+        if dim:
+            parts.append("2")
+        parts.append(f"38;2;{r};{g};{b}")
+        return f"\x1b[{';'.join(parts)}m"
+
+    def paint(
+        self,
+        text: str,
+        fg_name: str = "text",
+        bg_name: str | None = None,
+        bold: bool = False,
+        dim: bool = False,
+    ) -> str:
+        if not self.use_color or not text:
+            return text
+        codes = []
+        if bold:
+            codes.append("1")
+        if dim:
+            codes.append("2")
+        r, g, b = PALETTE.get(fg_name, PALETTE["text"])
+        codes.append(f"38;2;{r};{g};{b}")
+        if bg_name and bg_name in PALETTE:
+            br, bg_c, bb = PALETTE[bg_name]
+            codes.append(f"48;2;{br};{bg_c};{bb}")
+        return f"\x1b[{';'.join(codes)}m{text}\x1b[0m"
+
+    def pill(self, text: str, tone: str, bold: bool = True) -> str:
+        bg_name = TONE_BG.get(tone, "bg_muted")
+        return self.paint(f" {text} ", fg_name=tone, bg_name=bg_name, bold=bold)
+
+    @property
+    def reset(self) -> str:
+        return "\x1b[0m" if self.use_color else ""
+
+
+def strip_ansi(text: str) -> str:
+    return ANSI_RE.sub("", text)
+
+
+def char_width(ch: str) -> int:
+    if unicodedata.combining(ch) or unicodedata.category(ch) in ("Mn", "Me", "Cf"):
+        return 0
+    if unicodedata.east_asian_width(ch) in ("F", "W"):
+        return 2
+    return 1
+
+
+def vis_width(text: str) -> int:
+    clean = strip_ansi(text)
+    return sum(char_width(ch) for ch in clean)
+
+
+def truncate_plain(text: str, max_w: int) -> str:
+    if max_w <= 0:
+        return ""
+    if vis_width(text) <= max_w:
+        return text
+    if max_w == 1:
+        return "…"
+    out: list[str] = []
+    w = 0
+    for ch in text:
+        cw = char_width(ch)
+        if w + cw > max_w - 1:
+            break
+        out.append(ch)
+        w += cw
+    return "".join(out) + "…"
+
+
+def clip_ansi(text: str, max_w: int) -> str:
+    """Recorta texto respetando escapes ANSI y asegurando ancho visual <= max_w."""
+    if max_w <= 0:
+        return ""
+    if vis_width(text) <= max_w:
+        return text
+
+    target = max_w - 1 if max_w > 1 else 0
+    out: list[str] = []
+    i = 0
+    w = 0
+    has_ansi = False
+    n = len(text)
+    while i < n:
+        if text[i] == "\x1b":
+            m = ANSI_RE.match(text, i)
+            if m:
+                out.append(m.group(0))
+                has_ansi = True
+                i = m.end()
+                continue
+        ch = text[i]
+        cw = char_width(ch)
+        if w + cw > target:
+            break
+        out.append(ch)
+        w += cw
+        i += 1
+    if max_w >= 1:
+        out.append("…")
+    if has_ansi:
+        out.append("\x1b[0m")
+    return "".join(out)
+
+
+def pad_vis(text: str, target_w: int, align: str = "left") -> str:
+    clipped = clip_ansi(text, target_w)
+    cur = vis_width(clipped)
+    diff = max(0, target_w - cur)
+    if align == "right":
+        return (" " * diff) + clipped
+    if align == "center":
+        left_p = diff // 2
+        right_p = diff - left_p
+        return (" " * left_p) + clipped + (" " * right_p)
+    return clipped + (" " * diff)
+
+
+def wrap_plain(text: str, width: int) -> list[str]:
+    """Envuelve texto plano por palabras respetando ancho visual exacto."""
+    if width <= 0:
+        return [""]
+    words = text.split()
+    if not words:
+        return [""]
+    lines: list[str] = []
+    current = ""
+    for word in words:
+        if vis_width(word) > width:
+            if current:
+                lines.append(current)
+                current = ""
+            # Cortar palabra muy larga en trozos
+            chunk = ""
+            for ch in word:
+                if vis_width(chunk) + char_width(ch) > width:
+                    lines.append(chunk)
+                    chunk = ch
+                else:
+                    chunk += ch
+            current = chunk
+            continue
+        candidate = word if not current else f"{current} {word}"
+        if vis_width(candidate) <= width:
+            current = candidate
+        else:
+            lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    return lines
+
+
+def join_with_sep(left_text: str, right_text: str, total_w: int) -> str:
+    """Une texto izquierdo y derecho dentro de un ancho fijo total_w."""
+    rw = vis_width(right_text)
+    lw = vis_width(left_text)
+    if lw + 1 + rw <= total_w:
+        return left_text + (" " * (total_w - lw - rw)) + right_text
+    avail_left = max(4, total_w - rw - 1)
+    clipped_left = clip_ansi(left_text, avail_left)
+    gap = max(1, total_w - vis_width(clipped_left) - rw)
+    return clipped_left + (" " * gap) + right_text
+
+
+def progress_bar(pct: int, width: int, tone: str, st: Styler) -> str:
+    pct = max(0, min(100, int(pct)))
+    filled = round((pct / 100.0) * width)
+    empty = max(0, width - filled)
+    bar_fill = st.paint("█" * filled, fg_name=tone)
+    bar_empty = st.paint("░" * empty, fg_name="border")
+    return bar_fill + bar_empty
+
+
+def format_countdown(date_str: str | None, today: dt.date) -> tuple[str, str]:
+    if not date_str:
+        return ("s/f", "muted")
+    try:
+        target = dt.date.fromisoformat(date_str)
+    except ValueError:
+        return (date_str, "muted")
+    delta = (target - today).days
+    pretty = target.strftime("%d/%m")
+    if delta > 1:
+        return (f"{pretty} (en {delta}d)", "cyan" if delta > 2 else "yellow")
+    if delta == 1:
+        return (f"{pretty} (mañana)", "yellow")
+    if delta == 0:
+        return (f"{pretty} (HOY)", "red")
+    return (f"{pretty} (hace {-delta}d)", "muted")
+
+
+def box_line(
+    content: str,
+    total_w: int,
+    border_tone: str,
+    st: Styler,
+    pad: int = 1,
+    left: str = "│",
+    right: str = "│",
+) -> str:
+    inner_w = max(1, total_w - 2 - (2 * pad))
+    fitted = pad_vis(content, inner_w)
+    b_left = st.paint(left, fg_name=border_tone)
+    b_right = st.paint(right, fg_name=border_tone)
+    sp = " " * pad
+    return f"{b_left}{sp}{fitted}{sp}{b_right}"
+
+
+def box_top(total_w: int, border_tone: str, st: Styler, title: str = "", corner_l: str = "╭", corner_r: str = "╮") -> str:
+    inner_w = max(0, total_w - 2)
+    if not title:
+        return st.paint(f"{corner_l}{'─' * inner_w}{corner_r}", fg_name=border_tone)
+    title_w = vis_width(title)
+    if title_w + 2 > inner_w:
+        title = clip_ansi(title, max(1, inner_w - 2))
+        title_w = vis_width(title)
+    rem = max(0, inner_w - title_w - 1)
+    return (
+        st.paint(f"{corner_l}─", fg_name=border_tone)
+        + title
+        + st.paint(f"{'─' * rem}{corner_r}", fg_name=border_tone)
+    )
+
+
+def box_bottom(total_w: int, border_tone: str, st: Styler, corner_l: str = "╰", corner_r: str = "╯") -> str:
+    inner_w = max(0, total_w - 2)
+    return st.paint(f"{corner_l}{'─' * inner_w}{corner_r}", fg_name=border_tone)
+
+
+def find_default_board() -> Path:
+    cwd_candidate = Path.cwd() / "board.json"
+    if cwd_candidate.is_file():
+        return cwd_candidate
+    repo_root = Path(__file__).resolve().parents[2]
+    root_candidate = repo_root / "board.json"
+    if root_candidate.is_file():
+        return root_candidate
+    return cwd_candidate
+
+
+def load_board(path: Path) -> dict[str, Any]:
+    try:
+        raw = path.read_text(encoding="utf-8")
+        data = json.loads(raw)
+    except FileNotFoundError:
+        raise SystemExit(f"Error: no se encontró el archivo {path}")
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"Error: JSON inválido en {path}: {exc}")
+    if not isinstance(data, dict) or "columns" not in data:
+        raise SystemExit(f"Error: estructura inválida en {path} (falta clave 'columns').")
+    return data
+
+
+def validate_board(data: dict[str, Any], repo_root: Path) -> tuple[list[str], int, int]:
+    errors: list[str] = []
+    valid_tones = set(PALETTE.keys())
+    seen_ids: set[str] = set()
+    total_cards = 0
+    total_artifacts = 0
+
+    meta = data.get("meta")
+    if not isinstance(meta, dict) or not meta.get("project"):
+        errors.append("Falta meta.project en board.json")
+
+    for idx, m in enumerate(data.get("metrics", [])):
+        if not m.get("label") or "value" not in m:
+            errors.append(f"Métrica #{idx + 1} incompleta (requiere label y value)")
+        tone = m.get("tone", "cyan")
+        if tone not in valid_tones:
+            errors.append(f"Métrica '{m.get('label', idx)}' usa tone inválido '{tone}'")
+
+    cols = data.get("columns", [])
+    if not isinstance(cols, list) or not cols:
+        errors.append("'columns' debe ser una lista no vacía")
+        return errors, total_cards, total_artifacts
+
+    for col in cols:
+        cid = col.get("id")
+        if not cid or not col.get("title"):
+            errors.append(f"Columna inválida: {col}")
+            continue
+        color = col.get("color", "cyan")
+        if color not in valid_tones:
+            errors.append(f"Columna '{cid}' usa color inválido '{color}'")
+        for card in col.get("cards", []):
+            total_cards += 1
+            card_id = card.get("id")
+            if not card_id:
+                errors.append(f"Tarjeta sin id en columna '{cid}'")
+            elif card_id in seen_ids:
+                errors.append(f"ID de tarjeta duplicado: '{card_id}'")
+            else:
+                seen_ids.add(card_id)
+            if not card.get("title"):
+                errors.append(f"Tarjeta '{card_id}' sin title")
+            prio = card.get("priority", "media")
+            if prio not in PRIORITY_STYLE:
+                errors.append(f"Tarjeta '{card_id}' con priority inválida '{prio}'")
+            prog = card.get("progress", 0)
+            if not isinstance(prog, (int, float)) or not (0 <= prog <= 100):
+                errors.append(f"Tarjeta '{card_id}' con progress fuera de 0..100: {prog}")
+            for art in card.get("artifacts", []):
+                total_artifacts += 1
+                art_path = repo_root / art
+                if not art_path.exists():
+                    errors.append(f"Artefacto faltante en '{card_id}': {art}")
+
+    return errors, total_cards, total_artifacts
+
+
+def filter_columns(
+    columns: list[dict[str, Any]],
+    col_filters: list[str] | None,
+    tag_filter: str | None,
+    search_query: str | None,
+) -> list[dict[str, Any]]:
+    wanted_cols: set[str] | None = None
+    if col_filters:
+        wanted_cols = set()
+        for item in col_filters:
+            for part in item.split(","):
+                p = part.strip().lower()
+                if p:
+                    wanted_cols.add(p)
+
+    tag_q = tag_filter.strip().lower() if tag_filter else None
+    text_q = search_query.strip().lower() if search_query else None
+
+    result: list[dict[str, Any]] = []
+    for col in columns:
+        cid = str(col.get("id", "")).lower()
+        ctitle = str(col.get("title", "")).lower()
+        if wanted_cols and cid not in wanted_cols and not any(w in ctitle for w in wanted_cols):
+            continue
+
+        filtered_cards = []
+        for card in col.get("cards", []):
+            if tag_q:
+                tags = [str(t).lower() for t in card.get("tags", [])]
+                phase = str(card.get("phase", "")).lower()
+                if not any(tag_q in t for t in tags) and tag_q not in phase:
+                    continue
+            if text_q:
+                haystack = " ".join(
+                    [
+                        str(card.get("id", "")),
+                        str(card.get("title", "")),
+                        str(card.get("phase", "")),
+                        str(card.get("summary", "")),
+                        " ".join(str(t) for t in card.get("tags", [])),
+                        " ".join(str(a) for a in card.get("artifacts", [])),
+                    ]
+                ).lower()
+                if text_q not in haystack:
+                    continue
+            filtered_cards.append(card)
+
+        # Si hay filtro por tarjeta y la columna queda vacía, ocultarla
+        if (tag_q or text_q) and not filtered_cards:
+            continue
+
+        col_copy = dict(col)
+        col_copy["cards"] = filtered_cards
+        result.append(col_copy)
+    return result
+
+
+def render_header(
+    data: dict[str, Any],
+    all_columns: list[dict[str, Any]],
+    width: int,
+    st: Styler,
+    today: dt.date,
+) -> list[str]:
+    meta = data.get("meta", {})
+    project = meta.get("project", "Tablero de Proyecto")
+    subtitle = meta.get("subtitle", "")
+    branch = meta.get("branch", "master")
+    commit = meta.get("base_commit", "")
+    remote_note = meta.get("remote_note", "")
+
+    all_cards = [c for col in all_columns for c in col.get("cards", [])]
+    done_col_cards = sum(len(col.get("cards", [])) for col in all_columns if col.get("id") == "done")
+    total_cards = len(all_cards)
+    avg_pct = round(sum(c.get("progress", 0) for c in all_cards) / total_cards) if total_cards else 0
+
+    g_text, g_tone = format_countdown(meta.get("guidelines_date"), today)
+    e_text, e_tone = format_countdown(meta.get("exam_date"), today)
+
+    inner_w = max(20, width - 4)
+    lines: list[str] = []
+    lines.append(box_top(width, "border", st))
+
+    # Fila 1: Título + Badge Final
+    left_title = st.paint("◆ ", fg_name="cyan", bold=True) + st.paint(project, fg_name="text", bold=True)
+    if subtitle and width >= 92:
+        left_title += st.paint(f"  ·  {subtitle}", fg_name="subtext")
+    badge_right = st.pill(f"FINAL {e_text}", e_tone, bold=True)
+    lines.append(box_line(join_with_sep(left_title, badge_right, inner_w), width, "border", st))
+
+    # Fila 2: Rama/Commit + Pautas + Progreso Global
+    git_info = st.paint("⎇ ", fg_name="magenta") + st.paint(branch, fg_name="magenta", bold=True)
+    if commit:
+        git_info += st.paint(f"@{commit}", fg_name="muted")
+    pautas_info = (
+        st.paint("  │  Pautas: ", fg_name="muted")
+        + st.paint(g_text, fg_name=g_tone, bold=True)
+    )
+    bar_w = 18 if width >= 100 else 10
+    prog_info = (
+        st.paint(f"{done_col_cards}/{total_cards} hechas ", fg_name="green", bold=True)
+        + progress_bar(avg_pct, bar_w, "green", st)
+        + st.paint(f" {avg_pct}%", fg_name="text", bold=True)
+    )
+    if width >= 88:
+        left_meta = git_info + pautas_info
+        lines.append(box_line(join_with_sep(left_meta, prog_info, inner_w), width, "border", st))
+    else:
+        lines.append(box_line(git_info + pautas_info, width, "border", st))
+        lines.append(box_line(prog_info, width, "border", st))
+
+    # Fila 3 (opcional): nota de rama remota pendiente
+    if remote_note:
+        note_line = st.paint("▸ Remoto: ", fg_name="yellow", bold=True) + st.paint(remote_note, fg_name="subtext")
+        lines.append(box_line(note_line, width, "border", st))
+
+    lines.append(box_bottom(width, "border", st))
+    return lines
+
+
+def render_metrics_strip(metrics: list[dict[str, Any]], width: int, st: Styler) -> list[str]:
+    if not metrics:
+        return []
+    n = len(metrics)
+    if width >= 120:
+        per_row = n
+    elif width >= 80:
+        per_row = 3
+    elif width >= 56:
+        per_row = 2
+    else:
+        per_row = 1
+
+    gap = 1
+    out: list[str] = []
+    for start in range(0, n, per_row):
+        row_items = metrics[start : start + per_row]
+        count = len(row_items)
+        total_gaps = gap * (count - 1)
+        base_w = (width - total_gaps) // count
+        extra = (width - total_gaps) % count
+
+        box_blocks: list[list[str]] = []
+        for idx, m in enumerate(row_items):
+            w = base_w + (1 if idx < extra else 0)
+            tone = m.get("tone", "cyan")
+            label = str(m.get("label", ""))
+            val = str(m.get("value", ""))
+            detail = str(m.get("detail", ""))
+            block = [
+                box_top(w, "border", st),
+                box_line(st.paint(label.upper(), fg_name="subtext", bold=True), w, "border", st),
+                box_line(st.paint(val, fg_name=tone, bold=True), w, "border", st),
+                box_line(st.paint(detail, fg_name="muted"), w, "border", st),
+                box_bottom(w, "border", st),
+            ]
+            box_blocks.append(block)
+
+        for row_idx in range(len(box_blocks[0])):
+            out.append((" " * gap).join(b[row_idx] for b in box_blocks))
+    return out
+
+
+def render_card(
+    card: dict[str, Any],
+    card_w: int,
+    col_tone: str,
+    st: Styler,
+    compact: bool,
+    verbose: bool,
+) -> list[str]:
+    inner_w = max(10, card_w - 4)
+    cid = str(card.get("id", "?"))
+    title = str(card.get("title", ""))
+    phase = str(card.get("phase", ""))
+    prio = str(card.get("priority", "media"))
+    progress = int(card.get("progress", 0))
+    tags = [str(t) for t in card.get("tags", [])]
+    summary = str(card.get("summary", ""))
+    artifacts = [str(a) for a in card.get("artifacts", [])]
+    due = card.get("due")
+
+    p_icon, p_tone, _ = PRIORITY_STYLE.get(prio, ("●", "yellow", "Media"))
+    badge_id = st.paint(f" {cid} ", fg_name=col_tone, bg_name=TONE_BG.get(col_tone, "bg_muted"), bold=True)
+    prio_dot = st.paint(p_icon, fg_name=p_tone, bold=True)
+    phase_lbl = st.paint(phase, fg_name="muted") if phase else ""
+
+    lines: list[str] = []
+    lines.append(box_top(card_w, "border", st))
+
+    # Encabezado de tarjeta: [ID] ●  ...  phase
+    left_hdr = f"{badge_id} {prio_dot}"
+    if due and not verbose:
+        due_short = due[5:].replace("-", "/") if len(due) == 10 else due
+        right_hdr = st.paint(f"{phase} · {due_short}", fg_name="muted") if phase else st.paint(due_short, fg_name="muted")
+    else:
+        right_hdr = phase_lbl
+    lines.append(box_line(join_with_sep(left_hdr, right_hdr, inner_w), card_w, "border", st))
+
+    # Título de tarjeta (envuelto hasta 2 líneas si es necesario)
+    for tline in wrap_plain(title, inner_w)[:2]:
+        lines.append(box_line(st.paint(tline, fg_name="text", bold=True), card_w, "border", st))
+
+    # Resumen (modo normal)
+    if not compact and summary:
+        wrapped_sum = wrap_plain(summary, inner_w)
+        max_sum_lines = 3 if not verbose else 4
+        if len(wrapped_sum) > max_sum_lines:
+            wrapped_sum = wrapped_sum[:max_sum_lines]
+            wrapped_sum[-1] = truncate_plain(wrapped_sum[-1], max(1, inner_w - 1))
+            if not wrapped_sum[-1].endswith("…"):
+                wrapped_sum[-1] = truncate_plain(wrapped_sum[-1] + "…", inner_w)
+        for sline in wrapped_sum:
+            lines.append(box_line(st.paint(sline, fg_name="subtext"), card_w, "border", st))
+
+    # Barra de progreso para tarjetas parciales (1..99%)
+    if 0 < progress < 100:
+        bar_w = max(8, inner_w - 6)
+        pbar = progress_bar(progress, bar_w, col_tone, st) + st.paint(f" {progress:3d}%", fg_name=col_tone, bold=True)
+        lines.append(box_line(pbar, card_w, "border", st))
+
+    # Chips de tags
+    if tags:
+        tag_str = ""
+        for t in tags:
+            chip = f"#{t}"
+            cand = chip if not tag_str else f"{tag_str} {chip}"
+            if vis_width(cand) <= inner_w:
+                tag_str = cand
+            else:
+                break
+        if tag_str:
+            colored_chips = " ".join(st.paint(part, fg_name="muted") for part in tag_str.split(" "))
+            lines.append(box_line(colored_chips, card_w, "border", st))
+
+    # Detalle en --verbose: due + artifacts
+    if verbose:
+        if due:
+            lines.append(box_line(st.paint(f"▸ Meta: {due}", fg_name="yellow"), card_w, "border", st))
+        for art in artifacts:
+            art_lbl = truncate_plain(f"▸ {art}", inner_w)
+            lines.append(box_line(st.paint(art_lbl, fg_name="blue"), card_w, "border", st))
+
+    lines.append(box_bottom(card_w, "border", st))
+    return lines
+
+
+def render_column_block(
+    col: dict[str, Any],
+    col_w: int,
+    st: Styler,
+    compact: bool,
+    verbose: bool,
+) -> list[str]:
+    tone = str(col.get("color", "cyan"))
+    icon = str(col.get("icon", "▸"))
+    title = str(col.get("title", ""))
+    cards = col.get("cards", [])
+
+    inner_w = max(12, col_w - 4)
+    lines: list[str] = []
+
+    # Cabecera de columna con barra superior acentuada
+    lines.append(st.paint(f"╭{'━' * (col_w - 2)}╮", fg_name=tone))
+    hdr_left = st.paint(f"{icon} ", fg_name=tone, bold=True) + st.paint(title, fg_name=tone, bold=True)
+    hdr_right = st.pill(str(len(cards)), tone, bold=True)
+    lines.append(box_line(join_with_sep(hdr_left, hdr_right, inner_w), col_w, tone, st))
+    lines.append(st.paint(f"├{'─' * (col_w - 2)}┤", fg_name=tone))
+
+    card_w = col_w - 4
+    if not cards:
+        lines.append(box_line(st.paint("(sin tarjetas en este filtro)", fg_name="muted"), col_w, tone, st))
+    else:
+        for idx, card in enumerate(cards):
+            clines = render_card(card, card_w, tone, st, compact=compact, verbose=verbose)
+            for cl in clines:
+                lines.append(box_line(cl, col_w, tone, st))
+            if idx < len(cards) - 1 and not compact:
+                lines.append(box_line("", col_w, tone, st))
+
+    lines.append(box_bottom(col_w, tone, st))
+    return lines
+
+
+def render_kanban(
+    columns: list[dict[str, Any]],
+    width: int,
+    st: Styler,
+    compact: bool,
+    verbose: bool,
+) -> list[str]:
+    if not columns:
+        return [
+            box_top(width, "border", st),
+            box_line(st.paint("No hay tarjetas que coincidan con los filtros aplicados.", fg_name="yellow"), width, "border", st),
+            box_bottom(width, "border", st),
+        ]
+
+    n_cols = len(columns)
+    if width >= 124 and n_cols >= 4:
+        per_row = 4
+    elif width >= 96 and n_cols == 3:
+        per_row = 3
+    elif width >= 72 and n_cols >= 2:
+        per_row = 2
+    else:
+        per_row = 1
+
+    gap = 1
+    out: list[str] = []
+    for start in range(0, n_cols, per_row):
+        row_cols = columns[start : start + per_row]
+        count = len(row_cols)
+        total_gaps = gap * (count - 1)
+        base_w = (width - total_gaps) // count
+        extra = (width - total_gaps) % count
+
+        rendered_cols: list[tuple[int, str, list[str]]] = []
+        max_h = 0
+        for idx, col in enumerate(row_cols):
+            cw = base_w + (1 if idx < extra else 0)
+            tone = str(col.get("color", "cyan"))
+            block = render_column_block(col, cw, st, compact=compact, verbose=verbose)
+            max_h = max(max_h, len(block))
+            rendered_cols.append((cw, tone, block))
+
+        # Igualar alturas insertando líneas vacías antes del borde inferior
+        padded_cols: list[list[str]] = []
+        for cw, tone, block in rendered_cols:
+            if len(block) < max_h:
+                filler = [box_line("", cw, tone, st) for _ in range(max_h - len(block))]
+                block = block[:-1] + filler + [block[-1]]
+            padded_cols.append(block)
+
+        for r_idx in range(max_h):
+            out.append((" " * gap).join(b[r_idx] for b in padded_cols))
+
+        if start + per_row < n_cols:
+            out.append("")
+    return out
+
+
+def render_list_view(columns: list[dict[str, Any]], width: int, st: Styler, verbose: bool) -> list[str]:
+    if not columns:
+        return [st.paint("No hay tarjetas que coincidan con los filtros aplicados.", fg_name="yellow")]
+
+    inner_w = max(20, width - 4)
+    out: list[str] = []
+    for col in columns:
+        tone = str(col.get("color", "cyan"))
+        icon = str(col.get("icon", "▸"))
+        title = str(col.get("title", ""))
+        cards = col.get("cards", [])
+
+        out.append(box_top(width, tone, st))
+        hdr = join_with_sep(
+            st.paint(f"{icon} {title}", fg_name=tone, bold=True),
+            st.pill(f"{len(cards)} tarjetas", tone, bold=True),
+            inner_w,
+        )
+        out.append(box_line(hdr, width, tone, st))
+        out.append(st.paint(f"├{'─' * (width - 2)}┤", fg_name=tone))
+
+        for card in cards:
+            cid = str(card.get("id", "?"))
+            ctitle = str(card.get("title", ""))
+            prio = str(card.get("priority", "media"))
+            prog = int(card.get("progress", 0))
+            phase = str(card.get("phase", ""))
+            p_icon, p_tone, _ = PRIORITY_STYLE.get(prio, ("●", "yellow", "Media"))
+            left_s = (
+                st.paint(f"[{cid:<6}] ", fg_name=tone, bold=True)
+                + st.paint(f"{p_icon} ", fg_name=p_tone, bold=True)
+                + st.paint(ctitle, fg_name="text", bold=True)
+            )
+            right_s = (
+                st.paint(f"{phase:<12} ", fg_name="muted")
+                + progress_bar(prog, 10, tone, st)
+                + st.paint(f" {prog:3d}%", fg_name=tone, bold=True)
+            )
+            out.append(box_line(join_with_sep(left_s, right_s, inner_w), width, tone, st))
+            if verbose:
+                summary = str(card.get("summary", ""))
+                if summary:
+                    for sline in wrap_plain(summary, inner_w - 9):
+                        out.append(box_line("         " + st.paint(sline, fg_name="subtext"), width, tone, st))
+                for art in card.get("artifacts", []):
+                    out.append(box_line("         " + st.paint(f"▸ {art}", fg_name="blue"), width, tone, st))
+
+        out.append(box_bottom(width, tone, st))
+    return out
+
+
+def render_footer(width: int, st: Styler) -> list[str]:
+    legend = (
+        st.paint("● Alta", fg_name="red", bold=True)
+        + st.paint("  ● Media", fg_name="yellow", bold=True)
+        + st.paint("  ✔ Hecho", fg_name="green", bold=True)
+    )
+    cmds = st.paint("Flags: --compact  --verbose  --list  --col <id>  --tag <tag>  --search <txt>  --json-check", fg_name="muted")
+    inner_w = max(20, width - 2)
+    if vis_width(legend) + 3 + vis_width(cmds) <= inner_w:
+        line = " " + join_with_sep(legend, cmds, inner_w - 1)
+        return [line]
+    return [" " + legend, " " + clip_ansi(cmds, inner_w)]
+
+
+def parse_args(argv: list[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        prog="board",
+        description="Renderiza en consola el tablero Kanban del proyecto ASI-FINAL (board.json).",
+    )
+    parser.add_argument("-f", "--file", type=Path, default=None, help="Ruta a board.json (por defecto busca en raíz del repo).")
+    parser.add_argument("-c", "--compact", action="store_true", help="Vista compacta sin resúmenes.")
+    parser.add_argument("-v", "--verbose", action="store_true", help="Muestra artefactos y fechas meta.")
+    parser.add_argument("--list", action="store_true", help="Muestra vista de lista compacta por columna.")
+    parser.add_argument("--col", action="append", default=None, help="Filtrar por columna (id o nombre; repetible o separado por comas).")
+    parser.add_argument("--tag", default=None, help="Filtrar tarjetas por tag o fase.")
+    parser.add_argument("--search", default=None, help="Filtrar tarjetas por texto libre.")
+    parser.add_argument("--width", type=int, default=0, help="Forzar ancho de render en columnas.")
+    parser.add_argument("--no-color", action="store_true", help="Desactivar colores ANSI.")
+    parser.add_argument("--json-check", action="store_true", help="Validar esquema de board.json y existencia de artefactos en disco.")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(sys.argv[1:] if argv is None else argv)
+    board_path = args.file if args.file is not None else find_default_board()
+    data = load_board(board_path)
+    repo_root = board_path.resolve().parent
+
+    if args.json_check:
+        errors, n_cards, n_arts = validate_board(data, repo_root)
+        if errors:
+            for err in errors:
+                print(f"[ERROR] {err}", file=sys.stderr)
+            return 1
+        print(f"OK: {board_path} válido ({len(data.get('columns', []))} columnas, {n_cards} tarjetas, {n_arts} artefactos verificados).")
+        return 0
+
+    no_color_env = bool(os.environ.get("NO_COLOR"))
+    use_color = (not args.no_color) and (not no_color_env)
+    st = Styler(use_color=use_color)
+
+    term_cols = shutil.get_terminal_size((140, 40)).columns
+    width = args.width if args.width > 0 else max(60, min(term_cols, 168))
+    today = dt.date.today()
+
+    all_columns = data.get("columns", [])
+    shown_columns = filter_columns(all_columns, args.col, args.tag, args.search)
+
+    output_lines: list[str] = []
+    output_lines.extend(render_header(data, all_columns, width, st, today))
+    if not args.compact and not args.list:
+        output_lines.extend(render_metrics_strip(data.get("metrics", []), width, st))
+    if args.list:
+        output_lines.extend(render_list_view(shown_columns, width, st, verbose=args.verbose))
+    else:
+        output_lines.extend(render_kanban(shown_columns, width, st, compact=args.compact, verbose=args.verbose))
+    output_lines.extend(render_footer(width, st))
+
+    print("\n".join(output_lines))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

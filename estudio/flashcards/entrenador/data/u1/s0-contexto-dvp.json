@@ -1,0 +1,100 @@
+[
+  {
+    "id": "u1-s0-01",
+    "unit": 1,
+    "section": "s0",
+    "scope": "tpi",
+    "level": 1,
+    "format": "vf",
+    "tag": "Contexto DVP",
+    "prompt": "En el escenario inicial (Escenario.pdf), la Dirección de Vialidad Provincial del Chaco ya contaba con una base de datos única integrada y solo necesitaba agregar tableros de Business Intelligence.",
+    "hint": "Recordá cuántos sistemas había en la DVP antes del Plan de TP1 y cómo funcionaba `SiCC`.",
+    "answer": false,
+    "explanation": "Es falso. Al inicio la DVP tenía **11 sistemas aislados en silos**, procesos críticos en papel (como `SiCC`), dependencia de un proveedor sin código fuente (`Consorcio`) y cero analítica integrada para decidir obras. Por eso primero hubo que ordenar procesos y construir un SI básico común.",
+    "source": "Apunte Bloque A · Mapa de Lectura y Contexto de la DVP (Escenario.pdf)"
+  },
+  {
+    "id": "u1-s0-02",
+    "unit": 1,
+    "section": "s0",
+    "scope": "tpi",
+    "level": 1,
+    "format": "single",
+    "tag": "Marco Legal DVP",
+    "prompt": "¿Cuál es la restricción jurídico-política que condiciona toda la planificación estratégica de SI/TI en la DVP Chaco?",
+    "hint": "Pensá en la norma de creación del ente y la duración de su conducción ejecutiva.",
+    "options": [
+      { "id": "a", "text": "Es una sociedad anónima privada que rinde cuentas solo por VAN anual ante accionistas." },
+      { "id": "b", "text": "Es un ente público autárquico regido por la Ley 4.787 y mandatos de 4 años del Poder Ejecutivo, administrador del Fondo Provincial de Vialidad." },
+      { "id": "c", "text": "Es una cooperativa municipal sin presupuesto propio que depende exclusivamente de donaciones." },
+      { "id": "d", "text": "Es un organismo federal con mandatos vitalicios que no requiere rendir cuentas al Tribunal de Cuentas." }
+    ],
+    "correct": "b",
+    "optionFeedback": {
+      "a": "Incorrecto: la DVP no es una empresa privada ni busca lucro comercial.",
+      "b": "Correcto: la Ley 4.787 y el ciclo político de 4 años obligan a equilibrar visión de largo plazo con resultados visibles y transparencia del Fondo Vial.",
+      "c": "Incorrecto: administra la red vial provincial y el Fondo Provincial de Vialidad.",
+      "d": "Incorrecto: los mandatos dependen del Poder Ejecutivo (4 años) y hay fuerte control legal."
+    },
+    "explanation": "La DVP es un ente público autárquico creado por la **Ley 4.787** con renovaciones de autoridades cada **4 años**. Esto hace que las decisiones de SI/TI no sean puramente técnicas: deben respetar el marco legal y mostrar valor real dentro de un horizonte político acotado.",
+    "source": "Apunte Bloque A · Contexto DVP (TP1 pp. 2–6; Escenario.pdf)"
+  },
+  {
+    "id": "u1-s0-03",
+    "unit": 1,
+    "section": "s0",
+    "scope": "tpi",
+    "level": 2,
+    "format": "multi",
+    "tag": "Diagnóstico Inicial",
+    "prompt": "¿Cuáles de los siguientes problemas formaban parte del diagnóstico inicial de la DVP antes de aplicar TP1?",
+    "hint": "Elegí todos los síntomas reales del escenario inicial (no futuros proyectos).",
+    "options": [
+      { "id": "a", "text": "11 sistemas aislados en silos sin integración de datos." },
+      { "id": "b", "text": "Registros críticos en papel (como cargas de combustible en `SiCC`)." },
+      { "id": "c", "text": "Dependencia de un proveedor externo (`Consorcio`) sin acceso al código fuente." },
+      { "id": "d", "text": "Falta de analítica integrada para priorizar y decidir obras viales." },
+      { "id": "e", "text": "Exceso de modelos predictivos con Inteligencia Artificial ya en producción." }
+    ],
+    "correct": ["a", "b", "c", "d"],
+    "explanation": "Los cuatro primeros puntos describen el estado real inicial de `Escenario.pdf`: silos, papel, dependencia sin código fuente y ausencia de BI. La opción sobre IA es falsa: la IA ni siquiera existía en producción (recién aparecía como propuesta aislada en el escenario).",
+    "source": "Apunte Bloque A · Mapa de Lectura y Contexto de la DVP (Escenario.pdf)"
+  },
+  {
+    "id": "u1-s0-04",
+    "unit": 1,
+    "section": "s0",
+    "scope": "teoria",
+    "level": 1,
+    "format": "dnd",
+    "dndMode": "order",
+    "tag": "Hilo Conductor U.I",
+    "prompt": "Ordená la cadena lógica de las 6 preguntas que estructura toda la Unidad I (de la organización al pasaje técnico):",
+    "hint": "Primero entendés la organización y el SI; luego planificás, evaluás inversiones, gobernás la cartera y finalmente ejecutás la conversión técnica.",
+    "items": [
+      { "id": "q1", "text": "Qué es una organización por dentro y por qué la tecnología sola no alcanza (Chiavenato)" },
+      { "id": "q2", "text": "Qué es un SI y cómo se ubica en la Cadena de Valor frente a TI (Andreu)" },
+      { "id": "q3", "text": "Cómo se planifica e integra ese SI desde la estrategia en 4 fases (Palom, Edwards, Gibson & Nolan, Andreu)" },
+      { "id": "q4", "text": "Cómo se evalúan sus inversiones, costos ocultos y beneficios reales (Robson, Keen, Silk)" },
+      { "id": "q5", "text": "Cómo se clasifica y gobierna la cartera completa de aplicaciones (McFarlan, Parsons, Edwards)" },
+      { "id": "q6", "text": "Cómo se ejecuta la conversión técnica del sistema viejo al nuevo y dónde entra la IA (Kendall & Kendall)" }
+    ],
+    "correctOrder": ["q1", "q2", "q3", "q4", "q5", "q6"],
+    "explanation": "Ese es el hilo causal de Unidad I: primero **personas/organización** (Chiavenato), después **concepto de SI/TI** (Andreu), luego **planificación** (4 fases), **evaluación económica** (costos/beneficios), **gobierno de cartera** (McFarlan/Parsons) y recién al final **transición técnica** (Kendall & Kendall).",
+    "source": "Apunte Bloque A · Mapa de Lectura (Unidad I completa)"
+  },
+  {
+    "id": "u1-s0-05",
+    "unit": 1,
+    "section": "s0",
+    "scope": "tpi",
+    "level": 2,
+    "format": "flashcard",
+    "tag": "Síntesis DVP",
+    "prompt": "Resumí en voz alta (con tus palabras) por qué la DVP necesitaba un Plan Estratégico de SI/TI y no simplemente comprar un software suelto.",
+    "hint": "Conectá: 11 silos + Ley 4.787 + 4 años + Fase II de Gibson & Nolan.",
+    "answer": "- **Punto de partida crítico:** 11 sistemas desconectados en silos, tareas de campo en papel (`SiCC`), proveedor sin código fuente (`Consorcio`) y cero BI para decidir sobre la red vial.\n- **Marco institucional:** como ente autárquico bajo **Ley 4.787** y mandatos de **4 años**, debe demostrar uso transparente y eficiente del **Fondo Provincial de Vialidad**.\n- **Por qué no basta comprar un software suelto:** sin alinear procesos y datos comunes (Fase III de Gibson & Nolan), una herramienta aislada solo sumaría un silo número 12.",
+    "explanation": "Pensar el caso DVP como una historia causal evita memorizar listas: los problemas operativos (silos, papel, falta de datos) son la consecuencia directa de no tener un Plan de SI/TI alineado a la misión de la Ley 4.787.",
+    "source": "Guía Rápida 01 · Sec. 1 (Hilo Conductor DVP) y Apunte Bloque A · Mapa"
+  }
+]

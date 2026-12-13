@@ -1,0 +1,263 @@
+[
+  {
+    "id": "u1-s3-01",
+    "unit": 1,
+    "section": "s3",
+    "scope": "teoria",
+    "level": 1,
+    "format": "vf",
+    "tag": "Edwards Cap. 4",
+    "prompt": "En Edwards, Ward y Bytheway (Cap. 4), la Estrategia de TI responde al QUÉ (la demanda de información del negocio) y su métrica principal es la efectividad.",
+    "hint": "Cuidado con el orden: Demanda (QUÉ) vs. Oferta (CÓMO).",
+    "answer": false,
+    "explanation": "Es al revés: la **Estrategia de SI** define el **QUÉ** (la Demanda de información y aplicaciones, liderada por negocio/usuarios, medida por **efectividad**). La **Estrategia de TI** define el **CÓMO** (la Oferta tecnológica: arquitectura, HW/SW, RRHH TI, medida por **eficiencia técnica y costo**).",
+    "source": "Apunte Bloque A · Sec. 3.1 (Edwards Cap. 4)"
+  },
+  {
+    "id": "u1-s3-02",
+    "unit": 1,
+    "section": "s3",
+    "scope": "teoria",
+    "level": 1,
+    "format": "dnd",
+    "dndMode": "order",
+    "tag": "Palom Izquierdo",
+    "prompt": "Ordená las 4 Etapas de Planificación Estratégica del negocio formuladas por Palom Izquierdo:",
+    "hint": "Va desde el propósito/principios hasta los programas concretos con responsables y costos.",
+    "items": [
+      { "id": "p1", "text": "Etapa Filosófica (principios, misión de valor a la sociedad, políticas generales)" },
+      { "id": "p2", "text": "Etapa Analítica (análisis interno F/D/C y externo O/P/A)" },
+      { "id": "p3", "text": "Etapa Operativa (metas medibles y estrategias)" },
+      { "id": "p4", "text": "Etapa de Acción y Desarrollo (programas detallados con tareas, responsables, plazos y costos)" }
+    ],
+    "correctOrder": ["p1", "p2", "p3", "p4"],
+    "explanation": "Palom Izquierdo ordena la estrategia general en 4 escalones lógicos: **1. Filosófica** (quiénes somos) → **2. Analítica** (dónde estamos) → **3. Operativa** (metas y estrategias) → **4. Acción y Desarrollo** (programas ejecutables).",
+    "source": "Apunte Bloque A · Sec. 3.1 (Palom Izquierdo)"
+  },
+  {
+    "id": "u1-s3-03",
+    "unit": 1,
+    "section": "s3",
+    "scope": "flanco",
+    "level": 3,
+    "format": "single",
+    "tag": "FODA Impuro TP1",
+    "prompt": "Flanco crítico en TP1 (pp. 8–9): El TP colocó «Implementación de BI» e «Integración de sistemas» como Oportunidades, y «Pérdida de datos» como Amenaza. ¿Cuál es el error metodológico?",
+    "hint": "Diferenciá factores internos (controlables por la DVP) de factores externos del entorno.",
+    "options": [
+      { "id": "a", "text": "Ninguno: todo proyecto deseado es una oportunidad y toda falla propia es una amenaza." },
+      { "id": "b", "text": "Cruzó interno vs. externo: las iniciativas propias son decisiones/fortalezas a construir, la inconsistencia de datos es una Debilidad interna, y las Oportunidades/Amenazas deben ser del entorno externo." },
+      { "id": "c", "text": "Que el FODA solo puede aplicarse a empresas privadas y no a entes públicos." },
+      { "id": "d", "text": "Que las oportunidades solo incluyen compras de hardware." }
+    ],
+    "correct": "b",
+    "explanation": "En FODA (y en Palom Izquierdo), **Fortalezas/Debilidades/Carencias son internas** de la DVP (como la inconsistencia de datos o su equipo técnico), mientras que **Oportunidades/Amenazas son externas** (como disponibilidad de software Open Source, políticas de gobierno digital o recortes presupuestarios / exigencias del Tribunal de Cuentas).",
+    "source": "Apunte Bloque A · Sec. 3.1 (Corrección FODA impuro, TP1 pp. 8–9)"
+  },
+  {
+    "id": "u1-s3-04",
+    "unit": 1,
+    "section": "s3",
+    "scope": "teoria",
+    "level": 2,
+    "format": "multi",
+    "tag": "Edwards Fig. 4.2",
+    "prompt": "¿Cuáles son las 4 entradas (inputs) que se cruzan para formular el Plan de SI/TI según Edwards, Ward y Bytheway (Fig. 4.2)?",
+    "hint": "Combinan dos dimensiones: Empresarial vs. SI/TI, y Externo vs. Interno.",
+    "options": [
+      { "id": "a", "text": "Entorno empresarial externo." },
+      { "id": "b", "text": "Entorno empresarial interno." },
+      { "id": "c", "text": "Entorno externo de SI/TI (tendencias tecnológicas)." },
+      { "id": "d", "text": "Entorno interno de SI/TI (sistemas y recursos actuales)." },
+      { "id": "e", "text": "Catálogo exclusivo de precios de licencias de un único proveedor." }
+    ],
+    "correct": ["a", "b", "c", "d"],
+    "explanation": "Edwards Fig. 4.2 cruza una matriz 2×2 perfecta: **Negocio (externo e interno)** + **SI/TI (externo e interno)**. Si falta cualquiera de las cuatro, el plan nace desconectado de la realidad o de la estrategia.",
+    "source": "Apunte Bloque A · Sec. 3.1 (Edwards Fig. 4.2)"
+  },
+  {
+    "id": "u1-s3-05",
+    "unit": 1,
+    "section": "s3",
+    "scope": "tpi",
+    "level": 2,
+    "format": "single",
+    "tag": "Gibson & Nolan",
+    "prompt": "Según el modelo de 4 fases de Gibson & Nolan (en Andreu 5.2), ¿en qué fase se encontraba la DVP en el escenario inicial y hacia qué fase busca consolidarse con TP1?",
+    "hint": "Tenía 11 sistemas aislados en silos, muro con la dirección y decisiones ad-hoc; ¿a dónde quiere pasar?",
+    "options": [
+      { "id": "a", "text": "Estaba en Fase I (introducción) y salta directo a Fase IV (interdependencia activa)." },
+      { "id": "b", "text": "Estaba en Fase II (expansión anárquica / contagio) y busca consolidar la Fase III (coordinación SI–objetivos / derribar el muro)." },
+      { "id": "c", "text": "Estaba en Fase IV y retrocede a Fase I." },
+      { "id": "d", "text": "Estaba en Fase III y pasa a Fase II para fomentar más silos locales." }
+    ],
+    "correct": "b",
+    "explanation": "Los **11 silos** desconectados muestran **Fase II (expansión anárquica)**, donde las prioridades se deciden sin estrategia. TP1 busca **derribar la pared** e instaurar un proceso formal de alineamiento (**Fase III**). Saltar directo a Fase IV sin madurez ni BDD única fracasaría.",
+    "source": "Apunte Bloque A · Sec. 3.2 (Gibson & Nolan / Andreu 5.2)"
+  },
+  {
+    "id": "u1-s3-06",
+    "unit": 1,
+    "section": "s3",
+    "scope": "teoria",
+    "level": 2,
+    "format": "multi",
+    "tag": "Gibson & Nolan F.II",
+    "prompt": "En Fase II («Expansión anárquica») de Gibson & Nolan, como persiste el muro con la dirección, ¿con qué 4 criterios erróneos suele asignar prioridades Informática?",
+    "hint": "Ninguno mira el retorno estratégico del negocio.",
+    "options": [
+      { "id": "a", "text": "Facilidad técnica de implementación." },
+      { "id": "b", "text": "Atractivo o novedad tecnológica (moda)." },
+      { "id": "c", "text": "Poder político o presión del área solicitante." },
+      { "id": "d", "text": "Costo de desarrollo aislado." },
+      { "id": "e", "text": "Factores Críticos para el Éxito (FCE) validados por el Comité de TI/SI." }
+    ],
+    "correct": ["a", "b", "c", "d"],
+    "explanation": "En Fase II, Informática desconoce los objetivos de negocio y decide por **facilidad técnica**, **novedad tecnológica**, **poder político** del área que grita más fuerte o **costo de desarrollo**. Recién en Fase III se introducen los FCE y prioridades estratégicas del negocio.",
+    "source": "Apunte Bloque A · Sec. 3.2 (Gibson & Nolan)"
+  },
+  {
+    "id": "u1-s3-07",
+    "unit": 1,
+    "section": "s3",
+    "scope": "teoria",
+    "level": 2,
+    "format": "dnd",
+    "dndMode": "match",
+    "tag": "Andreu 3 Grupos",
+    "prompt": "Asigná cada responsabilidad y rol dentro del esquema humano de Andreu (3 Grupos + DOP vs. Director de SI/TI):",
+    "hint": "Diferenciá autoridad política (Comité), conducción metodológica (Grupo Base), ejecución (Equipo) y DOP vs. Director de SI.",
+    "zones": [
+      { "id": "com", "title": "Comité de TI/SI", "subtitle": "Máxima autoridad ejecutiva" },
+      { "id": "gb", "title": "Grupo Base", "subtitle": "Núcleo metodológico y negociación" },
+      { "id": "eq", "title": "Equipo de Trabajo", "subtitle": "Relevamiento e integración" },
+      { "id": "dop", "title": "DOP (Dir. Operativo Proyecto)", "subtitle": "Director de obra" }
+    ],
+    "items": [
+      { "id": "g1", "text": "Explicita compromiso, fija criterios estratégicos y aprueba el Plan definitivo", "zone": "com" },
+      { "id": "g2", "text": "Negocia entre usuarios, asegura consistencia y puede sumar consultores externos metodológicos", "zone": "gb" },
+      { "id": "g3", "text": "Personal de Sistemas + referentes usuarios; dirigido formalmente por el Director de SI/TI", "zone": "eq" },
+      { "id": "g4", "text": "Controla plazos, homogeneidad documental en entrevistas y es responsable natural de Fase IV", "zone": "dop" }
+    ],
+    "explanation": "Distinción muy preguntada (`Aclaraciones`): el **Director de SI/TI** es el estratega orientado al negocio (está en el Comité y dirige formalmente al Equipo), mientras que el **DOP** es el *director de obra* diario que cuida plazos, homogeneidad de entrevistas y lidera naturalmente la **Fase IV**.",
+    "source": "Apunte Bloque A · Sec. 3.3 (`Aclaraciones` U.I)"
+  },
+  {
+    "id": "u1-s3-08",
+    "unit": 1,
+    "section": "s3",
+    "scope": "teoria",
+    "level": 2,
+    "format": "dnd",
+    "dndMode": "order",
+    "tag": "4 Fases Andreu",
+    "prompt": "Ordená la secuencia de las 4 Fases del Procedimiento de Alineamiento de Andreu con su foco principal:",
+    "hint": "Compromiso → Diagnóstico («¿Dónde estoy?») → Plan a 3–5 años («¿A dónde voy?») → Programación del 1.er año.",
+    "items": [
+      { "id": "f1", "text": "Fase I: Presentación y compromiso del equipo (constituir Comité, Grupo Base, Equipo y áreas)" },
+      { "id": "f2", "text": "Fase II: Descripción de la situación actual (funciones en 2 niveles, doble crítica y Cartera Actual)" },
+      { "id": "f3", "text": "Fase III: Elaboración del Plan de TI/SI (FCE, atomización, matriz, 3–4 escenarios, filtro al final)" },
+      { "id": "f4", "text": "Fase IV: Programación de actividades (proyectos del 1.er año, calendario, presupuesto y control)" }
+    ],
+    "correctOrder": ["f1", "f2", "f3", "f4"],
+    "explanation": "Cada fase alimenta a la siguiente: Fase I da el respaldo humano; Fase II entrega el diagnóstico validado («¿Dónde estoy?»); Fase III diseña el Plan a **3–5 años** («¿A dónde voy y cómo?»); y Fase IV baja el **1.er año** a presupuesto y calendario ejecutable.",
+    "source": "Apunte Bloque A · Sec. 3.3 (Andreu Cap. 5)"
+  },
+  {
+    "id": "u1-s3-09",
+    "unit": 1,
+    "section": "s3",
+    "scope": "teoria",
+    "level": 1,
+    "format": "vf",
+    "tag": "Reglas de Oro #3",
+    "prompt": "Según la Regla de Oro #3 de Andreu, el filtro estratégico debe aplicarse al principio de la Fase III, antes de relevar y atomizar necesidades, para ahorrar trabajo de entrevistas.",
+    "hint": "Pensá qué pasa si cortás pedidos antes de ver qué datos comparten entre áreas.",
+    "answer": false,
+    "explanation": "Falso. La Regla de Oro #3 exige aplicar el **filtro estratégico AL FINAL de la Fase III** (en el paso de propuestas/escenarios), nunca al inicio. Si filtrás antes de atomizar necesidades, mutilás información valiosa que ayuda a descubrir datos integradores entre áreas.",
+    "source": "Apunte Bloque A · Sec. 3.3 (Andreu 5.5 — 5 Reglas de Oro)"
+  },
+  {
+    "id": "u1-s3-10",
+    "unit": 1,
+    "section": "s3",
+    "scope": "teoria",
+    "level": 2,
+    "format": "single",
+    "tag": "Reglas de Oro #4",
+    "prompt": "¿Qué significa la Regla de Oro #4 de Andreu («análisis costo-beneficio divorciado o a dos bandas»)?",
+    "hint": "Cada parte responde por lo que realmente controla: tecnología vs. negocio.",
+    "options": [
+      { "id": "a", "text": "Que no debe calcularse ningún costo ni ningún beneficio hasta terminar de programar." },
+      { "id": "b", "text": "Que el área de SI estima y responde por el costo/plazo técnico, mientras los directivos de negocio estiman y responden por materializar los beneficios." },
+      { "id": "c", "text": "Que los consultores externos firman tanto el presupuesto como los beneficios operativos." },
+      { "id": "d", "text": "Que solo se aprueban proyectos si los beneficios son exclusivamente reducción de personal TI." }
+    ],
+    "correct": "b",
+    "explanation": "El costo-beneficio a dos bandas evita que Sistemas prometa ahorros comerciales que no controla o que los usuarios pidan gratis sin comprometer uso. **SI responde por costo y plazo**; **negocio responde por usar el sistema y materializar el beneficio**.",
+    "source": "Apunte Bloque A · Sec. 3.3 (Andreu 5.5)"
+  },
+  {
+    "id": "u1-s3-11",
+    "unit": 1,
+    "section": "s3",
+    "scope": "teoria",
+    "level": 2,
+    "format": "vf",
+    "tag": "Trampa CASE",
+    "prompt": "En Andreu 5.4, el autor recomienda utilizar herramientas CASE de programación desde la Fase II para documentar el Plan de SI/TI (aunque `Cuestionario P4` mencione «tipo CASE» para inventario).",
+    "hint": "Recordá la Trampa #2 de cátedra sobre herramientas CASE.",
+    "answer": false,
+    "explanation": "Falso. En **5.4.4 y `Aclaraciones`**, Andreu **desaconseja herramientas CASE** en el Plan (sirven recién para programar después de aprobarlo) y recomienda usar **catálogos, diccionarios de datos y matrices**. Conviene aclarar ese matiz frente a `Cuestionario P4` que menciona «tipo CASE».",
+    "source": "Apunte Bloque A · Sec. 3.3 y Guía Rápida 04 (Trampa #2)"
+  },
+  {
+    "id": "u1-s3-12",
+    "unit": 1,
+    "section": "s3",
+    "scope": "flanco",
+    "level": 3,
+    "format": "multi",
+    "tag": "Flancos Andreu TP1",
+    "prompt": "¿Cuáles de los siguientes son flancos reales detectados en la aplicación de las 4 Fases de Andreu dentro del TP1?",
+    "hint": "Revisá el organigrama de p. 7 vs p. 25, áreas omitidas y Fase III.7.",
+    "options": [
+      { "id": "a", "text": "En el esquema de p. 7 faltan representantes de `Asuntos Jurídicos` y `Vialidad Urbana` en el Equipo de Trabajo." },
+      { "id": "b", "text": "La figura del DOP cambia entre p. 7 (Jefe Sistemas + Jefe Servidores) y p. 25 (1 Analista Funcional), y `ECOM-TICS` desaparece en Fase IV." },
+      { "id": "c", "text": "Fase III.7 no elabora 3 o 4 propuestas/escenarios alternativos antes de aprobar el Plan." },
+      { "id": "d", "text": "Demandas de `Escenario.pdf` (balanza, Vialidad Urbana, tickets, IA) desaparecieron sin justificación explícita." },
+      { "id": "e", "text": "TP1 violó la Regla #1 al entregar toda la dirección estratégica del Comité a `ECOM-TICS`." }
+    ],
+    "correct": ["a", "b", "c", "d"],
+    "explanation": "TP1 **sí cumplió la Regla #1 (Propiedad interna)** ubicando correctamente a `ECOM-TICS` como apoyo metodológico en el Grupo Base (no en el Comité). Pero sí tiene los otros 4 flancos: áreas faltantes en p. 7, cambio de DOP, ausencia de 3–4 escenarios en Fase III.7 y demandas del Escenario omitidas sin explicar.",
+    "source": "Apunte Bloque A · Sec. 3.3 (Flancos a defender TP1)"
+  },
+  {
+    "id": "u1-s3-13",
+    "unit": 1,
+    "section": "s3",
+    "scope": "teoria",
+    "level": 2,
+    "format": "flashcard",
+    "tag": "Fase II y III Andreu",
+    "prompt": "En las Fases II y III de Andreu, ¿qué es la «doble crítica» de Fase II y por qué en Fase III se usan los FCE de Rockart y la doble validación?",
+    "hint": "Pensá qué se audita en Fase II (negocio + técnico) y cómo se filtran deseos en Fase III.",
+    "answer": "- **Doble crítica en Fase II:** evalúa cada sistema desde dos miradas: **de negocio** (soporte a procesos, conveniencia de datos, puntos fuertes/débiles y mejoras) y **técnica** (tecnología base, interrelaciones, rendimientos, volúmenes/frecuencias).\n- **FCE de Rockart en Fase III:** filtran pedidos irrelevantes de los usuarios priorizando por importancia y urgencia frente a los factores clave del éxito.\n- **Doble validación en Fase III:** la arquitectura futura se valida primero en **reuniones departamentales** y luego en el **Comité de TI/SI en pleno** para garantizar consenso e integración.",
+    "explanation": "Entender el para qué de cada paso hace imposible confundir qué ocurre en Fase II (diagnóstico) vs. Fase III (diseño futuro).",
+    "source": "Apunte Bloque A · Sec. 3.3 (Fases II y III)"
+  },
+  {
+    "id": "u1-s3-14",
+    "unit": 1,
+    "section": "s3",
+    "scope": "tpi",
+    "level": 3,
+    "format": "flashcard",
+    "tag": "Regla #4 en DVP",
+    "prompt": "¿Qué respondés si la cátedra pregunta: «Si el `ERP Vial` se construye en plazo y presupuesto, pero nadie lo usa en Construcciones, ¿quién responde?»?",
+    "hint": "Combiná Andreu Regla #4 (costo-beneficio divorciado) + Tavistock.",
+    "answer": "- **Por la Regla de Oro #4 de Andreu (costo-beneficio divorciado):** el área de SI/TI cumplió con su responsabilidad de estimar y entregar el **costo y plazo técnico**; la responsabilidad de explotarlo y materializar el **beneficio** recae en el **directivo del área de negocio** (Construcciones y el Comité de TI/SI).\n- **Complemento con Tavistock:** que exista el sistema técnico no garantiza adopción; el subsistema gerencial debía alinear al sistema social mediante capacitación, *key users* e incentivos.",
+    "explanation": "Es una pregunta clásica de defensa: separa claramente responsabilidad técnica de responsabilidad de negocio sobre el uso y beneficio.",
+    "source": "Guía Rápida 01 · Sec. 5 (¿Y si...? #5) y Apunte Bloque A · Sec. 3.3"
+  }
+]

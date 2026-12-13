@@ -1,0 +1,204 @@
+[
+  {
+    "id": "u1-s5-01",
+    "unit": 1,
+    "section": "s5",
+    "scope": "flanco",
+    "level": 3,
+    "format": "vf",
+    "tag": "Trampa Autoría TP1",
+    "prompt": "Tal como figura en TP1 (pp. 21–23), la Cartera de Aplicaciones (cuadrantes BCG) y las 6 Estrategias Genéricas de SI/TI fueron creadas por Andreu, Ricart y Valor.",
+    "hint": "Es uno de los Top 10 flancos críticos (Flanco #2 / Trampa #1 de cátedra).",
+    "answer": false,
+    "explanation": "Falso. Ese es un **error grave de autoría en TP1 pp. 21–23**. La Cartera de Aplicaciones es de **McFarlan (1984)** y las 6 Estrategias Genéricas son de **Gregory Parsons (1983)**, ambos desarrollados en **Edwards, Ward y Bytheway (Cap. 6)**. En defensa oral debés corregirlo proactivamente.",
+    "source": "Apunte Bloque A · Sec. 5.4 y Guía Rápida 04 (Flanco #2 / Trampa #1)"
+  },
+  {
+    "id": "u1-s5-02",
+    "unit": 1,
+    "section": "s5",
+    "scope": "teoria",
+    "level": 1,
+    "format": "single",
+    "tag": "McFarlan / BCG",
+    "prompt": "¿Cuál es la doble condición de la Cartera de Aplicaciones de McFarlan (Edwards Cap. 6) y bajo qué criterio clasifica los sistemas?",
+    "hint": "No clasifica por arquitectura técnica ni lenguaje de programación.",
+    "options": [
+      { "id": "a", "text": "Clasifica por arquitectura cliente/servidor y sirve solo para el área de compras." },
+      { "id": "b", "text": "Clasifica según la contribución presente y futura al éxito del negocio; es a la vez un resultado del Plan y un vehículo de discusión informada entre dirección, usuarios y sistemas." },
+      { "id": "c", "text": "Clasifica únicamente las aplicaciones ya programadas, excluyendo proyectos futuros o I+D." },
+      { "id": "d", "text": "Sirve para definir salarios de programadores." }
+    ],
+    "correct": "b",
+    "explanation": "La Cartera de McFarlan (extrapolada de la matriz BCG) mira **contribución presente y futura al negocio** sobre aplicaciones actuales, planificadas y potenciales. Es un instrumento de diálogo político-estratégico para equilibrar presupuesto y talento.",
+    "source": "Apunte Bloque A · Sec. 5.1 (McFarlan / Edwards Cap. 6)"
+  },
+  {
+    "id": "u1-s5-03",
+    "unit": 1,
+    "section": "s5",
+    "scope": "tpi",
+    "level": 2,
+    "format": "dnd",
+    "dndMode": "match",
+    "tag": "Cartera + Parsons DVP",
+    "prompt": "Emparejá cada cuadrante de McFarlan (BCG) con su Estrategia Genérica de Parsons y sus sistemas correspondientes en la DVP:",
+    "hint": "Recordá: Estratégicas = Planificación Centralizada; Alto Potencial = Hilo Conductor; Clave = Monopolio; Apoyo = Recurso Escaso.",
+    "zones": [
+      { "id": "est", "title": "Estratégicas (Estrellas)", "subtitle": "Planificación Centralizada · Demanda" },
+      { "id": "alt", "title": "Alto Potencial (Niño prob.)", "subtitle": "Hilo Conductor · I+D controlada" },
+      { "id": "cla", "title": "Clave Operaciones (Vacas)", "subtitle": "Monopolio · Capacidad ociosa" },
+      { "id": "apo", "title": "De Apoyo (Perros)", "subtitle": "Recurso Escaso · Paquetes/ROI" }
+    ],
+    "items": [
+      { "id": "c1", "text": "`ERP Vial` y `DVP-BI`: críticos para los FCE futuros y transparencia del Fondo Vial", "zone": "est" },
+      { "id": "c2", "text": "`GeoVial` (Hito 1): I+D controlada con PostGIS para validar valor antes de escalar", "zone": "alt" },
+      { "id": "c3", "text": "`SiCC Móvil`, `LabVial`, APIs logísticas y `GesTaller`: sostienen la operación diaria", "zone": "cla" },
+      { "id": "c4", "text": "`Legajo Digital Único` y `LexDoctor`: eficiencia administrativa/legal sin ser núcleo competitivo", "zone": "apo" }
+    ],
+    "explanation": "Gobernar los 4 cuadrantes con reglas diferenciadas evita la **«trampa de la estrategia universal»** de Parsons: no podés pedir ROI estricto a `GeoVial` (I+D) ni permitir Mercado Libre en `SiCC`/`ERP` (reproduciría los 11 silos).",
+    "source": "Apunte Bloque A · Sec. 5.1, 5.2 y Guía Rápida 01"
+  },
+  {
+    "id": "u1-s5-04",
+    "unit": 1,
+    "section": "s5",
+    "scope": "teoria",
+    "level": 2,
+    "format": "single",
+    "tag": "Parsons · Monopolio",
+    "prompt": "¿Qué requisito particular exige la estrategia genérica de «Monopolio» (para sistemas Clave para Operaciones) y cuál es su principal desventaja?",
+    "hint": "Pensá cómo responde un proveedor interno único ante pedidos operativos urgentes.",
+    "options": [
+      { "id": "a", "text": "Exige descentralizar las compras en cada usuario y su desventaja es generar silos." },
+      { "id": "b", "text": "Exige mantener cierta «capacidad ociosa» (servidores y programadores con margen libre) para absorber urgencias sin cuellos de botella; su desventaja es que innova lento." },
+      { "id": "c", "text": "Exige operar con presupuesto casi nulo por negligencia de la dirección." },
+      { "id": "d", "text": "Exige usar tecnología estado del arte no probada para experimentar." }
+    ],
+    "correct": "b",
+    "explanation": "En **Monopolio** (un único proveedor interno que garantiza estándares, calidad e integración de los sistemas Clave), si trabaja al 100% de saturación se forman colas y los usuarios vuelven a crear sistemas paralelos (**Mercado Libre**). Por eso requiere **capacidad ociosa**, aunque innova lento.",
+    "source": "Apunte Bloque A · Sec. 5.2 (Parsons 1983 / Edwards Cap. 6)"
+  },
+  {
+    "id": "u1-s5-05",
+    "unit": 1,
+    "section": "s5",
+    "scope": "teoria",
+    "level": 2,
+    "format": "multi",
+    "tag": "Parsons · Riesgos",
+    "prompt": "¿Por qué la estrategia de «Mercado Libre» es peligrosa como regla general (y explica los males pasados de la DVP), y qué distingue a «Mal Necesario»?",
+    "hint": "Mercado Libre descentraliza compras afuera; Mal Necesario asfixia por negligencia.",
+    "options": [
+      { "id": "a", "text": "Mercado Libre permite que usuarios decidan y compren afuera, acelerando lo local pero generando silos e incompatibilidad de datos." },
+      { "id": "b", "text": "En el cuadro oficial de Soria, Mercado Libre figuró bajo Apoyo (no bajo Alto Potencial, donde solo figuró Hilo Conductor)." },
+      { "id": "c", "text": "Mal Necesario cumple solo mínimos legales por negligencia o asfixia presupuestaria, desmoralizando a TI." },
+      { "id": "d", "text": "Mercado Libre garantiza integración automática de bases de datos entre áreas." }
+    ],
+    "correct": ["a", "b", "c"],
+    "explanation": "Mercado Libre explica exactamente cómo nacieron los 11 sistemas aislados de la DVP (cada área resolvió su problema por separado). Mal Necesario es el escenario reactivo opuesto: asfixia total donde solo se cubren mínimos legales.",
+    "source": "Apunte Bloque A · Sec. 5.2 (Parsons / nota de cátedra)"
+  },
+  {
+    "id": "u1-s5-06",
+    "unit": 1,
+    "section": "s5",
+    "scope": "teoria",
+    "level": 2,
+    "format": "dnd",
+    "dndMode": "order",
+    "tag": "Priorización Edwards",
+    "prompt": "Ordená las 3 Etapas de Priorización de Edwards (pp. 120–123) para construir el Plan Global cuando los recursos no alcanzan:",
+    "hint": "Primero evaluás cada proyecto individualmente, luego ordenás dentro de cada cuadrante y al final comparás entre cuadrantes.",
+    "items": [
+      { "id": "e1", "text": "Etapa 1: Evaluar cada proyecto en beneficios, recursos requeridos y factores de riesgo (tamaño, duración, inestabilidad, novedad)" },
+      { "id": "e2", "text": "Etapa 2: Priorizar dentro de cada cuadrante con su lógica propia (Apoyo→ROI; Estratégicas→FCE; Alto Pot.→FCE+entusiasmo; Clave→economía/riesgo)" },
+      { "id": "e3", "text": "Etapa 3: Comparar entre cuadrantes con Beneficios ajustados por riesgo / Recursos limitados y dimensionar captación futura de recursos" }
+    ],
+    "correctOrder": ["e1", "e2", "e3"],
+    "explanation": "Edwards evita mezclar peras con manzanas: primero cada proyecto se evalúa en Beneficios/Recursos/Riesgos; luego compite contra proyectos de su **mismo cuadrante** (lógicas distintas); y recién en la Etapa 3 se compara **entre cuadrantes** según el consumo de recursos escasos.",
+    "source": "Apunte Bloque A · Sec. 5.3 (Edwards pp. 120–123)"
+  },
+  {
+    "id": "u1-s5-07",
+    "unit": 1,
+    "section": "s5",
+    "scope": "flanco",
+    "level": 3,
+    "format": "vf",
+    "tag": "Cartera Actual TP1",
+    "prompt": "En Fase II, la Cartera de Aplicaciones «Actual» presentada en TP1 (p. 14) está metodológicamente limpia porque solo incluye los sistemas ya existentes en la DVP.",
+    "hint": "Recordá el Flanco #4: `Mapa Vial Interactivo`, `BI`, `IA/Chatbots`, `Herramientas Mobile` y `GesTaller`.",
+    "answer": false,
+    "explanation": "Falso. En TP1 p. 14 la **Cartera «Actual» está contaminada** con proyectos futuros inexistentes (`Mapa Vial Interactivo`, `BI`, `IA/Chatbots`, `Herramientas Mobile`), duplica `GesTaller` y rebautiza *Estratégicas* como *«Estrategia organizacional»*. En Fase II, *Estratégicas* y *Alto Potencial* de la DVP estaban en realidad vacíos.",
+    "source": "Apunte Bloque A · Sec. 5.4 y Guía Rápida 04 (Flanco #4)"
+  },
+  {
+    "id": "u1-s5-08",
+    "unit": 1,
+    "section": "s5",
+    "scope": "flanco",
+    "level": 3,
+    "format": "single",
+    "tag": "¿Y si...? GeoVial Migra",
+    "prompt": "Escenario «¿Y si...?»: `GeoVial` valida su valor en el Hito 1 (Mes 1–4) y todas las direcciones pasan a usarlo diariamente para decidir obras. ¿Qué exige la teoría de Edwards?",
+    "hint": "Pensá en la dinámica de migración entre segmentos y su impacto obligatorio en la estrategia de Parsons.",
+    "options": [
+      { "id": "a", "text": "Mantenerlo para siempre en Alto Potencial bajo Hilo Conductor experimental." },
+      { "id": "b", "text": "Migra de Alto Potencial → Estratégico (y luego a Clave para Operaciones), obligando a cambiar su estrategia de Hilo Conductor a Planificación Centralizada (y luego Monopolio con capacidad ociosa)." },
+      { "id": "c", "text": "Pasarlo directamente a Mal Necesario para reducir costos." },
+      { "id": "d", "text": "Eliminarlo de la cartera porque superó la fase de prototipo." }
+    ],
+    "correct": "b",
+    "explanation": "Las aplicaciones migran a lo largo de su ciclo de vida: cuando `GeoVial` (I+D controlada) demuestra valor, **migra a Estratégico** (Planificación Centralizada) y con el tiempo se vuelve estándar indispensable (**Clave para Operaciones → Monopolio**). Si no cambiás el estilo de gobierno al migrar, desperdiciás recursos o ponés en riesgo la operación.",
+    "source": "Apunte Bloque A · Sec. 5.3 y Guía Rápida 01 · Sec. 5 (¿Y si...? #3)"
+  },
+  {
+    "id": "u1-s5-09",
+    "unit": 1,
+    "section": "s5",
+    "scope": "flanco",
+    "level": 3,
+    "format": "multi",
+    "tag": "¿Y si...? Recorte 30%",
+    "prompt": "Escenario «¿Y si...?»: Recortan el 30% del presupuesto TI del primer año en la DVP. ¿Qué decisiones fundamentás usando la fórmula de prioridades de Edwards?",
+    "hint": "Fórmula: Beneficios ajustados por riesgo / Consumo de recursos limitados + amenaza FODA de demostrar retorno rápido.",
+    "options": [
+      { "id": "a", "text": "Aplicar la proporción de Edwards: Beneficios (ajustados por riesgo) / Consumo de recursos limitados." },
+      { "id": "b", "text": "Priorizar quick-wins de Valor Operacional / E1 (`SiCC Móvil` y APIs logísticas) para demostrar retorno rápido ante la restricción política/presupuestaria." },
+      { "id": "c", "text": "Escalar el `ERP Vial` modularmente en lugar de inmovilizar todo el presupuesto en proyectos de largo plazo sin datos operativos integrados." },
+      { "id": "d", "text": "Gastar todo el presupuesto reducido exclusivamente en IA/Chatbots para innovar." }
+    ],
+    "correct": ["a", "b", "c"],
+    "explanation": "La fórmula de Edwards mide retorno por cada peso/hora de recurso escaso: con -30% de presupuesto y presión de 4 años de mandato, conviene asegurar *quick-wins* operacionales con datos integrados (`SiCC` + APIs) y modularizar el `ERP Vial`, evitando quemar el presupuesto en prototipos sin base operativa.",
+    "source": "Apunte Bloque A · Sec. 5.4 y Guía Rápida 01 · Sec. 5 (¿Y si...? #2)"
+  },
+  {
+    "id": "u1-s5-10",
+    "unit": 1,
+    "section": "s5",
+    "scope": "flanco",
+    "level": 3,
+    "format": "flashcard",
+    "tag": "Tensiones GeoVial/BI",
+    "prompt": "¿Cómo defendés en mesa el Flanco #5: `GeoVial` como Alto Potencial pero en Hito 1 (Mes 1–4) y E3; y `DVP-BI` como Estratégico en cartera pero E2 en beneficio?",
+    "hint": "Apoyate en Hito 1 como prototipo acotado y en que Robson aclara la matriz 3×3.",
+    "answer": "- **`GeoVial` (Alto Potencial + Hito 1 + E3):** el Hito 1 (Mes 1–4) acota el mapa base como un **prototipo controlado de I+D** (Hilo Conductor) justamente para validar rápido si justifica **migrar a Estratégico** (Edwards), sin comprometer todo el presupuesto anual.\n- **`DVP-BI` (Estratégico + E2):** por su naturaleza de DSS genera beneficios de **Efectividad (E2 / RoA)**, pero en cartera es **Estratégico** porque sostiene un FCE crítico (transparentar el Fondo Vial). Además, Robson aclara que en la práctica las Eras y niveles forman una **matriz 3×3**, no una regla rígida única.",
+    "explanation": "Reconocer la tensión con precisión teórica (Edwards + Robson) convierte una aparente contradicción del TP1 en una demostración de criterio.",
+    "source": "Guía Rápida 04 · Flanco #5 y Apunte Bloque A · Sec. 5.4"
+  },
+  {
+    "id": "u1-s5-11",
+    "unit": 1,
+    "section": "s5",
+    "scope": "teoria",
+    "level": 2,
+    "format": "flashcard",
+    "tag": "Priorización Etapa 2",
+    "prompt": "En la Etapa 2 de priorización de Edwards (dentro de cada cuadrante), ¿con qué criterio propio se prioriza cada uno de los 4 segmentos de McFarlan?",
+    "hint": "No todos los cuadrantes compiten por ROI financiero puro.",
+    "answer": "- **De Apoyo:** mayor **ROI** con menor costo/riesgo.\n- **Estratégicas:** mayor aporte a los **FCE** del negocio consumiendo menos recursos.\n- **De Alto Potencial:** relación potencial con **FCE** + entusiasmo/compromiso de su defensor (*champion*).\n- **Clave para las Operaciones:** equilibrio entre **economía**, **riesgo operativo actual**, **FCE** y **mejora de infraestructura**.",
+    "explanation": "Aplicar ROI financiero puro a todos los cuadrantes mataría las iniciativas de Alto Potencial y descuidaría el riesgo operativo de los sistemas Clave.",
+    "source": "Apunte Bloque A · Sec. 5.3 (Edwards pp. 120–123)"
+  }
+]

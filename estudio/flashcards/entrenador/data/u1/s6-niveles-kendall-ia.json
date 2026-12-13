@@ -1,0 +1,126 @@
+[
+  {
+    "id": "u1-s6-01",
+    "unit": 1,
+    "section": "s6",
+    "scope": "teoria",
+    "level": 1,
+    "format": "dnd",
+    "dndMode": "order",
+    "tag": "4 Niveles Estrategia",
+    "prompt": "Ordená de arriba hacia abajo el Mapa Integral de los 4 Niveles donde aparece la palabra «estrategia» en Unidad I (`Aclaraciones` pp. 33–36):",
+    "hint": "Va desde la distinción madre SI/TI hasta el reemplazo técnico del sistema viejo por el nuevo.",
+    "items": [
+      { "id": "n1", "text": "Nivel 1 · Madre (Edwards): Estrategia de SI (Demanda / QUÉ) vs. Estrategia de TI (Oferta / CÓMO)" },
+      { "id": "n2", "text": "Nivel 2 · Cartera y Gobierno (McFarlan / Parsons): gobierno diferenciado de los 4 cuadrantes" },
+      { "id": "n3", "text": "Nivel 3 · Competitivas de Negocio (Michael Porter): Liderazgo en Costes vs. Diferenciación" },
+      { "id": "n4", "text": "Nivel 4 · Conversión Técnica (Kendall & Kendall): cómo migrar del sistema viejo al nuevo" }
+    ],
+    "correctOrder": ["n1", "n2", "n3", "n4"],
+    "explanation": "La palabra «estrategia» aparece en **4 niveles distintos** (`Aclaraciones`): **1. Madre (Edwards)**, **2. Cartera/Gobierno (McFarlan/Parsons)**, **3. Competitivas de Negocio (Porter)** y **4. Conversión Técnica (Kendall & Kendall)**. No mezclarlos en el oral da mucha precisión.",
+    "source": "Apunte Bloque A · Sec. 6.1 (`Aclaraciones` U.I pp. 33–36)"
+  },
+  {
+    "id": "u1-s6-02",
+    "unit": 1,
+    "section": "s6",
+    "scope": "teoria",
+    "level": 1,
+    "format": "vf",
+    "tag": "Kendall & Kendall",
+    "prompt": "En las 5 estrategias de conversión técnica de Kendall & Kendall, la conversión «Gradual (o por fases)» consiste en programar e implantar módulos funcionales del sistema uno detrás de otro (por ejemplo, primero Certificaciones y luego Consorcios).",
+    "hint": "Cuidado con la diferencia clave entre Gradual y Prototipo Modular.",
+    "answer": false,
+    "explanation": "Falso: esa descripción corresponde a **Prototipo Modular** (que dosifica las **partes funcionales del software**). La conversión **Gradual** tiene el software completo pero aumenta progresivamente el **volumen de trabajo/transacciones** (ej. Zona 1 → Zonas 2 y 3 → 5 delegaciones).",
+    "source": "Apunte Bloque A · Sec. 6.2 (`Aclaraciones` U.I pp. 37–40)"
+  },
+  {
+    "id": "u1-s6-03",
+    "unit": 1,
+    "section": "s6",
+    "scope": "teoria",
+    "level": 1,
+    "format": "single",
+    "tag": "Conversión Técnica",
+    "prompt": "¿Qué enseña el «enfoque de contingencia» de Kendall & Kendall respecto a las 5 estrategias de conversión (Directa, Paralela, Gradual, Prototipo Modular, Distribuida)?",
+    "hint": "Pensá en complejidad, riesgo legal/operativo y estructura de la organización.",
+    "options": [
+      { "id": "a", "text": "Que la conversión Directa siempre es la mejor porque es la más barata." },
+      { "id": "b", "text": "Que la conversión Paralela es obligatoria en el 100% de los sistemas sin importar el costo." },
+      { "id": "c", "text": "Que no existe una «única mejor estrategia»; se elige o combina según complejidad, riesgos, costos y estructura organizacional." },
+      { "id": "d", "text": "Que solo puede aplicarse una estrategia en toda la historia de la empresa." }
+    ],
+    "correct": "c",
+    "explanation": "El enfoque de contingencia establece que **no hay una receta universal**: Directa es muy riesgosa (solo tolerada ante mandato urgente o sistemas muy probados); Paralela es segura (ideal frente al papel) pero duplica costo; Distribuida usa una delegación piloto; y pueden combinarse según el riesgo.",
+    "source": "Apunte Bloque A · Sec. 6.2 (`Aclaraciones` pp. 37–40)"
+  },
+  {
+    "id": "u1-s6-04",
+    "unit": 1,
+    "section": "s6",
+    "scope": "tpi",
+    "level": 3,
+    "format": "single",
+    "tag": "Conversión ERP Vial",
+    "prompt": "Si en defensa te piden elegir la estrategia de conversión técnica (Kendall & Kendall) para migrar desde `Consorcio` y planillas al nuevo `ERP Vial` en la DVP, ¿cuál es la propuesta más sólida?",
+    "hint": "Considerá el diseño en Hitos (Construcciones antes que Consorcios) y el riesgo legal de errar un cierre bajo Ley 4.787.",
+    "options": [
+      { "id": "a", "text": "Conversión Directa total un lunes a la mañana apagando `Consorcio` y planillas sin respaldo." },
+      { "id": "b", "text": "Combinar Prototipo Modular (Hito 2 Construcciones antes que Hito 4 Consorcios, cuidando interfaces API) con Conversión Paralela acotada al primer cierre mensual de certificaciones (o Distribuida tomando Resistencia como piloto)." },
+      { "id": "c", "text": "Mantener Conversión Paralela eterna durante los 4 años de gestión." },
+      { "id": "d", "text": "No hacer conversión técnica y seguir cargando en papel." }
+    ],
+    "correct": "b",
+    "explanation": "Descartás la **Directa** por el altísimo riesgo legal/financiero bajo Ley 4.787 y Tribunal de Cuentas. Combinar **Prototipo Modular** (por hitos funcionales) con **Paralela acotada** al primer cierre (o piloto **Distribuida** en Sede Resistencia antes del interior) equilibra riesgo, costo y carga de trabajo.",
+    "source": "Apunte Bloque A · Sec. 6.2 y Guía Rápida 01 · Sec. 5 (¿Y si...? #4)"
+  },
+  {
+    "id": "u1-s6-05",
+    "unit": 1,
+    "section": "s6",
+    "scope": "teoria",
+    "level": 2,
+    "format": "multi",
+    "tag": "Rol de la IA",
+    "prompt": "Según `Aclaraciones` U.I (pp. 41–42), ¿cuáles son los 4 pilares oficiales para encuadrar la Inteligencia Artificial (IA) dentro de un Plan de SI/TI?",
+    "hint": "Conectá Silk (E3), McFarlan, Parker & Benson y Andreu.",
+    "options": [
+      { "id": "a", "text": "Era de Transformación (Silk — E3): busca transformar cómo opera o atiende la organización, no solo ahorrar horas." },
+      { "id": "b", "text": "Cuadrante de Alto Potencial (McFarlan): ingresa como iniciativa controlada de I+D con presupuesto acotado hasta probar su valor." },
+      { "id": "c", "text": "Dispara la Incertidumbre Técnica (Parker & Benson): no puede justificarse con RoI tradicional sino con valoración de innovación y apoyo al management." },
+      { "id": "d", "text": "Freno a la «moda tecnológica» (Andreu): jamás debe incluirse por presión de moda o proveedor, solo ante necesidad estratégica real." },
+      { "id": "e", "text": "Debe incluirse siempre en el Cuadrante de Apoyo con Conversión Directa obligatoria." }
+    ],
+    "correct": ["a", "b", "c", "d"],
+    "explanation": "Estos 4 pilares de `Aclaraciones` permiten responder con precisión académica cualquier pregunta sobre IA sin salir de los autores oficiales: **E3 (Silk)** + **Alto Potencial (McFarlan)** + **Incertidumbre técnica (Parker & Benson)** + **No a la moda tecnológica (Andreu)**.",
+    "source": "Apunte Bloque A · Sec. 6.3 (`Aclaraciones` pp. 41–42)"
+  },
+  {
+    "id": "u1-s6-06",
+    "unit": 1,
+    "section": "s6",
+    "scope": "flanco",
+    "level": 3,
+    "format": "vf",
+    "tag": "IA fuera de Año 1 DVP",
+    "prompt": "Aunque `Escenario.pdf` mencionaba asistentes de IA/chatbots propuestos por Informática, dejar la IA fuera de la Fase IV del 1.er año de la DVP se justifica porque una organización en Fase II de Gibson & Nolan sin base de datos única debe consolidar primero el SI básico (`ERP Vial` + `DVP-BI`).",
+    "hint": "Evaluá si la DVP tenía madurez y datos estructurados para IA en el Año 1.",
+    "answer": true,
+    "explanation": "Verdadero. Con 11 silos en **Fase II de Gibson & Nolan**, meter chatbots de IA por «moda tecnológica» (Andreu) antes de tener un **SI básico** estable y datos limpios dispararía la **incertidumbre técnica (Parker & Benson)** sin valor real. Corresponde dejarla para una etapa posterior como experimento acotado de **Alto Potencial**.",
+    "source": "Apunte Bloque A · Sec. 6.3 (Bajada DVP)"
+  },
+  {
+    "id": "u1-s6-07",
+    "unit": 1,
+    "section": "s6",
+    "scope": "teoria",
+    "level": 2,
+    "format": "flashcard",
+    "tag": "5 Conversiones Kendall",
+    "prompt": "Compará brevemente las 5 estrategias de conversión técnica de Kendall & Kendall indicando ventaja principal y riesgo/costo de cada una.",
+    "hint": "Directa, Paralela, Gradual, Prototipo Modular y Distribuida.",
+    "answer": "- **1. Directa:** apaga el viejo y enciende el nuevo un día fijo. *Ventaja:* obliga a adoptar rápido; *Riesgo:* altísimo si falla (solo mandato urgente o SW muy probado).\n- **2. Paralela:** corren ambos a la vez para comparar. *Ventaja:* máxima seguridad (ideal frente a papel); *Costo:* duplica carga operativa.\n- **3. Gradual (por fases):** SW completo, sube el **volumen de transacciones** por etapas. *Ventaja:* acota riesgo; *Contra:* lenta, no sirve para sistemas chicos.\n- **4. Prototipo Modular:** implanta **módulo funcional por módulo** en toda la organización. *Ventaja:* prueba pieza por pieza; *Exigencia:* cuidar muchísimo las **interfaces**.\n- **5. Distribuida:** conversión completa en **una sucursal/delegación piloto** y luego réplica (atendiendo particularidades locales).",
+    "explanation": "Tener nítidas las 5 opciones te permite elegir y fundamentar la mejor combinación para cualquier escenario «¿Y si...?» de implantación.",
+    "source": "Apunte Bloque A · Sec. 6.2 (`Aclaraciones` pp. 37–40)"
+  }
+]

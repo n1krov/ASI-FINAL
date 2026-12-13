@@ -1,0 +1,210 @@
+[
+  {
+    "id": "u1-s2-01",
+    "unit": 1,
+    "section": "s2",
+    "scope": "teoria",
+    "level": 1,
+    "format": "vf",
+    "tag": "Andreu Cap. 2",
+    "prompt": "Según Andreu, Ricart y Valor, la gestión estratégica debe centrarse principalmente en los Sistemas de Información informales porque son más ágiles que el SI formal.",
+    "hint": "Pensá cuál se puede definir, dirigir y planificar de forma cohesionada.",
+    "answer": false,
+    "explanation": "Es falso. Aunque los canales informales existen y aportan valor en el día a día, **no son fácilmente dirigibles de manera cohesionada**. Por eso la gestión se centra en el **SI formal** (el conjunto definido y planificable de procesos sobre datos estructurados).",
+    "source": "Apunte Bloque A · Sec. 2.1 (Andreu, Ricart y Valor Cap. 2)"
+  },
+  {
+    "id": "u1-s2-02",
+    "unit": 1,
+    "section": "s2",
+    "scope": "teoria",
+    "level": 1,
+    "format": "single",
+    "tag": "Empresa en la Empresa",
+    "prompt": "¿Por qué Andreu afirma que la función de SI opera como una «empresa dentro de la empresa»?",
+    "hint": "Pensá en clientes, productos/servicios, recursos y mecanismos de gobierno internos.",
+    "options": [
+      { "id": "a", "text": "Porque debe tercerizarse siempre en una empresa privada externa." },
+      { "id": "b", "text": "Porque atiende clientes internos, desarrolla productos tecnológicos y presta servicios usando recursos técnicos, humanos y gobierno propio." },
+      { "id": "c", "text": "Porque debe facturar ganancias comerciales en el mercado abierto." },
+      { "id": "d", "text": "Porque funciona sin rendir cuentas a la dirección general." }
+    ],
+    "correct": "b",
+    "explanation": "El área de SI es una unidad de servicio interno: tiene clientes (las direcciones usuarias), entrega productos/servicios (sistemas, datos, soporte) y necesita planificación, recursos y gobierno igual que una empresa dentro de la organización.",
+    "source": "Apunte Bloque A · Sec. 2.1 (Andreu Cap. 2)"
+  },
+  {
+    "id": "u1-s2-03",
+    "unit": 1,
+    "section": "s2",
+    "scope": "teoria",
+    "level": 1,
+    "format": "single",
+    "tag": "Cadena de Valor",
+    "prompt": "En la Cadena de Valor de Michael Porter aplicada por Andreu (Cap. 2.3), ¿en qué categoría se ubica el Sistema de Información?",
+    "hint": "¿Es una actividad básica directa o una actividad de soporte transversal?",
+    "options": [
+      { "id": "a", "text": "Actividad de línea o básica de Logística Externa únicamente." },
+      { "id": "b", "text": "Actividad de soporte dentro de la «Infraestructura de la empresa», aunque interactúa con todas las actividades." },
+      { "id": "c", "text": "Actividad fuera de la cadena de valor que solo mira el entorno externo." },
+      { "id": "d", "text": "Subsistema circunscripto exclusivo del área contable." }
+    ],
+    "correct": "b",
+    "explanation": "El SI forma parte de la actividad de soporte llamada **Infraestructura de la empresa**. Sin embargo, como todas las actividades básicas y de soporte generan y consumen información, el SI interactúa con toda la cadena de valor y permite explotar **vínculos** entre áreas.",
+    "source": "Apunte Bloque A · Sec. 2.2 (Porter / Andreu Cap. 2.3)"
+  },
+  {
+    "id": "u1-s2-04",
+    "unit": 1,
+    "section": "s2",
+    "scope": "teoria",
+    "level": 2,
+    "format": "single",
+    "tag": "Básico vs Circunscripto",
+    "prompt": "¿Cuándo un subsistema «circunscripto» deja de ser tal y empieza a confundirse con el «SI básico» según Andreu?",
+    "hint": "Pensá en el volumen de intercambio de datos y la cantidad de áreas involucradas.",
+    "options": [
+      { "id": "a", "text": "Cuando pasa a usar interfaz web en lugar de escritorio." },
+      { "id": "b", "text": "Cuando empieza a intercambiar grandes volúmenes de datos con múltiples áreas de toda la organización." },
+      { "id": "c", "text": "Cuando tiene menos de 10 usuarios concurrentes." },
+      { "id": "d", "text": "Cuando funciona desconectado en un único laboratorio." }
+    ],
+    "correct": "b",
+    "explanation": "Un subsistema circunscripto maneja detalles operativos para una sola actividad e intercambia poco con el SI básico. Si empieza a cruzar altos volúmenes de información con muchas direcciones, se vuelve infraestructura transversal (**SI básico**). Justamente ese es el caso límite de `GeoVial` en la DVP.",
+    "source": "Apunte Bloque A · Sec. 2.2 (Andreu Cap. 2.3)"
+  },
+  {
+    "id": "u1-s2-05",
+    "unit": 1,
+    "section": "s2",
+    "scope": "tpi",
+    "level": 2,
+    "format": "dnd",
+    "dndMode": "match",
+    "tag": "Cadena Valor DVP",
+    "prompt": "Clasificá los sistemas del TP1 (p. 19) en SI Básico o Subsistema Circunscripto según Andreu Cap. 2.3:",
+    "hint": "Transversales a toda la DVP = SI Básico; acotados a una actividad puntual = Circunscripto.",
+    "zones": [
+      { "id": "bas", "title": "SI Básico (Transversal)", "subtitle": "Infraestructura común de toda la DVP" },
+      { "id": "cir", "title": "Subsistema Circunscripto", "subtitle": "Detalle específico de una actividad" }
+    ],
+    "items": [
+      { "id": "s1", "text": "`ERP Vial` (Construcciones, Contaduría, Tesorería, Contratistas)", "zone": "bas" },
+      { "id": "s2", "text": "`DVP-BI` (Data Warehouse y Tableros directivos)", "zone": "bas" },
+      { "id": "s3", "text": "`OrdenesDVP` y `RRHH`", "zone": "bas" },
+      { "id": "s4", "text": "`LabVial` (ensayos de suelos y materiales)", "zone": "cir" },
+      { "id": "s5", "text": "`LexDoctor` (expedientes jurídicos)", "zone": "cir" },
+      { "id": "s6", "text": "`SiCC Móvil`, `Viaticar` y `RopasDVP`", "zone": "cir" }
+    ],
+    "explanation": "`ERP Vial`, `DVP-BI`, `OrdenesDVP` y `RRHH` atraviesan toda la organización (**SI Básico**). En cambio, `LabVial`, `LexDoctor`, `SiCC Móvil`, `Viaticar` y `RopasDVP` manejan detalle operativo específico (**Circunscriptos**) e intercambian datos acotados con el básico (vínculos, ej. ensayos de `LabVial` que habilitan certificados en el ERP).",
+    "source": "Apunte Bloque A · Sec. 2.2 (TP1 p. 19)"
+  },
+  {
+    "id": "u1-s2-06",
+    "unit": 1,
+    "section": "s2",
+    "scope": "flanco",
+    "level": 3,
+    "format": "multi",
+    "tag": "Brecha TP1 p. 19",
+    "prompt": "¿Qué inconsistencias o brechas presenta la clasificación de Cadena de Valor en TP1 (p. 19) que debés saber defender en el examen?",
+    "hint": "Revisá qué sistemas faltaron en la lista de p. 19 y qué pasa con `GeoVial` en Fase IV.",
+    "options": [
+      { "id": "a", "text": "Omitió clasificar varios sistemas (`TallerDLM`, `StockDVP`, `Calificaciones`, `Consorcio` y `Legajo Digital Único`)." },
+      { "id": "b", "text": "Ubicó a `GeoVial` como circunscripto, pero en Fase IV (Hito 3) se integra intensivamente con ERP y DVP-BI para múltiples direcciones." },
+      { "id": "c", "text": "Puso a `ERP Vial` como circunscripto en vez de SI Básico." },
+      { "id": "d", "text": "Desconoció el rol de los vínculos entre `LabVial` y el ERP." }
+    ],
+    "correct": ["a", "b"],
+    "explanation": "TP1 p. 19 sí ubicó bien a `ERP Vial` en SI Básico y pensó buenos vínculos (como `LabVial` → certificados), pero **dejó sistemas sin clasificar** (`TallerDLM`, `StockDVP`, etc.) y generó una tensión con `GeoVial`, que arranca como circunscripto pero al integrarse con toda la DVP tiende a comportarse como parte del SI básico.",
+    "source": "Apunte Bloque A · Sec. 2.2 (Brecha / Corrección TP1)"
+  },
+  {
+    "id": "u1-s2-07",
+    "unit": 1,
+    "section": "s2",
+    "scope": "teoria",
+    "level": 1,
+    "format": "vf",
+    "tag": "Tecnología no neutral",
+    "prompt": "«Si digitalizamos exactamente los mismos formularios y pasos que hoy se hacen en papel en la DVP, garantizamos mejorar automáticamente la efectividad del negocio.»",
+    "hint": "Recordá la frase célebre de Andreu Cap. 3 sobre la neutralidad de las TI.",
+    "answer": false,
+    "explanation": "Falso. **La tecnología no es neutral (Andreu Cap. 3)**: puede hacernos **más rápidos técnicamente haciendo algo equivocado** (maneras peores para el negocio). Por eso el `ERP Vial` no copia el papel sino que rediseña el flujo de certificaciones entre Construcciones, Contaduría y Tesorería (de 45 a 12 días).",
+    "source": "Apunte Bloque A · Sec. 2.3 (Andreu Cap. 3)"
+  },
+  {
+    "id": "u1-s2-08",
+    "unit": 1,
+    "section": "s2",
+    "scope": "teoria",
+    "level": 2,
+    "format": "dnd",
+    "dndMode": "match",
+    "tag": "4 Aportes de TI",
+    "prompt": "Emparejá los 4 grandes aportes históricos positivos de las TI a los SI (Andreu Cap. 3) con su significado real:",
+    "hint": "Uno estructura datos, otro apoya decisiones humanas, otro cambia cultura/estructura y otro rediseña procesos.",
+    "zones": [
+      { "id": "bd", "title": "Base de Datos (BD)" },
+      { "id": "dss", "title": "DSS (Sistemas de Apoyo)" },
+      { "id": "apr", "title": "Aprendizaje Organizativo" },
+      { "id": "inn", "title": "Innovación / Reingeniería" }
+    ],
+    "items": [
+      { "id": "a1", "text": "Disciplina para estructurar datos sin redundancia exigiendo participación de usuarios", "zone": "bd" },
+      { "id": "a2", "text": "Apoya al decisor humano con flexibilidad en intervalos de decisión no automatizables", "zone": "dss" },
+      { "id": "a3", "text": "Demostró que cambiar TI afecta estructura, control, incentivos y personas a la vez", "zone": "apr" },
+      { "id": "a4", "text": "Permitió rediseñar radicalmente procesos completos explotando vínculos", "zone": "inn" }
+    ],
+    "explanation": "Andreu destaca estos 4 hitos para mostrar cómo las TI maduraron desde simples computadoras aisladas hasta habilitar **datos únicos (BD)**, **apoyo a directivos (DSS)**, **cambio organizacional (Aprendizaje)** y **rediseño de procesos (Reingeniería)**.",
+    "source": "Apunte Bloque A · Sec. 2.3 (Andreu Cap. 3)"
+  },
+  {
+    "id": "u1-s2-09",
+    "unit": 1,
+    "section": "s2",
+    "scope": "teoria",
+    "level": 2,
+    "format": "multi",
+    "tag": "Hax y Majluf",
+    "prompt": "Según Hax y Majluf (en Andreu Cap. 2.3, Fig. 2.3), ¿con qué elementos debe mantener coherencia el Sistema de Información?",
+    "hint": "Diferenciá la coherencia hacia adentro (4 pilares organizativos) de la coherencia hacia afuera.",
+    "options": [
+      { "id": "a", "text": "Coherencia interna con el sistema de planificación y control." },
+      { "id": "b", "text": "Coherencia interna con la estructura organizativa y el sistema de compensación/incentivos." },
+      { "id": "c", "text": "Coherencia externa con la estrategia general de la organización." },
+      { "id": "d", "text": "Coherencia únicamente con la marca de servidores del proveedor actual." }
+    ],
+    "correct": ["a", "b", "c"],
+    "explanation": "Hax y Majluf muestran el equilibrio sistémico: el SI no vive aislado; debe tener **coherencia interna** con planificación, control, estructura organizativa y compensación, y **coherencia externa** con la estrategia del negocio.",
+    "source": "Apunte Bloque A · Sec. 2.2 (Hax y Majluf / Andreu)"
+  },
+  {
+    "id": "u1-s2-10",
+    "unit": 1,
+    "section": "s2",
+    "scope": "tpi",
+    "level": 2,
+    "format": "flashcard",
+    "tag": "DSS y Vínculos DVP",
+    "prompt": "¿Cómo justificás con Andreu Cap. 3 que `DVP-BI` NO reemplaza al Directorio, y cómo justificás con Cap. 2.3 el rediseño de certificaciones en `ERP Vial`?",
+    "hint": "Usá los conceptos exactos: DSS / intervalos de decisión y explotación de vínculos.",
+    "answer": "- **`DVP-BI` como DSS (Andreu Cap. 3):** las TI no pueden automatizar decisiones políticas/estratégicas complejas (por los *intervalos de decisión* humanos); `DVP-BI` actúa como **Sistema de Apoyo a la Decisión (DSS)** para que el Directorio decida obras con datos reales.\n- **Certificaciones en `ERP Vial` (Andreu Cap. 2.3):** en lugar de automatizar papeles aislados, explota **vínculos** entre Construcciones, Contaduría y Tesorería (y con `LabVial`), rediseñando el proceso de negocio para bajar el cierre de 45 a 12 días.",
+    "explanation": "Conectar dos conceptos de Andreu con ejemplos reales de TP1 demuestra comprensión total y evita repetir definiciones de manual.",
+    "source": "Apunte Bloque A · Sec. 2.2 y 2.3"
+  },
+  {
+    "id": "u1-s2-11",
+    "unit": 1,
+    "section": "s2",
+    "scope": "teoria",
+    "level": 1,
+    "format": "flashcard",
+    "tag": "Definición SI",
+    "prompt": "Definí con tus palabras qué es un Sistema de Información según Andreu (Cap. 2) y cuáles son las 3 actividades continuas que vincula.",
+    "hint": "Pensá en su «para qué» (operación, dirección/control, decisiones, estrategia) antes que en las computadoras.",
+    "answer": "- **Qué es:** un conjunto **formal** de procesos que, operando sobre una **colección de datos estructurada (BDD)** según las necesidades del negocio, recopila, elabora y distribuye la información necesaria para operar, dirigir, controlar y apoyar la toma de decisiones conforme a la estrategia.\n- **3 actividades que vincula continuamente:** **(1) Planificación**, **(2) Diseño y ejecución de acciones**, y **(3) Control**, alimentándose de transacciones internas y datos del entorno.",
+    "explanation": "La clave de Andreu es definir el SI por su **finalidad de negocio** (operar + dirigir/controlar + decidir), dejando a las TI como el medio tecnológico para implementarlo.",
+    "source": "Apunte Bloque A · Sec. 2.1 (Andreu Cap. 2)"
+  }
+]

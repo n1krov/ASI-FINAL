@@ -47,6 +47,11 @@ jobs:
           mkdir -p build/flashcards
           cp estudio/flashcards/ASI-FINAL_Flashcards.html build/flashcards/
 
+          if [[ -f estudio/flashcards/entrenador/build.py ]]; then
+            python3 estudio/flashcards/entrenador/build.py
+            cp estudio/flashcards/entrenador/ASI-FINAL_Entrenador.html build/flashcards/
+          fi
+
       - name: Instalar dependencias editoriales (Pandoc, LuaLaTeX, Mermaid CLI)
         shell: bash
         run: |

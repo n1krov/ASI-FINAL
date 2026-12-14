@@ -153,7 +153,14 @@ crear_zip "$STAGE_DIR/$MASTER_ZIP" "$BUILD_DIR" pdf epub html || true
 
 total_bloques=0
 
-# 2. Flashcards HTML interactivas (build/flashcards/ o estudio/flashcards/)
+SEC_FLASHCARDS="$TMP_WORK/sec_flashcards.md"
+SEC_BLOQUES="$TMP_WORK/sec_bloques.md"
+SEC_PLAN="$TMP_WORK/sec_plan.md"
+: > "$SEC_FLASHCARDS"
+: > "$SEC_BLOQUES"
+: > "$SEC_PLAN"
+
+# 2. Flashcards HTML interactivas (clásicas + Entrenador multi-formato)
 FC_HTML=""
 if [[ -f "$BUILD_DIR/flashcards/ASI-FINAL_Flashcards.html" ]]; then
   FC_HTML="$BUILD_DIR/flashcards/ASI-FINAL_Flashcards.html"
@@ -161,22 +168,37 @@ elif [[ -f "$REPO_ROOT/estudio/flashcards/ASI-FINAL_Flashcards.html" ]]; then
   FC_HTML="$REPO_ROOT/estudio/flashcards/ASI-FINAL_Flashcards.html"
 fi
 
-if [[ -n "$FC_HTML" ]]; then
+ENT_HTML=""
+if [[ -f "$BUILD_DIR/flashcards/ASI-FINAL_Entrenador.html" ]]; then
+  ENT_HTML="$BUILD_DIR/flashcards/ASI-FINAL_Entrenador.html"
+elif [[ -f "$REPO_ROOT/estudio/flashcards/entrenador/ASI-FINAL_Entrenador.html" ]]; then
+  ENT_HTML="$REPO_ROOT/estudio/flashcards/entrenador/ASI-FINAL_Entrenador.html"
+fi
+
+if [[ -n "$FC_HTML" || -n "$ENT_HTML" ]]; then
   total_bloques=$(( total_bloques + 1 ))
-  cp "$FC_HTML" "$STAGE_DIR/ASI-FINAL_Flashcards.html"
-  crear_zip "$STAGE_DIR/Flashcards-Interactivas.zip" "$(dirname "$FC_HTML")" html
+  FC_STAGE="$TMP_WORK/fc_stage"
+  mkdir -p "$FC_STAGE"
+  [[ -n "$FC_HTML" ]] && cp "$FC_HTML" "$STAGE_DIR/ASI-FINAL_Flashcards.html" && cp "$FC_HTML" "$FC_STAGE/ASI-FINAL_Flashcards.html"
+  [[ -n "$ENT_HTML" ]] && cp "$ENT_HTML" "$STAGE_DIR/ASI-FINAL_Entrenador.html" && cp "$ENT_HTML" "$FC_STAGE/ASI-FINAL_Entrenador.html"
+  crear_zip "$STAGE_DIR/Flashcards-Interactivas.zip" "$FC_STAGE" html
   {
     echo "---"
     echo ""
-    echo "## 🃏 Flashcards Interactivas (120 tarjetas U1, U3, U6 + DVP)"
+    echo "## 🃏 Flashcards y Entrenador Interactivo (Apps Offline HTML)"
     echo ""
     echo "📦 **[Descargar paquete ZIP (Flashcards-Interactivas.zip)](${BASE_URL}/Flashcards-Interactivas.zip)**"
     echo ""
     echo "| Recurso | Descarga directa |"
     echo "| :--- | :---: |"
-    echo "| **ASI-FINAL_Flashcards.html** *(app offline, abrir en navegador)* | [🌐 HTML Interactivo](${BASE_URL}/ASI-FINAL_Flashcards.html) |"
+    if [[ -n "$ENT_HTML" ]]; then
+      echo "| **ASI-FINAL_Entrenador.html** *(Entrenador por apuntes U1 + TP1 · V/F, Opción Múltiple, Drag & Drop, Flashcards)* | [🌐 HTML Interactivo](${BASE_URL}/ASI-FINAL_Entrenador.html) |"
+    fi
+    if [[ -n "$FC_HTML" ]]; then
+      echo "| **ASI-FINAL_Flashcards.html** *(Mazo clásico: 120 tarjetas U1, U3, U6 + DVP)* | [🌐 HTML Interactivo](${BASE_URL}/ASI-FINAL_Flashcards.html) |"
+    fi
     echo ""
-  } >> "$NOTAS"
+  } >> "$SEC_FLASHCARDS"
 fi
 
 # 3. Bloques Markdown compilados: "prefijo|titulo|subcarpeta|zip"
@@ -215,7 +237,7 @@ for entrada in "${bloques[@]}"; do
     echo ""
     echo "| Documento | Descarga directa |"
     echo "| :--- | :---: |"
-  } >> "$NOTAS"
+  } >> "$SEC_BLOQUES"
 
   for base_rel in "${bases_ordenadas[@]}"; do
     nombre_archivo="$(basename "$base_rel")"
@@ -240,16 +262,80 @@ for entrada in "${bloques[@]}"; do
       links_str="${celdas_links[0]:--}"
     fi
 
-    echo "| **${nombre_mostrar}** | ${links_str} |" >> "$NOTAS"
+    echo "| **${nombre_mostrar}** | ${links_str} |" >> "$SEC_BLOQUES"
   done
 
-  echo "" >> "$NOTAS"
+  echo "" >> "$SEC_BLOQUES"
 done
 
 if (( total_bloques == 0 )); then
   echo "❌ Error: no se encontraron artefactos para publicar en '$BUILD_DIR'." >&2
   exit 1
 fi
+
+# 3.5. Apartado Plan de Estudio Paso a Paso + paquete Plan-de-Estudio-Oral.zip
+link_doc() {
+  local slug_base="$1" label="$2"
+  local parts=()
+  if [[ -f "$STAGE_DIR/${slug_base}.pdf" ]]; then
+    parts+=("[📄 PDF](${BASE_URL}/${slug_base}.pdf)")
+  fi
+  if [[ -f "$STAGE_DIR/${slug_base}.epub" ]]; then
+    parts+=("[📱 EPUB](${BASE_URL}/${slug_base}.epub)")
+  fi
+  if (( ${#parts[@]} == 2 )); then
+    printf '%s (%s · %s)' "$label" "${parts[0]}" "${parts[1]}"
+  elif (( ${#parts[@]} == 1 )); then
+    printf '%s (%s)' "$label" "${parts[0]}"
+  else
+    printf '%s' "$label"
+  fi
+}
+
+link_asset() {
+  local asset_name="$1" label="$2"
+  if [[ -f "$STAGE_DIR/${asset_name}" ]]; then
+    printf '[%s](%s/%s)' "$label" "$BASE_URL" "$asset_name"
+  else
+    printf '%s' "$label"
+  fi
+}
+
+PLAN_STAGE="$TMP_WORK/plan_stage"
+mkdir -p "$PLAN_STAGE"
+for pat in "SIMULACRO_-_01-" "GUIA_-_" "ASI-FINAL_Flashcards.html" "ASI-FINAL_Entrenador.html"; do
+  for f in "$STAGE_DIR"/"${pat}"*; do
+    [[ -f "$f" ]] && cp "$f" "$PLAN_STAGE/"
+  done
+done
+
+PLAN_ZIP="Plan-de-Estudio-Oral.zip"
+if [[ -n "$(ls -A "$PLAN_STAGE" 2>/dev/null)" ]]; then
+  crear_zip "$STAGE_DIR/$PLAN_ZIP" "$PLAN_STAGE" pdf epub html || true
+fi
+
+{
+  echo "---"
+  echo ""
+  echo "## 🧭 Plan de Estudio Paso a Paso (Defensa Oral — Miércoles 16/12)"
+  echo ""
+  echo "> Ruta recomendada post-pautas del 14/12: **100% defensa oral** (TP1/TP2 con foco en Beneficios × Inversiones × Cartera + situaciones nuevas en DVP + Provisión, Seguimiento y Auditoría)."
+  echo ""
+  if [[ -s "$STAGE_DIR/$PLAN_ZIP" ]]; then
+    echo "🎯 **[Descargar Pack Esencial del Plan Oral (${PLAN_ZIP})](${BASE_URL}/${PLAN_ZIP})** *(5 Guías Rápidas + Simulacro Oral 01 + 2 Apps HTML)*"
+    echo ""
+  fi
+  echo "| Paso | Foco de Estudio | Artefactos directos (1 clic) |"
+  echo "| :--- | :--- | :--- |"
+  echo "| **Paso 1** | **TP1 Quirúrgico (Beneficios × Inversiones × Cartera) + Blindaje** | $(link_doc "SIMULACRO_-_01-defensa-oral-beneficios-inversiones-cartera-y-dvp" "Simulacro 01 · Sec. 1–2") <br> $(link_doc "GUIA_-_04-blindaje-flancos-y-trampas" "Guía 04 · Blindaje Top 10 y 14 Trampas") <br> $(link_doc "GUIA_-_01-guia-bloque-a-tp1-unidad-i" "Guía 01 · Bloque A (TP1 + U.I)") |"
+  echo "| **Paso 2** | **TP2 + Unidad III (Aplicación) + Unidad VI (Seguridad y Auditoría)** | $(link_doc "GUIA_-_02-guia-bloque-b-tp2-unidad-iii" "Guía 02 · Bloque B (TP2 + U.III)") <br> $(link_doc "GUIA_-_03-guia-bloque-c-tp2-unidad-vi" "Guía 03 · Bloque C (TP2 + U.VI + Auditoría)") <br> $(link_asset "ASI-FINAL_Flashcards.html" "🌐 Flashcards Clásicas (filtrar U3 y U6)") |"
+  echo "| **Paso 3** | **Unidades Restantes del Correo (Provisión + Seguimiento)** | $(link_doc "GUIA_-_05-guia-provision-y-seguimiento-u2-u5" "Guía 05 · Provisión (RH + SI/TI) y Seguimiento (RH + SW/HW)") |"
+  echo "| **Paso 4** | **Entrenamiento Activo y Simulacro en Voz Alta** | $(link_asset "ASI-FINAL_Entrenador.html" "🌐 Entrenador Interactivo (U1 · 5 formatos)") <br> $(link_asset "ASI-FINAL_Flashcards.html" "🌐 Flashcards Clásicas (120 tarjetas)") <br> $(link_doc "SIMULACRO_-_01-defensa-oral-beneficios-inversiones-cartera-y-dvp" "Simulacro 01 · Sec. 3–4 (10 ¿Y si...? + 12 relámpago)") |"
+  echo "| **Paso 5** | **Apoyo Visual y Profundización (solo si quedan dudas)** | $(link_asset "Diagramas-Completos.zip" "📦 Diagramas-Completos.zip") · $(link_asset "Apuntes-Completos.zip" "📦 Apuntes-Completos.zip") |"
+  echo ""
+} >> "$SEC_PLAN"
+
+cat "$SEC_PLAN" "$SEC_FLASHCARDS" "$SEC_BLOQUES" >> "$NOTAS"
 
 if [[ -n "$DRY_RUN_DIR" ]]; then
   echo "✔ Simulación (--dry-run) completada en: $DRY_RUN_DIR"

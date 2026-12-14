@@ -58,19 +58,31 @@ Correo oficial de **AdmSI FRReUTN**:
 
 ---
 
-## 5. BLOQUE RESERVADO — Pautas Oficiales del Lunes 14/12/2026
+## 5. Pautas Oficiales Recibidas el Lunes 14/12/2026
 
-> **Estado actual:** `PENDIENTE DE RECEPCIÓN` (previsto para el lunes **14/12/2026 al mediodía**).
+> **Estado actual:** `RECIBIDAS` (lunes **14/12/2026 — 15:27 hs**, correo oficial de AdmSI FRReUTN).
 
 ### 5.1. Texto literal de las pautas recibidas
-*(Pegar aquí el correo/documento textual enviado por la cátedra el 14/12/2026).*
+> *"Hola Lautaro*  
+> *Estudiá profundamente tu trabajo práctico (parte 1 y 2). Revisá los beneficios e inversiones de la cartera de aplicaciones.*  
+> *Se te pedirá fundamentar solventemente los desarrollos, y resolver situaciones nuevas sobre ese escenario. Siempre oral.*  
+> *Luego, se te preguntarán temas de cualquiera de las unidades restantes. A saber, Provisión de RR (SI-TI y RRHH), Seguimiento de RR (SI-TI y RRHH); Auditoría."*  
+> — *Administración de Sistemas de Información · I.S.I. - U.T.N. F.R.Re.*
 
 ### 5.2. Modalidad y restricciones confirmadas
-- **Modalidad (oral / escrito / entrega previa + defensa):** `A completar el 14/12`
-- **Plazo de entrega previa (si hubiera):** `A completar el 14/12`
-- **Temas / consignas específicas exigidas:** `A completar el 14/12`
-- **Cambios de escenario o consignas adicionales sobre DVP:** `A completar el 14/12`
+- **Modalidad (oral / escrito / entrega previa + defensa):** **100% defensa oral** el **miércoles 16/12/2026 por la mañana** (sin entrega escrita adicional previa).
+- **Plazo de entrega previa (si hubiera):** No aplica (no se pidió TP adicional; foco directo en defensa oral).
+- **Temas / consignas específicas exigidas:**
+  1. Dominio profundo de **TP1 y TP2** con revisión explícita de **Beneficios × Inversiones × Cartera de Aplicaciones** (foco cantado de TP1).
+  2. Fundamentar solventemente los desarrollos (`ERP Vial`, `GeoVial`, `DVP-BI`, etc.) y resolver **situaciones nuevas sobre el escenario DVP**.
+  3. Preguntas sobre unidades restantes: **Provisión de RR (SI-TI y RRHH)** *(U.II)*, **Seguimiento de RR (SI-TI y RRHH)** *(U.V)* y **Auditoría** *(segunda mitad de U.VI, casi ausente en TP2)*. *(Nota: Unidad IV — Desarrollo y Mantenimiento de RRHH — no fue listada en el correo).*
+- **Cambios de escenario o consignas adicionales sobre DVP:** Se plantearán situaciones nuevas en vivo durante el oral sobre el escenario DVP.
 
 ### 5.3. Impacto sobre el Plan Maestro (`docs/04-plan-maestro.md`)
-- **Qué entregables de `estudio/` priorizar del 14/12 al 16/12:** `A completar el 14/12`
-- **Qué descartar inmediatamente por falta de tiempo o fuera de alcance:** `A completar el 14/12`
+- **Qué entregables de `estudio/` priorizar del 14/12 al 16/12:**
+  1. **Guía Rápida 05** (`estudio/guias-rapidas/05-guia-provision-y-seguimiento-u2-u5.md`) para cubrir de forma ejecutiva Provisión (U.II) y Seguimiento (U.V) desde `Apunte - Provisión, Seguimiento y Auditoría.html` + `MAIN-TEORIA_Flashcards.html`.
+  2. **Simulacro 01** (`estudio/simulacros/01-defensa-oral-beneficios-inversiones-cartera-y-dvp.md`) con guion oral de **Beneficios × Inversiones × Cartera**, blindaje TP1/TP2, 10 situaciones nuevas sobre DVP y ronda relámpago de Provisión/Seguimiento/Auditoría.
+  3. **Guías Rápidas `01`–`04`** y repaso activo con `ASI-FINAL_Flashcards.html` (priorizando U3 y U6-Auditoría).
+- **Qué descartar inmediatamente por falta de tiempo o fuera de alcance:**
+  - Redactar apuntes largos enciclopédicos nuevos o desarrollar Unidad IV (no listada en las pautas oficiales).
+  - Leer de cero los PDFs largos de U.I/U.III/U.VI (usar las Guías Rápidas y el Simulacro para ensayar en voz alta).

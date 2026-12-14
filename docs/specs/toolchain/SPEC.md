@@ -9,7 +9,8 @@
 ## 1. Objetivo
 
 Proveer un **toolchain editorial autocontenido** (`toolchain/`) y un workflow de GitHub Actions (`.github/workflows/publicar-estudio.yml`) sin Docker que, ante cada push a `master` (o ejecución manual `workflow_dispatch`), compile automáticamente todos los entregables Markdown de `estudio/` y las flashcards HTML, y publique o actualice un **GitHub Release continuo (`estudio-al-dia`, marcado como `Latest`)** con:
-- Descarga individual en 1 clic por documento: **`[📄 PDF]`**, **`[📱 EPUB]`** y **`[🌐 HTML Interactivo]`** (flashcards).
+- Descarga individual en 1 clic por documento: **`[📄 PDF]`**, **`[📱 EPUB]`** y **`[🌐 HTML Interactivo]`** (flashcards y entrenador por apuntes).
+- Apartado destacado **`Plan de Estudio Paso a Paso`** al inicio del Release con enlaces directos ordenados (Paso 1 → Paso 5) y paquete esencial **`Plan-de-Estudio-Oral.zip`**.
 - Paquetes **`.zip` por directorio** (`Apuntes-Completos.zip`, `Guias-Rapidas-Completas.zip`, `Diagramas-Completos.zip`, `Simulacros-Completos.zip`, `Flashcards-Interactivas.zip`).
 - Paquete integrador total **`ASI-FINAL-Completo.zip`**.
 
@@ -23,7 +24,7 @@ Proveer un **toolchain editorial autocontenido** (`toolchain/`) y un workflow de
 | `estudio/guias-rapidas/*.md` | `build/guias-rapidas/<nombre>.{pdf,epub,tex}` | `Guias-Rapidas-Completas.zip` | Auto-activa perfil `--guia` (`margin=1.4cm`, `9.5pt`, `linestretch=1.05`) |
 | `estudio/diagramas/*.md` | `build/diagramas/<nombre>.{pdf,epub,tex}` | `Diagramas-Completos.zip` | Renderiza bloques `mermaid` a PDF vectorial / PNG 2x |
 | `estudio/simulacros/*.md` | `build/simulacros/<nombre>.{pdf,epub,tex}` | `Simulacros-Completos.zip` | Se incluye automáticamente cuando existan archivos |
-| `estudio/flashcards/` | `build/flashcards/ASI-FINAL_Flashcards.html` | `Flashcards-Interactivas.zip` | Ejecuta `python3 estudio/flashcards/build.py` + descarga directa HTML |
+| `estudio/flashcards/` | `build/flashcards/ASI-FINAL_Flashcards.html` y `ASI-FINAL_Entrenador.html` | `Flashcards-Interactivas.zip` | Ejecuta `estudio/flashcards/build.py` + `entrenador/build.py` y publica ambos HTML |
 | Todo `build/` | — | `ASI-FINAL-Completo.zip` | Contiene todas las subcarpetas compiladas |
 
 > **Regla crítica de CI respecto a `material/`:** Los 17 PDFs de `material/` son fuentes originales versionadas intencionalmente e inmutables. El workflow **nunca** rechaza `material/*.pdf`; solo verifica que `estudio/` no tenga `.pdf`/`.epub` versionados y que `estudio/flashcards/build.py` valide correctamente.

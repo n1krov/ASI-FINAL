@@ -6,12 +6,26 @@
 
 ## Estado Actual
 
-- **Fecha de última actualización:** 2026-12-13
-- **Rama activa:** `n1krov/flashcards` (worktree sobre `master` @ `302b002`)
-- **Fase actual:** **Tablero CLI (`board`) + Entrenador Interactivo por Apuntes (Unidad I + TP1 completado, 72 ejercicios en 5 formatos)** | Fases 1–5 de estudio listas (Fase 6 post-14/12)
-- **Pautas oficiales del 14/12:** `PENDIENTE` (se recibirán el lunes 14/12/2026 al mediodía; bloque reservado en `docs/00-contexto-examen.md`).
-- **Directorio `estudio/`:** Contiene `guias-rapidas/` (Fase 2), `apuntes/` (Fase 3), `diagramas/` (Fase 4) y `flashcards/` (Fase 5 — mazo clásico de 120 tarjetas preservado + `entrenador/` multi-formato por secciones de apunte).
+- **Fecha de última actualización:** 2026-12-14
+- **Rama activa:** `n1krov/flashcards` (worktree sobre `master` @ `302b002`, último commit `77df661`)
+- **Fase actual:** **Fase 6 — Paquete Quirúrgico de Defensa Oral Post-Pautas 14/12 COMPLETADO** (examen oral: miércoles 16/12/2026 mañana)
+- **Pautas oficiales del 14/12:** `RECIBIDAS (14/12 15:27)` — 100% oral: dominio profundo de TP1/TP2 (foco en **beneficios e inversiones de la cartera de aplicaciones**), situaciones nuevas sobre DVP y unidades restantes (**Provisión**, **Seguimiento**, **Auditoría**); registradas en `docs/00-contexto-examen.md`.
+- **Directorio `estudio/`:** Contiene `guias-rapidas/` (`01..05`), `apuntes/` (`01..03`), `diagramas/` (`01..04`), `flashcards/` (mazo clásico 120 tarjetas + `entrenador/` U1) y `simulacros/` (`01-defensa-oral-beneficios-inversiones-cartera-y-dvp.md`).
 - **Directorio `build/`:** Ignorado en `.gitignore` y eliminado localmente tras verificar pruebas (0 bytes en disco; la compilación automática se ejecuta en GitHub Actions y publica en Releases `estudio-al-dia`).
+
+---
+
+## Completado en Paquete Quirúrgico Post-Pautas 14/12 — Fase 6 (14/12/2026)
+
+1. **Ingesta de Pautas Oficiales y Fuente Nueva:**
+   - Registrado el correo oficial de AdmSI FRReUTN (14/12 15:27) en `docs/00-contexto-examen.md` y reajustado el cronograma de choque hasta el 16/12 en `docs/04-plan-maestro.md`.
+   - Catalogado `Apunte - Provisión, Seguimiento y Auditoría.html` (`/home/n1krov/repos/ASI-FINAL/material/`) como fuente `#19` en `docs/02-inventario-fuentes.md` (con alerta de numeración funcional y filtrado de marcos externos).
+2. **Especificación SDD Fase 6:** `docs/specs/simulacros/SPEC.md`.
+3. **Guía Rápida 05 (Unidades restantes Provisión + Seguimiento):** `estudio/guias-rapidas/05-guia-provision-y-seguimiento-u2-u5.md` — cubre Provisión RH + SI/TI (ML/MRH, embudo, modelos/técnicas selección, cociente, pautas SW/HW, ETAP, continuo `1a`–`5`, discrepancias, grados de libertad, MEM, Downsizing/Rightsizing, Outsourcing D'Alessio, pagos, RDP 12 secciones) y Seguimiento RH + SW/HW (línea/staff, Administración por Excepción, 4 etapas/5 estándares/APO/Umbral vs. Estándar, Auditoría RH 5 niveles, Puigjaner, magnitudes/variables, Tuning vs. Upgrading, Monitorización, Little, Amdahl, Benchmarking) + 6 escenarios *"¿Y si...?"* en DVP.
+4. **Simulacro Oral 01:** `estudio/simulacros/01-defensa-oral-beneficios-inversiones-cartera-y-dvp.md` — matriz oral de los 8 ejes + `GesTaller` (**Beneficios × Inversiones × Cartera**), 6 preguntas clave de TP1 (30–60s), 5 pilares de defensa TP2, 10 situaciones nuevas *"¿Y si...?"* sobre DVP y ronda relámpago de 12 preguntas (Provisión, Seguimiento, Auditoría).
+5. **Release `estudio-al-dia` actualizado (`.github/workflows/publicar-estudio.yml` + `toolchain/bin/mkrelease` + `docs/specs/toolchain/SPEC.md`):**
+   - Compila y publica ambos HTML interactivos (`ASI-FINAL_Entrenador.html` + `ASI-FINAL_Flashcards.html`) en `Flashcards-Interactivas.zip` y descarga directa.
+   - Agrega el apartado **`## 🧭 Plan de Estudio Paso a Paso`** al inicio de las notas del Release con enlaces directos Paso 1 → Paso 5 y el paquete **`Plan-de-Estudio-Oral.zip`** (5 Guías Rápidas + Simulacro 01 + 2 Apps HTML).
 
 ---
 
@@ -115,9 +129,10 @@
 
 ## Próximos Pasos Inmediatos
 
-1. Entrenar activamente con `estudio/flashcards/ASI-FINAL_Flashcards.html` (abriendo el archivo directo en navegador/celular) y repasar con apuntes/diagramas/guías.
-2. Si se desean sumar nuevas preguntas, editar `estudio/flashcards/flashcards-data.json` y recompilar con `python3 estudio/flashcards/build.py`.
-3. **Siguiente hito (Fase 6 — Simulacros y Pautas Oficiales):** Esperar pautas oficiales el **lunes 14/12 al mediodía**, ingestar en `docs/00-contexto-examen.md` y activar `docs/specs/simulacros/`.
+1. **Hoy lunes 14/12 tarde:** Estudiar `estudio/simulacros/01-defensa-oral-beneficios-inversiones-cartera-y-dvp.md` (Sec. 1–2) y `estudio/guias-rapidas/04-blindaje-flancos-y-trampas.md`.
+2. **Hoy lunes 14/12 noche:** Repasar U.III y U.VI (con foco en Auditoría) con `02-guia-bloque-b`, `03-guia-bloque-c` y `ASI-FINAL_Flashcards.html`.
+3. **Martes 15/12:** Estudiar `estudio/guias-rapidas/05-guia-provision-y-seguimiento-u2-u5.md` y ensayar en voz alta las 10 situaciones nuevas + 12 preguntas relámpago de `Simulacro 01`.
+4. **Opcional:** Cargar U2/U5/U3/U6 en `estudio/flashcards/entrenador/` y/o sumar `ASI-FINAL_Entrenador.html` a CI/`mkrelease`.
 
 ---
 
@@ -145,4 +160,4 @@
 | 2026-12-10 | `master` | `c477328` | `chore: ignorar directorio ASI-test/ en .gitignore` (`.gitignore` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `ff952c8` | `spec: definir especificación de toolchain editorial y publicación en Releases` (`docs/specs/toolchain/SPEC.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `302b002` | `feat: agregar toolchain editorial (MD->LaTeX/PDF/EPUB + Mermaid) y publicación automática en GitHub Releases` (`.gitignore`, `.github/workflows/publicar-estudio.yml`, `toolchain/`, `docs/01-arquitectura-repo.md` y `docs/STATUS.md`). |
-| 2026-12-13 | `n1krov/flashcards` | *(este commit)* | `estudio: agregar tablero CLI (board) y entrenador multi-formato por apuntes para Unidad I + TP1` (`board.json`, `toolchain/bin/board`, `docs/specs/flashcards/SPEC-entrenador-apuntes.md`, `estudio/flashcards/entrenador/`, `docs/STATUS.md`). |
+| 2026-12-13 | `n1krov/flashcards` | `77df661` | `estudio: agregar tablero CLI (board) y entrenador multi-formato por apuntes para Unidad I + TP1` (`board.json`, `toolchain/bin/board`, `docs/specs/flashcards/SPEC-entrenador-apuntes.md`, `estudio/flashcards/entrenador/`, `docs/STATUS.md`). |

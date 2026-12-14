@@ -7,7 +7,7 @@
 ## Estado Actual
 
 - **Fecha de última actualización:** 2026-12-14
-- **Rama activa:** `n1krov/flashcards` (worktree sobre `master` @ `302b002`, último commit `77df661`)
+- **Rama activa:** `master` (integrados `origin/master` PR #1 + `n1krov/flashcards`)
 - **Fase actual:** **Fase 6 — Paquete Quirúrgico de Defensa Oral Post-Pautas 14/12 COMPLETADO** (examen oral: miércoles 16/12/2026 mañana)
 - **Pautas oficiales del 14/12:** `RECIBIDAS (14/12 15:27)` — 100% oral: dominio profundo de TP1/TP2 (foco en **beneficios e inversiones de la cartera de aplicaciones**), situaciones nuevas sobre DVP y unidades restantes (**Provisión**, **Seguimiento**, **Auditoría**); registradas en `docs/00-contexto-examen.md`.
 - **Directorio `estudio/`:** Contiene `guias-rapidas/` (`01..05`), `apuntes/` (`01..03`), `diagramas/` (`01..04`), `flashcards/` (mazo clásico 120 tarjetas + `entrenador/` U1) y `simulacros/` (`01-defensa-oral-beneficios-inversiones-cartera-y-dvp.md`).
@@ -40,6 +40,34 @@
    - `data/u1/s0..s6.json` — **72 preguntas de Unidad I + TP1 DVP** (`vf=15`, `single=18`, `multi=14`, `dnd=13`, `flashcard=12` | `teoria=44`, `tpi=14`, `flanco=14`), todas con **explicación sencilla** y fuente oficial, dejando intacto el mazo clásico `ASI-FINAL_Flashcards.html` y `material/`.
    - `template.html` + `build.py` → `ASI-FINAL_Entrenador.html` offline (`file://`) con Drag & Drop (arrastre + click/tap), Estudio Inteligente (`I`), Aleatorio persistente (`M`), filtros combinados, tema Claro/Oscuro y Exportar/Importar progreso JSON.
 4. **Verificación:** `./toolchain/bin/board --json-check` (OK, 39 artefactos), chequeos de alineación en anchos `144`/`100`/`68`, `python3 estudio/flashcards/entrenador/build.py` (72 preguntas), `node --check`, pruebas conductuales en Node (5 formatos + filtros + persistencia `localStorage`), `0` términos externos prohibidos y `material/` intacto.
+
+---
+
+## Completado en Compendios Unificados e Indexados por Carpeta (10/12/2026)
+
+1. **Opciones `--toc` y `--toc-depth` en `toolchain/bin/md2doc`:** Permite activar tabla de contenidos con profundidad configurable (`1`–`6`, defecto `2`) desde CLI.
+2. **Nuevo script `toolchain/bin/mkcompendio`:** Combina ordenadamente todos los `.md` de cada carpeta de `estudio/` (excluyendo `README.md`) con portada YAML, índice (`--toc --toc-depth=2`), saltos de capítulo `\clearpage` en PDF y separación nativa por capítulos en EPUB3:
+   - `Guias-Rapidas-Completas.{pdf,epub}` (con perfil compacto `--guia`)
+   - `Apuntes-Completos.{pdf,epub}`
+   - `Diagramas-Completos.{pdf,epub}`
+   - `Simulacros-Completos.{pdf,epub}` *(automático cuando existan `.md` en Fase 6)*
+3. **Integración en `toolchain/bin/mkrelease` y `.github/workflows/publicar-estudio.yml`:**
+   - El workflow de CI ejecuta `./toolchain/bin/mkcompendio --all --strict-mermaid` luego de compilar los individuales, reutilizando al 100% el caché PNG de Mermaid.
+   - `mkrelease` publica cada `*-Completos.{pdf,epub}` sin prefijo duplicado en la línea destacada `📚 Todo junto (compendio indexado)` de cada sección y los empaqueta dentro del `.zip` de carpeta y `ASI-FINAL-Completo.zip`.
+4. **Verificación completa y limpieza:** Compilados los 11 individuales + 3 compendios con `--all --strict-mermaid --strict-pdf` (0 avisos de calidad PDF, 19 imágenes en `Diagramas-Completos.pdf`, TOC verificado en página 1 de los 3 PDFs, capítulos separados y 0 `\clearpage` en los 3 EPUBs), `mkrelease --dry-run` (34 assets en 4 bloques), `build/` eliminado y `material/` intacto.
+
+---
+
+## Completado en Corrección de Pipeline Mermaid y Documentación README (10/12/2026)
+
+1. **Reparación de `mermaid.lua` ante fallo de `--pdfFit` en CI (`ubuntu-24.04`):**
+   - Diagnóstico: en GitHub Actions, `mmdc` falló al generar `.pdf` con `--pdfFit` (`Page.printToPDF` en headless Chrome) para los 4 archivos de `estudio/diagramas/`, mientras los 19 diagramas EPUB (`.png -s 2`) compilaron correctamente; además `>/dev/null 2>&1` ocultaba el error real.
+   - Solución en `toolchain/pandoc/filters/mermaid.lua`: captura de log temporal de `mmdc` para diagnóstico real, validación de archivo no vacío, variable `MERMAID_LATEX_FORMAT` (`auto|pdf|png`, defecto `auto`) con respaldo automático a PNG alta resolución (`-s 2`) cuando `--pdfFit` falla en LaTeX, reutilización del caché PNG entre PDF y EPUB, y `\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{...}`.
+   - Soporte adicional: `\usepackage{graphicx}` garantizado en `toolchain/pandoc/templates/estilo.tex`, flags `--disable-dev-shm-usage --disable-gpu` en `toolchain/bin/md2doc` + propagación de líneas `[mermaid]` en logs PDF, diagnóstico `Chrome | mmdc` y filtro `! -iname "README.md"` en `.github/workflows/publicar-estudio.yml`, y actualización de `docs/specs/toolchain/SPEC.md`.
+2. **Documentación integral con READMEs (`README.md`, `estudio/README.md`, `estudio/flashcards/README.md`, `docs/README.md`, `toolchain/README.md`):**
+   - Portada general en `README.md` (descarga en GitHub Releases, flujo de estudio sin memoria mecánica, autores oficiales y mapa del repo).
+   - Hubs de navegación y uso práctico en `estudio/README.md`, `estudio/flashcards/README.md` (atajos y edición JSON) y `docs/README.md`, más corrección de enlace local roto y documentación de flags/variables en `toolchain/README.md`.
+3. **Verificación:** Validado `estudio/flashcards/build.py` (120 tarjetas), compilación `--all --strict-mermaid --strict-pdf` de los 4 archivos de `estudio/diagramas/` con mock `mmdc` que falla en `--pdfFit` (4 PDFs con 19 PNGs embebidos + 4 EPUBs con reutilización 100% del caché PNG), prueba negativa `--strict-mermaid`, validación de enlaces relativos en los 5 READMEs, `mkrelease --dry-run`, limpieza de `build/` y confirmación de `material/` intacto.
 
 ---
 
@@ -160,4 +188,9 @@
 | 2026-12-10 | `master` | `c477328` | `chore: ignorar directorio ASI-test/ en .gitignore` (`.gitignore` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `ff952c8` | `spec: definir especificación de toolchain editorial y publicación en Releases` (`docs/specs/toolchain/SPEC.md` y `docs/STATUS.md`). |
 | 2026-12-10 | `master` | `302b002` | `feat: agregar toolchain editorial (MD->LaTeX/PDF/EPUB + Mermaid) y publicación automática en GitHub Releases` (`.gitignore`, `.github/workflows/publicar-estudio.yml`, `toolchain/`, `docs/01-arquitectura-repo.md` y `docs/STATUS.md`). |
+| 2026-12-10 | `n1krov/fix-ci-apuntes-conversion` | `3847ee0` | `fix(toolchain): agregar respaldo PNG y diagnóstico en mermaid.lua y documentar repo con READMEs` (`mermaid.lua`, `estilo.tex`, `md2doc`, `.github/workflows/publicar-estudio.yml`, `docs/specs/toolchain/SPEC.md`, 5 READMEs y `docs/STATUS.md`). |
+| 2026-12-10 | `n1krov/fix-ci-apuntes-conversion` | `dfa4394` | `feat(toolchain): generar compendios unificados e indexados (PDF y EPUB) por carpeta` (`mkcompendio`, `md2doc`, `mkrelease`, `.github/workflows/publicar-estudio.yml`, `SPEC.md`, READMEs y `docs/STATUS.md`). |
+| 2026-12-10 | `master` | `3bbe1d6` | `Merge pull request #1 from n1krov/n1krov/fix-ci-apuntes-conversion` (`origin/master`). |
 | 2026-12-13 | `n1krov/flashcards` | `77df661` | `estudio: agregar tablero CLI (board) y entrenador multi-formato por apuntes para Unidad I + TP1` (`board.json`, `toolchain/bin/board`, `docs/specs/flashcards/SPEC-entrenador-apuntes.md`, `estudio/flashcards/entrenador/`, `docs/STATUS.md`). |
+| 2026-12-14 | `n1krov/flashcards` | `81f5288` | `estudio: incorporar pautas 14/12, Guía 05 (Provisión/Seguimiento), Simulacro 01 y Plan de Estudio en Releases` (`docs/00`, `02`, `04`, `docs/specs/simulacros/`, `Guía 05`, `Simulacro 01`, `mkrelease`, `publicar-estudio.yml`, `docs/STATUS.md`). |
+| 2026-12-14 | `master` | *(este commit)* | `merge: integrar compendios/READMEs de origin/master con paquete oral 14/12, entrenador y Plan de Estudio en Releases`. |

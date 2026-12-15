@@ -326,7 +326,7 @@ link_asset() {
 
 PLAN_STAGE="$TMP_WORK/plan_stage"
 mkdir -p "$PLAN_STAGE"
-for pat in "SIMULACRO_-_01-" "GUIA_-_" "ASI-FINAL_Flashcards.html" "ASI-FINAL_Entrenador.html"; do
+for pat in "SIMULACRO_-_" "GUIA_-_" "ASI-FINAL_Flashcards.html" "ASI-FINAL_Entrenador.html"; do
   for f in "$STAGE_DIR"/"${pat}"*; do
     [[ -f "$f" ]] && cp "$f" "$PLAN_STAGE/"
   done
@@ -345,12 +345,12 @@ fi
   echo "> Ruta recomendada post-pautas del 14/12: **100% defensa oral** (TP1/TP2 con foco en Beneficios × Inversiones × Cartera + situaciones nuevas en DVP + Provisión, Seguimiento y Auditoría)."
   echo ""
   if [[ -s "$STAGE_DIR/$PLAN_ZIP" ]]; then
-    echo "🎯 **[Descargar Pack Esencial del Plan Oral (${PLAN_ZIP})](${BASE_URL}/${PLAN_ZIP})** *(5 Guías Rápidas + Simulacro Oral 01 + 2 Apps HTML)*"
+    echo "🎯 **[Descargar Pack Esencial del Plan Oral (${PLAN_ZIP})](${BASE_URL}/${PLAN_ZIP})** *(5 Guías Rápidas + Simulacros 01/02 + 2 Apps HTML)*"
     echo ""
   fi
   echo "| Paso | Foco de Estudio | Artefactos directos (1 clic) |"
   echo "| :--- | :--- | :--- |"
-  echo "| **Paso 1** | **TP1 Quirúrgico (Beneficios × Inversiones × Cartera) + Blindaje** | $(link_doc "SIMULACRO_-_01-defensa-oral-beneficios-inversiones-cartera-y-dvp" "Simulacro 01 · Sec. 1–2") <br> $(link_doc "GUIA_-_04-blindaje-flancos-y-trampas" "Guía 04 · Blindaje Top 10 y 14 Trampas") <br> $(link_doc "GUIA_-_01-guia-bloque-a-tp1-unidad-i" "Guía 01 · Bloque A (TP1 + U.I)") |"
+  echo "| **Paso 1** | **TP1 Quirúrgico (Beneficios × Inversiones × Cartera) + Blindaje** | $(link_doc "SIMULACRO_-_02-tp1-en-criollo-sistemas-eras-y-dudas" "TP1 en Criollo · Qué es cada E, Hitos y 9 Sistemas") <br> $(link_doc "SIMULACRO_-_01-defensa-oral-beneficios-inversiones-cartera-y-dvp" "Simulacro 01 · Sec. 1–2") <br> $(link_doc "GUIA_-_04-blindaje-flancos-y-trampas" "Guía 04 · Blindaje Top 10 y 14 Trampas") <br> $(link_doc "GUIA_-_01-guia-bloque-a-tp1-unidad-i" "Guía 01 · Bloque A (TP1 + U.I)") |"
   echo "| **Paso 2** | **TP2 + Unidad III (Aplicación) + Unidad VI (Seguridad y Auditoría)** | $(link_doc "GUIA_-_02-guia-bloque-b-tp2-unidad-iii" "Guía 02 · Bloque B (TP2 + U.III)") <br> $(link_doc "GUIA_-_03-guia-bloque-c-tp2-unidad-vi" "Guía 03 · Bloque C (TP2 + U.VI + Auditoría)") <br> $(link_asset "ASI-FINAL_Flashcards.html" "🌐 Flashcards Clásicas (filtrar U3 y U6)") |"
   echo "| **Paso 3** | **Unidades Restantes del Correo (Provisión + Seguimiento)** | $(link_doc "GUIA_-_05-guia-provision-y-seguimiento-u2-u5" "Guía 05 · Provisión (RH + SI/TI) y Seguimiento (RH + SW/HW)") |"
   echo "| **Paso 4** | **Entrenamiento Activo y Simulacro en Voz Alta** | $(link_asset "ASI-FINAL_Entrenador.html" "🌐 Entrenador Interactivo (U1 · 5 formatos)") <br> $(link_asset "ASI-FINAL_Flashcards.html" "🌐 Flashcards Clásicas (120 tarjetas)") <br> $(link_doc "SIMULACRO_-_01-defensa-oral-beneficios-inversiones-cartera-y-dvp" "Simulacro 01 · Sec. 3–4 (10 ¿Y si...? + 12 relámpago)") |"

@@ -10,7 +10,7 @@
 - **Rama activa:** `n1krov/flashcards` (worktree sobre `master` @ `302b002`, último commit `77df661`)
 - **Fase actual:** **Fase 6 — Paquete Quirúrgico de Defensa Oral Post-Pautas 14/12 COMPLETADO** (examen oral: miércoles 16/12/2026 mañana)
 - **Pautas oficiales del 14/12:** `RECIBIDAS (14/12 15:27)` — 100% oral: dominio profundo de TP1/TP2 (foco en **beneficios e inversiones de la cartera de aplicaciones**), situaciones nuevas sobre DVP y unidades restantes (**Provisión**, **Seguimiento**, **Auditoría**); registradas en `docs/00-contexto-examen.md`.
-- **Directorio `estudio/`:** Contiene `guias-rapidas/` (`01..05`), `apuntes/` (`01..03`), `diagramas/` (`01..04`), `flashcards/` (mazo clásico 120 tarjetas + `entrenador/` U1) y `simulacros/` (`01-defensa-oral-beneficios-inversiones-cartera-y-dvp.md`).
+- **Directorio `estudio/`:** Contiene `guias-rapidas/` (`01..05`), `apuntes/` (`01..03`), `diagramas/` (`01..04`), `flashcards/` (mazo clásico 120 tarjetas + `entrenador/` U1) y `simulacros/` (`01-defensa-oral...`, `02-tp1-en-criollo...`).
 - **Directorio `build/`:** Ignorado en `.gitignore` y eliminado localmente tras verificar pruebas (0 bytes en disco; la compilación automática se ejecuta en GitHub Actions y publica en Releases `estudio-al-dia`).
 
 ---
@@ -23,6 +23,7 @@
 2. **Especificación SDD Fase 6:** `docs/specs/simulacros/SPEC.md`.
 3. **Guía Rápida 05 (Unidades restantes Provisión + Seguimiento):** `estudio/guias-rapidas/05-guia-provision-y-seguimiento-u2-u5.md` — cubre Provisión RH + SI/TI (ML/MRH, embudo, modelos/técnicas selección, cociente, pautas SW/HW, ETAP, continuo `1a`–`5`, discrepancias, grados de libertad, MEM, Downsizing/Rightsizing, Outsourcing D'Alessio, pagos, RDP 12 secciones) y Seguimiento RH + SW/HW (línea/staff, Administración por Excepción, 4 etapas/5 estándares/APO/Umbral vs. Estándar, Auditoría RH 5 niveles, Puigjaner, magnitudes/variables, Tuning vs. Upgrading, Monitorización, Little, Amdahl, Benchmarking) + 6 escenarios *"¿Y si...?"* en DVP.
 4. **Simulacro Oral 01:** `estudio/simulacros/01-defensa-oral-beneficios-inversiones-cartera-y-dvp.md` — matriz oral de los 8 ejes + `GesTaller` (**Beneficios × Inversiones × Cartera**), 6 preguntas clave de TP1 (30–60s), 5 pilares de defensa TP2, 10 situaciones nuevas *"¿Y si...?"* sobre DVP y ronda relámpago de 12 preguntas (Provisión, Seguimiento, Auditoría).
+   - **Guía complementaria en lenguaje llano:** `estudio/simulacros/02-tp1-en-criollo-sistemas-eras-y-dudas.md` — explica desde cero la **"E"** (E1/E2/E3), Regla 1 a 1, Hitos 1–4, Fondo Vial, certificados de obra, mora, paquete estándar y qué hace en la práctica cada uno de los 9 sistemas del TP1.
 5. **Release `estudio-al-dia` actualizado (`.github/workflows/publicar-estudio.yml` + `toolchain/bin/mkrelease` + `docs/specs/toolchain/SPEC.md`):**
    - Compila y publica ambos HTML interactivos (`ASI-FINAL_Entrenador.html` + `ASI-FINAL_Flashcards.html`) en `Flashcards-Interactivas.zip` y descarga directa.
    - Agrega el apartado **`## 🧭 Plan de Estudio Paso a Paso`** al inicio de las notas del Release con enlaces directos Paso 1 → Paso 5 y el paquete **`Plan-de-Estudio-Oral.zip`** (5 Guías Rápidas + Simulacro 01 + 2 Apps HTML).

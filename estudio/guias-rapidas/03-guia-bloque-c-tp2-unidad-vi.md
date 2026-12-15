@@ -5,95 +5,181 @@
 
 ---
 
-## 1. Hilo Conductor Causal (Caso DVP Chaco)
+## 1. Hilo Conductor en Criollo + Fundamentos de Seguridad
 
-El **Control del Ambiente Informático** (que abarca hardware, software, áreas usuarias y **hasta procesos en papel** como planillas de emergencia) busca prevenir pérdidas, verificar cumplimiento de normas y asegurar niveles de servicio mediante dos procesos: **Seguridad** y **Auditoría**. En la DVP (`TP2` Sec. 3), como la seguridad del 100% es imposible, se **administra el riesgo** en 4 etapas (**A-V-A → ALE → Portfolio/3 Líneas/Políticas → DRP Warm Site**). Sin embargo, `TP2` **omite la mitad del temario oficial de Unidad VI**: **Delito Informático** (*Insiders* y fraudes al Fondo Vial/`SiCC`) y **Auditoría de SI/TI** (clave para auditar el desarrollo *In-House* del `ERP Vial`). Esta guía integra ambos frentes sobre el caso DVP.
-
----
-
-## 2. Mitad 1 — Seguridad y Continuidad (TP2 Sec. 3 + Teoría Oficial)
-
-### 2.1. Fundamentos y las 4 Etapas de Administración de Riesgos (Robson / Lardent / ISACA)
-- **Management Seguro (Robson Cap. 13 — 3 aspectos superpuestos):** (1) **Organizacional/Técnico** (herramientas, formularios, procedimientos), (2) **Social/Ético** (obligaciones morales), (3) **Judicial/Legal** (leyes vigentes; se demuestran ante Auditoría Externa).
-- **Pérdida de Seguridad (3 aspectos técnicos interdependientes):** **Integridad/Precisión** *(peor caso: incertidumbre)*, **Operatividad/Disponibilidad** y **Confidencialidad**. **Premisas:** 100% imposible; **se administra el riesgo, no la seguridad**; buscar **Equilibrio Óptimo** (mínimo costo total entre controles y pérdidas).
-
-1. **Etapa 1 — Identificación (ORDEN ESTRICTO A-V-A):** **1.º Activos** *(el más crítico y difícil de valuar = **Datos e información**, no HW)* → **2.º Ubicación/Vulnerabilidades** *(depende de personal, tamaño de red y calidad de transmisión)* → **3.º Fuentes de Amenazas** *(Físicas/Lógicas × Accidentales/Deliberadas)*. Combinar **personal interno + consultores externos**. **Riesgo (ISACA):** potencial de que amenaza explote vulnerabilidad de activo ocasionando daño (**Riesgo Global** vs. **Riesgo Residual**).
-2. **Etapa 2 — Análisis del Riesgo:**
-   - $\text{Frecuencia de pérdida} = P(\text{agresión}) \times P(\text{éxito})$
-   - $\text{ALE (Exposición anual de pérdidas)} = \text{Pérdida potencial (\$)} \times \text{Frecuencia}$
-   - $\text{Pérdida Total} = \text{Consecuencias Primarias (directas)} + \text{Consecuencias Secundarias (largo plazo, intangibles/mayores)}$
-3. **Etapa 3 — Manejo del Riesgo (Portfolio DVP en `TP2` pp. 13–26):**
-   - **4 Estrategias:** *Prevenir*, *Asumir*, *Reducir*, *Transferir* (alto costo / baja probabilidad).
-   - **Controles vs. Contramedidas (matiz cátedra):** **Controles** = *antes* del incidente (**1.ª Línea Prevención**, **2.ª Línea Detección**); **Contramedidas** = *después* (**3.ª Línea Recuperación**). Por alcance: **Generales** o **De Aplicación**; por naturaleza: **Lógicos** o **Físicos** *(más caros y generan rechazo)*.
-
-| Activo / Amenaza en `TP2` | ALE Original | Estrategia Elegida | Inv. Anual | Residual | Beneficio Neto | Alerta / Defensa Oral |
-|---|---:|---|---:|---:|---:|---|
-| 1. BD Certificaciones / Ransomware | $11.250.000 | Reducir + Transferir | $3.500.000 | $3.750.000 | $4.000.000 | Crítico (> $7M). |
-| 2. ERP Fondo Vial / Hacking-Fraude | $7.000.000 | **Solo Reducir** | $2.200.000 | $2.800.000 | $2.000.000 | Responsabilidad pública indelegable (en p. 16 umbral Crítico era >$7M). |
-| 3. SIG GeoVial / Virus-Corrupción | $2.160.000 | Reducir | $900.000 | $960.000 | $300.000 | Alto ($2M–$7M). |
-| 4. Tablets SiCC / Hurto en campo | $1.755.000 | Transferir + Reducir | $700.000 | $700.000 | $355.000 | Moderado ($1M–$2M). |
-| 5. Red VPN / Caída-Interceptación | $1.600.000 | Reducir + Transferir | $1.100.000 | $640.000 | **-$140.000** | **Defendible:** habilita disponibilidad/RTO de toda la DVP y evita pérdidas secundarias. |
-| 6. Estaciones / Phishing credenciales | $2.100.000 | Reducir | $600.000 | $840.000 | $660.000 | Vector humano → capacitación/2FA. |
-| 7. Instalaciones / Incendio-energía | *$900.000* | Prevenir + Transferir | $500.000 | $300.000 | $100.000 | ⚠️ **Falta su fila en Fase II** (salta de $25,865M a $26,765M) y umbral decía Asumir. |
-| **TOTALES (`TP2` p. 25)** | **$26.765.000** | — | **$9.500.000** | **$9.990.000** | **$7.275.000** | Criterio OK: $\text{Inv} + \text{Residual} < \text{ALE original}$. |
-
-4. **Etapa 4 — Plan de Contingencias / DRP (Robson / Lardent / Soria):**
-   - **4 Grados de tolerancia:** **Críticos** (*VPN RTO 2h*, *BD/ERP Certif.+Fondo Vial RTO 4h / RPO 12h*), **Vitales** (*GeoVial, Correo/Mesa RTO 24h*), **Sensibles** (*SiCC Móvil RTO 8h — opera en papel*), **No críticos** (*Tableros BI RTO 72h*).
-   - **3 Situaciones de Lardent ↔ 5 Niveles `TP2`:** **No desastre (≤1 día)** = Niveles 1–2; **Desastre (>1 día, sede original recuperable)** = Niveles 3–4 (activa DRP desde Nivel 3; ⚠️ *VPN >8h en p. 27 vs. >4h en p. 32*); **Catástrofe (destrucción total)** = Nivel 5.
-   - **Sitios alternativos:** *Hot* (caro para DVP) vs. **Warm Site (2.º DC ECOM + Delegación Resistencia 15 puestos)** vs. *Cold* (violaría RTO 4h). Sumar **backups off-site**, telecomunicaciones (**rutas alternativas + diversificadas**) y **redes de energía** (Prof. Soria), **10 pasos de recuperación** y **8 funciones del auditor en continuidad**.
-
-### 2.2. Políticas de Seguridad (Apunte Prof. Soria — 1.ª Línea Preventiva)
-- **Por restricción:** **Prohibitivas** (*whitelist*: todo denegado salvo lo autorizado → *"Solo se permite..."*, **más seguras**) vs. **Permisivas** (*blacklist*: *"Está prohibido..."*). **Por amplitud:** Generales vs. Específicas. *(⚠️ `TP2` inventa políticas "obligatorias", que NO existen en cátedra).*
-- **6 Elementos a proteger:** Disponibilidad, Utilidad, Integridad, Autenticidad, Confidencialidad, Posesión.
-- **Pirámide normativa (5 niveles):** **Política** *(obligatoria, largo plazo)* → **Estándar** *(regla obligatoria técnica)* → **Mejor práctica** → **Procedimiento** *(paso a paso)* → **Guía** *(recomendación)*. **Ciclo de vida (4 fases):** Desarrollo → Implementación → Mantenimiento *(contingente)* → Eliminación.
+* **Control del Ambiente Informático:** Abarca hardware, software, áreas usuarias y **hasta procesos en papel** (planillas de emergencia), operando mediante dos procesos complementarios: **Seguridad** (proteger activos y continuidad) y **Auditoría** (evaluar fiabilidad y controles).
+* **El problema del TP2:** Unidad VI se divide en **dos mitades iguales** (Seguridad + Auditoría). El TP2 trabajó bien la mitad de Riesgos y DRP (`pp. 11–36`), pero **omitió casi por completo Delito Informático y Auditoría de SI/TI**. Esta guía explica ambas mitades desde cero y cuándo aplicar cada opción.
+* **Management Seguro (Robson Cap. 13 — 3 aspectos superpuestos):**
+  1. *Organizacional / Técnico:* herramientas, formularios y controles diarios (ej. 2FA, logs del `ERP Vial`).
+  2. *Social / Ético:* deber moral de resguardar datos de empleados, contratistas y ciudadanos.
+  3. *Judicial / Legal:* cumplir leyes (Ley 4.787 / Tribunal de Cuentas), demostrable ante **Auditoría Externa**.
+* **Pérdida de Seguridad (3 pilares interdependientes):** **(1) Integridad / Precisión** *(el **peor caso**: deja al organismo operando con datos de precisión incierta)*; **(2) Operatividad / Disponibilidad** (sistemas inaccesibles); **(3) Confidencialidad** (fuga de información reservada). **Consecuencias:** **Primarias** (directas: reponer server/tablet) vs. **Secundarias** (largo plazo, intangibles y **mayores**: intereses por mora, obras paradas, sanciones).
+* **3 Premisas de cátedra:** (1) Seguridad 100% **imposible**; (2) **se administra el riesgo, no la seguridad**; (3) buscar **Equilibrio Óptimo** (punto de **mínimo costo total** entre inversión en controles y pérdidas esperadas).
 
 ---
 
-## 3. Mitad 2 — Delito Informático y Auditoría de SI/TI (Brecha Crítica Aterrizada a DVP)
+## 2. Mitad 1 — Las 4 Etapas de Administración de Riesgos, Políticas y DRP
 
-### 3.1. Delito Informático (**Piattini & Del Peso**; **Lardent Cap. 22**)
-- **Concepto:** Acción/omisión culpable en entorno informático tipificada por ley (computadora como **medio** o **fin**; delitos de cuello blanco).
-- **7 Artífices:** **(1) Personal interno/ex-empleados (*Insiders* = riesgo #1 en DVP)**, (2) Hackers, (3) Crackers, (4) Phreakers, (5) Piratas, (6) Lamers, (7) Espías/Ciberterroristas.
-- **Modalidades:** **Pasivos** (escucha/análisis tráfico → prevenir con cifrado) vs. **Activos** (suplantación, reactuación, modificación, degradación). **4 categorías al flujo:** Interrupción *(Disponibilidad)*, Intercepción *(Confidencialidad)*, Modificación *(Integridad)*, Fabricación *(Autenticidad)*.
-- **9 Técnicas de fraude (Lardent):** **Data Diddling** *(la más frecuente: adulterar cargas de combustible en `SiCC` o certificaciones)*, Trojan Horse, **Técnica del Salame / redondeo** *(desvíos en Fondo Vial)*, Superzapping, Virus/Gusanos/Bombas lógicas, **Trap Doors** *(riesgo en desarrollo In-House)*, Piggy-backing, Ataque asincrónico y Scavenging/fuga.
+### 2.1. Etapa 1 — Identificación del Riesgo (ORDEN ESTRICTO A-V-A)
+* **Riesgo (ISACA):** potencial de que una amenaza explote una vulnerabilidad ocasionando daño. Participan **personal interno** (conoce el negocio) + **consultores externos** (expertos técnicos).
+* **Orden A-V-A inalterable:** **1.º Activos** *(el más crítico y difícil de valuar = **Datos e información**, no el HW)* → **2.º Ubicación / Vulnerabilidades** *(dependen de personal, tamaño de red y calidad de transmisión)* → **3.º Fuentes de Amenazas**. Distinguir **Riesgo Global** (antes de controles) vs. **Riesgo Residual** (remanente tras aplicar controles).
 
-### 3.2. Auditoría de SI/TI: Marco Completo Aplicado a DVP
-- **Definiciones:** *General:* opinión profesional sustentada en procedimientos preestablecidos sobre información para evaluar funcionamiento y fiabilidad. *Lardent (5 propiedades):* **Vigencia, Concordancia, Permanencia del diseño, Eficiencia, Seguridad**. *Piattini:* salvaguarda de activos + integridad de datos (externa) + eficacia/eficiencia (interna). *(⚠️ Auditoría ≠ Seguridad ≠ Certificación de calidad).*
-- **CII vs. Auditoría Interna vs. Auditoría Externa:**
-
-| Rol / Unidad | Frecuencia | Dependencia jerárquica | Alcance y Fe Pública (en DVP) |
-|---|---|---|---|
-| **Control Interno Informático (CII)** | Día a día | Reporta al **Director de Informática / TICs** | Personal interno; controla versiones, SLA, producción diaria y licencias dentro del área TI. |
-| **Auditoría Interna Informática** | Periódica (plan) | Staff del **Administrador General / Directorio** *(sin autoridad de línea)* | Todos los SI de la DVP (Fondo Vial, ERP, delegaciones); mejora continua; **sin fe pública**. |
-| **Auditoría Externa Informática** | Puntual | Organismos externos / terceros *(sin vínculo laboral)* | Sistemas con impacto público / cumplimiento legal (Tribunal de Cuentas); **da fe pública** (demostrar 3 aspectos del management seguro). |
-
-- **Proceso, Pruebas, Riesgos e Informes:**
-  - **3 Etapas ISACA ↔ 6 Pasos:** Planeación *(1. alcance/objetivos, 2. estudio inicial entorno)* → Trabajo de campo *(3. ejecutar programa de revisión por área)* → Reporte y seguimiento *(4. cierre, 5. informe final firmado, 6. seguimiento recomendaciones)*.
-  - **Evidencia (sustantivo):** *Relevante, Fiable, Suficiente (cantidad), Adecuada (calidad)*. **Pruebas (verbo):** **De cumplimiento** *(detalles / observación-indagación; prioritarias si control interno fuerte)* vs. **Sustantivas** *(procesamiento en paralelo, backups, inventario; prioritarias si control interno débil)*.
-  - **3 Riesgos del Auditor:** **Inherente** *(de la actividad; baja con estudio inicial)*, **Control** *(no detectado por CII)*, **Detección** *(falla de pruebas del auditor — responsabilidad suya)*. **Deontología:** Beneficio del auditado e **Independencia**.
-  - **4 Tipos de Informe (Lardent):** Sin salvedades | Con salvedades | Opinión adversa | Sin opinión. *(Estructura Lardent: Intro → Hallazgos → Acciones → **Opinión** → Anexos; **Soria pone Opinión primero**).*
-  - **5 Áreas de Auditoría (Lardent):** (1) Función Informática (Cap. 21), (2) Desarrollo/Adquisición/Modificación (Caps. 23/25/26), (3) Sistemas Instalados y Proceso de Datos + Control Entrada (Caps. 25/26), (4) Seguridad + Continuidad (Caps. 22–24), (5) Aspectos Legales.
-
-| Criterio (P2.5 Cuestionario) | Auditoría del Desarrollo — **Lardent** | Auditoría del Desarrollo — **Piattini & Del Peso** |
+| Tipo de Amenaza | Origen Accidental *(sin intención)* | Origen Deliberado *(con intención)* |
 |---|---|---|
-| 1. Objetivo principal | Calidad, oportunidad y eficiencia institucional (costo-beneficio). | Verificar cumplimiento técnico de **Métrica v3** e **ISACA** para detectar fallos de control. |
-| 2. Estructuración / Flexibilidad | Flexible, adaptable a cada organismo y tamaño de proyecto. | Muy estructurado, rígido y formalizado. |
-| 3. Mirada / Foco | Integral del negocio y el ciclo de vida + gestión. | Doble foco: (1) Organización del área (8 obj. A–G) y (2) Proyectos (análisis→implantación). |
-| 4. Metodología | Revisión en **4 niveles**: Ciclo de vida, Documentación, Adquisición SW, Modificaciones. | *N* Objetivos de Control → Técnicas de Control → Pruebas de Cumplimiento. |
-| 5. Alcance | Todo el ciclo de vida (hasta posinstalación y modificaciones). | Análisis hasta implantación (excluye explotación, mantenimiento y retiro). |
-| 6. Rol e independencia en `ERP Vial` | Rol **asesor activo** durante el desarrollo (plantar pistas/controles), pero **otra persona** audita en producción (**Principio de Independencia**). | Auditor independiente verificando cumplimiento objetivo frente a estándares/evidencias. |
+| **Física** *(entorno/fierro)* | Incendio por cortocircuito en sede o inundación. | Hurto de tablets `SiCC` en obra o sabotaje de fibra. |
+| **Lógica** *(datos/software)* | Error humano borrando tabla o bug en script. | Ransomware en BD, phishing o fraude *Insider*. |
+
+### 2.2. Etapa 2 — Análisis del Riesgo (Cuantificación — Robson)
+* **Teoría en criollo:** Sirve para rankear qué riesgo duele más plata al año y no gastar fortunas en proteger algo barato.
+* **Fórmulas clave:** $\text{Frec.} = P(\text{agresión}) \times P(\text{éxito})$ | $\text{ALE (Exposición Anual)} = \text{Pérdida (\$)} \times \text{Frecuencia}$ | $\text{Pérdida Total} = \text{Primarias} + \text{Secundarias}$. *(Nota: si el impacto secundario es enorme, puede justificar invertir aunque el ALE directo parezca bajo).*
+
+### 2.3. Etapa 3 — Manejo del Riesgo: 4 Estrategias y Clasificación de Controles
+* **Regla económica del portfolio:** $\text{Inversión en control} + \text{Riesgo Residual} < \text{ALE original}$.
+
+| Estrategia Genérica | Qué significa en criollo | Cuándo conviene elegirla | Cuándo NO + Ejemplo DVP |
+|---|---|---|---|
+| **1. Prevenir** | Cortar la raíz para que el incidente no pueda ocurrir. | Amenazas evitables con diseño físico o normativa estricta. | No basta sola para fallas complejas. *Ej.:* grupo electrógeno/extintores en Instalaciones. |
+| **2. Asumir** | No pagar control extra y absorber el costo si pasa. | Riesgo **bajo/tolerable** donde controlar sale más caro que el daño. | Jamás en activos críticos/legales. *Ej.:* rotura menor de periférico no crítico. |
+| **3. Reducir** | Bajar probabilidad de ataque o tamaño del daño (ej. 2FA, backups). | Riesgos medios/altos o responsabilidades **indelegables**. | *Ej.:* **`ERP Fondo Vial`** → **solo Reducir** (el Estado no puede delegar responsabilidad pública). |
+| **4. Transferir** | Pasar el costo financiero a un tercero (seguros / contrato SLA). | Eventos de **alto costo y baja probabilidad** o daño físico asegurable. | Nunca transfiere culpa legal. *Ej.:* seguro por hurto de `Tablets SiCC` o ransomware. |
+
+* **Controles vs. Contramedidas (trampa cátedra):** **Controles** actúan **antes** del incidente (**1.ª Línea Prevención**: firewalls, permisos, políticas; **2.ª Línea Detección**: alertas, logs, auditoría); **Contramedidas** actúan **después** (**3.ª Línea Recuperación**: backups, DRP).
+* **Otras clasificaciones:** Por **Alcance:** *Generales* (todo el organismo/datacenter, ej. control de acceso al edificio) vs. *De Aplicación* (propios de un sistema, ej. validar que no dupliquen certificados de obra). Por **Naturaleza:** *Lógicos* (contraseñas, cifrado) vs. *Físicos* (rejas, biometría — **los más caros y los que generan mayor rechazo humano**).
+
+* **Bajada TP2 DVP (`pp. 13–26`) + Flancos:** TP2 evalúa **7 activos** por ALE **$26.765.000** → Inv. **$9.500.000** + Residual **$9.990.000** = Beneficio Neto **$7.275.000** (`BD Certif./Ransomware` $11,25M *Red+Transf*; `ERP Fondo Vial` $7M **solo Reducir**; `GeoVial` $2,16M *Red*; `Tablets SiCC` $1,755M *Transf+Red*; `Red VPN` $1,6M *Red+Transf* [-$140k]; `Estaciones/Phishing` $2,1M *Red*; `Instalaciones` $900k *Prev+Transf*).
+  * **Defensa Red VPN (-$140k):** inversión **habilitante de disponibilidad/RTO** de toda la red provincial que evita consecuencias secundarias muy superiores a $140.000.
+  * **Flancos a aclarar:** (1) `Instalaciones` ($900k) faltó en Fase II y contradice umbrales de p. 16; (2) TP2 mezcla `Transferencia` en columna *Alcance*, `Legal/Org.` en *Naturaleza* y llama *"Intenciones"* a las 3 líneas de defensa.
+
+### 2.4. Políticas de Seguridad y Pirámide Normativa (Prof. Soria)
+* **Qué es:** Medida **preventiva (1.ª línea)** que fija qué está permitido y qué no, protegiendo **6 elementos** (*Disponibilidad, Utilidad, Integridad, Autenticidad, Confidencialidad, Posesión*), con **4 fases de vida** (*Desarrollo → Implementación → Mantenimiento contingente → Eliminación*). Por amplitud pueden ser **Generales** (toda la org.) o **Específicas** (por activo/rol).
+
+| Por grado de restricción | Regla base y redacción | Ventaja y riesgo | Cuándo elegirla + Ejemplo |
+|---|---|---|---|
+| **1. Prohibitiva (*whitelist*)** | Todo denegado salvo lo autorizado (*"Solo se permite..."*). | **Más segura**; exige mantener lista blanca al día. | **Recomendada en finanzas/DVP:** *"Solo Contaduría aprueba pagos del Fondo Vial"*. |
+| **2. Permisiva (*blacklist*)** | Todo permitido salvo lo prohibido (*"Está prohibido..."*). | Más libertad operativa; **menor seguridad** (huecos). | Entornos abiertos o uso general web: *"Está prohibido descargar ejecutables"*. |
+
+| Pirámide Normativa (5 niveles) | Qué define y obligatoriedad | Ejemplo concreto en DVP |
+|---|---|---|
+| **1. Política** *(arriba)* | Intención directiva de largo plazo. **Obligatoria** (excepción formal). | *"Todo acceso externo a BD críticas requiere autenticación robusta."* |
+| **2. Estándar / Norma** | Regla técnica obligatoria de **qué** exigir. | *"Usar túnel cifrado IPsec y contraseñas de 12 caracteres."* |
+| **3. Mejor práctica** | Configuración óptima recomendada por industria/técnica. | Segregación de redes VLAN entre servidores ERP y usuarios. |
+| **4. Procedimiento** | Paso a paso operativo obligatorio de **cómo** hacerlo. | Instructivo paso 1 a 5 para alta/baja de usuario y backup diario. |
+| **5. Guía** *(abajo)* | Recomendación orientativa (**no obligatoria**). | Consejos para detectar correos de phishing en campamentos. |
+
+> ⚠️ **Flanco TP2 (`pp. 15–25`):** Inventa políticas *"obligatorias"* (categoría inexistente en cátedra: solo existen Prohibitivas/Permisivas) y redacta reglas técnicas de **Estándares** y **Procedimientos** llamándolas "políticas".
+
+### 2.5. Etapa 4 — Plan de Contingencias / DRP (Robson, Lardent, Soria)
+* Responsable último: **Gerencia Superior** + **Comité de Crisis** + TI/Usuarios + **Auditor de SI** (**8 funciones**: evaluar plan/tolerancias, inventario alternativo, capacitación, fusión de datos, seguridad física, contrato del sitio, pruebas previas y seguros). Claves: **RTO** (tiempo máx. tolerable caído) y **RPO** (pérdida máx. tolerable de datos).
+
+| Grado de Tolerancia | Qué significa y reemplazo manual | Ejemplo DVP (TP2) |
+|---|---|---|
+| **1. Críticos** | Tolerancia casi nula; **no** reemplazables manualmente. | `Red VPN` (RTO 2h), `BD Certif. / ERP Fondo Vial` (RTO 4h, RPO 12h). |
+| **2. Vitales** | Tolerancia moderada; reemplazo manual breve posible. | `SIG GeoVial` y `Correo/Mesa` (RTO 24h). |
+| **3. Sensibles** | Tolerancia flexible; puede operarse por otros medios más tiempo. | `SiCC Móvil` (RTO 8h — opera con vales en papel). |
+| **4. No críticos** | Tolerancia amplia; su caída no frena operación diaria. | `Tableros DVP-BI` (RTO 72h). |
+
+| Situación (Lardent) | Qué implica y cómo responde (`↔ 5 Niveles TP2`) |
+|---|---|
+| **1. No desastre** | Falla breve **≤ 1 día**, recuperación local sin mudanza (*Niveles 1–2 TP2*). |
+| **2. Desastre** | Caída **> 1 día**, sede original recuperable; obliga a activar **sitio alternativo** y backups *off-site* (*Niveles 3–4 TP2*; unificar disparador VPN en **> 4h** [p. 32], no > 8h [p. 27], y sumar `Datos y Analítica` al Comité V3). |
+| **3. Catástrofe** | Destrucción física total de instalaciones; reconstrucción completa (*Nivel 5 TP2*). |
+
+| Sitio Alternativo | Qué incluye y tiempo arranque | Costo | Cuándo elegirlo + Ejemplo |
+|---|---|---|---|
+| **1. Hot Site** | Centro duplicado listo en espejo (HW/SW/red activos). | Muy alto | RTO de **minutos** (ej. bancos). Prohibitivo para DVP. |
+| **2. Warm Site** | Local con red/energía/puestos sin carga completa previa. | Medio | **Equilibrio DVP:** **2.º DC ECOM + Deleg. Resistencia (15 puestos)** cumple RTO 4h sin costo Hot. |
+| **3. Cold Site** | Solo sala acondicionada (piso, energía, aire) sin equipos. | Bajo | Sistemas con tolerancia de **días/semanas**; violaría RTO 4h del `ERP`. |
+| **4. Instalac. móviles** | Tráilers equipados trasladables al lugar afectado. | Medio/Alto | Catástrofes zonales o campamentos sin sede física cercana. |
+
+* **Telecomunicaciones y Energía:** **Rutas alternativas** (otra tecnología/proveedor, ej. fibra + **4G/5G** o radio VHF) vs. **Rutas diversificadas** (cables por **distinto trazado físico** para que no los corte la misma excavadora) + **Redes de energía** (Prof. Soria: **UPS + grupo electrógeno 8h**).
+* **10 Pasos de recuperación (Lardent):** (1) vida humana → (2) evaluar daños/tiempo → (3) recuperar datos críticos/BD → (4) restaurar SW base/apps → (5) red → (6) datos fuente/registro → (7) almacenamiento alternativo → (8) seguridad física/lógica → (9) apoyo admin. y balanceo → (10) aspectos legales.
 
 ---
 
-## 4. Mini-Batería *"¿Y si...?"*
+## 3. Mitad 2 — Delito Informático (Brecha TP2 — Piattini & Del Peso; Lardent Cap. 22)
 
-1. **¿Y si el Director de TICs pide que el mismo auditor interno que asesoró el diseño de controles del `ERP Vial` lo audite ya en producción?**  
-   Rechazarlo por **Principio de Independencia (Deontología)** y regla de **Lardent**: en desarrollo el auditor puede asesorar para incorporar pistas de auditoría y controles de entrada, pero en producción debe auditar **otra persona** para mantener objetividad.
-2. **¿Y si al auditar el `Fondo Vial` encontrás que quien carga órdenes de pago también puede aprobarlas (control interno débil)?**  
-   No alcanza con **pruebas de cumplimiento** (documentales); aplico **pruebas sustantivas o de validación** (cruce completo / procesamiento paralelo contra Contaduría, revisión de logs, conciliación de pagos) y reporto el **Riesgo de Control** como hallazgo en el informe.
-3. **¿Y si se corta la fibra óptica principal de la Sede Central el día 28 en pleno cierre de certificaciones?**  
-   Se activa conmutación automática **4G/5G** (**ruta alternativa** y **ruta diversificada** por otro trazado físico) + energía por **UPS/grupo electrógeno 8h** (agregado Prof. Soria). Si caen ≥2 delegaciones >4h, se activa el **DRP** (Nivel 3, Comité de Crisis) y operación manual aprobada por Contaduría con posterior acta de conciliación.
-4. **¿Y si un playero de campamento adultera manualmente vales de `SiCC` (fraude *Insider* / *Data Diddling*)?**  
-   Se mitiga con **SiCC Móvil** (captura en origen, validación de vehículo/operario, alertas de desvío), **segregación de funciones**, **pista de auditoría** y **pruebas sustantivas** cruzando litros despachados vs. tanques vs. km recorridos en `GesTaller`.
-5. **¿Y si cuestionan que Red VPN arroje beneficio neto negativo (-$140.000) en `TP2` p. 25?**  
-   Es una inversión **habilitante de disponibilidad**: sin VPN segura no se sostienen el **RPO/RTO** del ERP ni de `SiCC` en las 5 delegaciones, y su ausencia dispararía **consecuencias secundarias** (mora legal, fraude, parálisis operativa) mucho mayores a $140.000.
+* **Concepto:** Acción u omisión culpable tipificada por ley en entorno informático (**delitos de cuello blanco**, sin violencia, en milisegundos). La PC actúa como **medio** (estafa contable) o **fin** (sabotaje de BD).
+* **Modalidades:** **Ataques Pasivos** (solo escuchan/espían tráfico sin alterar → se previenen con **cifrado**) vs. **Ataques Activos** (alteran/suplantan/bloquean). Se agrupan en **4 categorías al flujo**: **(1) Interrupción** *(ataca Disponibilidad — ej. cortar VPN)*, **(2) Intercepción** *(Confidencialidad — ej. sniffer)*, **(3) Modificación** *(Integridad — ej. cambiar monto de certificado)*, **(4) Fabricación** *(Autenticidad — ej. inyectar vale falso)*.
+
+| 7 Artífices (Sujetos Activos) | Qué los define + Riesgo en DVP |
+|---|---|
+| **1. Personal interno / ex-empleados (*Insiders*)** | Conocen claves y procesos; **riesgo #1 estadístico en DVP**. |
+| **2. Hackers** | Entran por desafío intelectual/curiosidad sin fin destructivo inicial. |
+| **3. Crackers** | Rompen seguridad con **fin malicioso o lucro ilícito** (ej. ransomware). |
+| **4. Phreakers** | Vulneran redes de telecomunicaciones/telefonía para acceso gratis o desvío. |
+| **5. Piratas / Bucaneros** | Copian y venden software, bases de datos o licencias ilegalmente. |
+| **6. Lamers / Script-kiddies** | Usan herramientas/scripts de terceros sin comprender cómo funcionan. |
+| **7. Espías / Ciberterroristas** | Intrusos remunerados que buscan secretos de Estado o daño masivo. |
+
+| Técnica de Fraude (Lardent) | Qué hace en criollo | Ejemplo aplicado a la DVP |
+|---|---|---|
+| **1. Data Diddling** *(más frecuente)* | Alterar datos al momento de cargarlos antes o durante la entrada. | Playero adultera litros en vales papel/manuales de `SiCC`. |
+| **2. Trojan Horse (Caballo Troya)** | Esconder instrucciones ocultas maliciosas dentro de un programa legítimo. | Módulo utilitario modificado que copia claves de obra. |
+| **3. Técnica del Salame / Redondeo** | Robar centavos/fracciones imperceptibles de miles de operaciones. | Desviar centavos acumulados en pagos del `Fondo Vial`. |
+| **4. Superzapping (Llave Maestra)** | Usar utilitario de emergencia para editar BD sin dejar rastro/log. | DBA corrigiendo directo en tablas de certificados sin auditoría. |
+| **5. Virus / Gusanos / Bombas lógicas** | Código autorreplicante o disparado por fecha/condición para dañar. | Bomba lógica que borra tablas si despiden a un programador. |
+| **6. Trap Doors (Puertas traseras)** | Atajo secreto dejado por el programador para entrar sin autenticar. | **Riesgo alto en `ERP Vial In-House`** sin revisión de código. |
+| **7. Piggy-backing (A caballito)** | Aprovechar sesión o acceso abierto de otro usuario autorizado. | Operario entra tras usuario de Contaduría que dejó PC abierta. |
+| **8. Ataque asincrónico** | Explotar el intervalo de tiempo entre validación y ejecución real. | Cambiar archivo de transferencia bancaria justo tras aprobarlo. |
+| **9. Scavenging / Fuga de datos** | Rescatar basura física/lógica (papeles, temporales, discos sin borrar). | Obtener precios de licitación de papelera o respaldo descartado. |
+
+---
+
+## 4. Mitad 2 — Auditoría de SI/TI Completa (Brecha Mayor TP2)
+
+* **Qué es:** Opinión profesional independiente basada en procedimientos preestablecidos para verificar si los sistemas reflejan la realidad. **Lardent (5 propiedades):** *Vigencia, Concordancia, Permanencia del diseño, Eficiencia, Seguridad*. **Piattini:** salvaguarda activos + integridad datos + eficacia/eficiencia. **Trampa:** **Auditoría ≠ Seguridad ≠ Certificación de calidad.**
+
+| Rol / Unidad | Frecuencia | De quién depende | Alcance y Fe Pública en DVP |
+|---|---|---|---|
+| **1. Control Interno Informático (CII)** | Día a día | Reporta al **Director de TICs** | Solo el área TI (versiones, SLA ECOM, licencias, operación diaria); **sin fe pública**. |
+| **2. Auditoría Interna** | Periódica (plan) | Staff del **Adm. General / Directorio** *(sin autoridad de línea)* | Todos los SI de la DVP (`Fondo Vial`, `ERP`, delegaciones); mejora continua; **sin fe pública**. |
+| **3. Auditoría Externa** | Puntual | Independiente **sin vínculo laboral** (terceros/Estado) | Cumplimiento legal y sistemas públicos (Tribunal Cuentas); **da fe pública** (valida 3 aspectos Management Seguro). |
+
+* **Proceso (3 Etapas ISACA ↔ 6 Pasos):** **(I) Planeación** (`1. objetivos/alcance` + `2. estudio inicial entorno` → redactar *Programa de Revisión* por área) → **(II) Trabajo de Campo** (`3. recolectar Evidencia` [Relevante, Fiable, Suficiente=cantidad, Adecuada=calidad] vía Pruebas) → **(III) Reporte y Seguimiento** (`4. cierre/materialidad`, `5. informe firmado`, `6. seguimiento acciones`).
+
+| Tipo de Prueba (el verbo) | Qué revisa y subtipos | Cuándo elegirla (regla clave) | Ejemplo DVP |
+|---|---|---|---|
+| **1. De Cumplimiento** | Verifica si la gente/sistema **respeta controles y reglas** (*de detalles* = papeles/código; *observación/indagación* = entrevistas/datos test). | Prioritaria cuando el **control interno es fuerte** y querés validar que opera en la práctica. | Verificar actas de pase a producción Dev→QA→Prod. |
+| **2. Sustantivas (Validación)** | Revisa directamente **datos reales, saldos e inventarios** (procesamiento paralelo, backups, recuentos). | **OBLIGATORIA si el control interno es débil** o hay sospecha de fraude. | Cruzar pagos del `Fondo Vial` contra Contaduría/Banco. |
+
+| Riesgo del Auditor | Qué es en criollo | Responsable y cómo se baja | Ejemplo DVP |
+|---|---|---|---|
+| **1. Inherente** | Propio de la complejidad/actividad auditada. | Nadie es culpable; baja con **estudio inicial + especialistas**. | Complejidad legal de redeterminaciones en obras viales. |
+| **2. De Control** | Error que el CII/control interno **no frenó ni detectó**. | Dirección/CII (si el auditor lo halla, es **hallazgo**). | Mismo empleado carga y aprueba pagos sin segregación. |
+| **3. De Detección** | Pruebas mal elegidas no descubren un error existente. | **Culpa exclusiva del auditor** (ligado a materialidad). | Mirar solo papeles sin cruzar BD cuando el control era flojo. |
+
+| Tipo de Informe (Lardent) | Cuándo se emite + Ejemplo |
+|---|---|
+| **1. Sin salvedades (Limpio)** | Controles y datos razonables sin desvíos materiales (solo mejoras menores). |
+| **2. Con salvedades** | Funciona bien en general, **salvo una excepción concreta** acotada y expuesta. |
+| **3. Opinión adversa** | Incumplimiento grave o controles débiles **no compensados** que invalidan confiabilidad. |
+| **4. Sin opinión (Abstención)** | Alcance limitado (faltan logs/accesos) o duda seria de continuidad operativa. |
+
+*(Orden Lardent: Intro → Hallazgos → Acciones → **Opinión** → Anexos; **Prof. Soria pone Opinión primero**).* **Deontología:** (1) Beneficio del auditado; (2) **Principio de Independencia** (no auditar lo que uno operó o diseñó).
+* **5 Áreas de Auditoría (Lardent) en DVP:** (1) *Función Informática* (organigrama V3, segregación); (2) *Desarrollo/Adquisición/Modificación* (factibilidad, código fuente, control cambios); (3) *Sistemas Instalados* (controles de entrada completos/exactos/únicos en `ERP`/`SiCC`); (4) *Seguridad/Continuidad* (Warm Site ECOM); (5) *Legales* (licencias, SLA, Ley 4.787).
+
+| Criterio (`Cuestionario` P2.5) | Auditoría Desarrollo — **Lardent** | Auditoría Desarrollo — **Piattini & Del Peso** |
+|---|---|---|
+| **1. Objetivo principal** | Adecuación institucional, oportunidad y costo-beneficio. | Verificar cumplimiento técnico de **Métrica v3** e **ISACA**. |
+| **2. Flexibilidad** | **Flexible**, adaptable a métodos ágiles o tradicionales. | **Muy estructurado, rígido y formal** (listas A–G). |
+| **3. Mirada / Foco** | Integral de negocio, Plan Maestro y contratos. | Doble foco: (1) Organización área (8 obj.) y (2) Proyectos. |
+| **4. Metodología** | Puntos de control y pistas en 4 niveles. | $N$ Objetivos Control → Técnicas → Pruebas Cumplimiento. |
+| **5. Alcance** | Todo el ciclo hasta **posinstalación y modificaciones**. | Análisis hasta implantación (**excluye** operación/retiro). |
+| **6. Cuándo elegirlo / Rol** | Ideal cuando querés **asesoría preventiva** en `ERP Vial` *(luego audita **otro** en producción por Independencia)*. | Ideal si exigís auditoría técnica estandarizada paso a paso de ingeniería de software sobre el equipo de desarrollo. |
+
+---
+
+## 5. Batería *"¿Y si...?"* para el Oral
+
+1. **¿Y si el Director de TICs pide que el mismo auditor interno que asesoró controles del `ERP Vial` lo audite en producción?**  
+   Se rechaza por **Principio de Independencia (Deontología)** y regla de **Lardent**: durante el desarrollo puede asesorar para plantar pistas de auditoría, pero en producción debe auditar **otra persona**.
+2. **¿Y si al auditar el `Fondo Vial` ves que el mismo usuario carga y aprueba pagos (control interno débil)?**  
+   Aumenta el **Riesgo de Control**; no alcanzan las **pruebas de cumplimiento** (documentales). Aplico **pruebas sustantivas** (cruce completo contra Contaduría y logs) y lo reporto exigiendo segregación de funciones.
+3. **¿Y si la DVP tuviera RTO de 10 minutos para emergencias en ruta o, al revés, tolerancia de 1 semana?**  
+   Cambiaría la elección de sitio alternativo: para RTO de minutos haría falta un **Hot Site** (espejo activo, muy caro); si tolera días/semanas alcanzaría un **Cold Site** (local vacío). Para RTO 4h de la DVP, el óptimo económico es **Warm Site** (2.º DC ECOM + Resistencia).
+4. **¿Y si un activo vale $50.000 anuales y protegerlo sale $200.000, o si vale $10M pero es responsabilidad legal estatal?**  
+   En el primer caso conviene **Asumir** el riesgo (cumple Equilibrio Óptimo); en el segundo (como el `Fondo Vial`), jamás se transfiere la culpa legal → se aplica **Reducir** con controles internos fuertes.
+5. **¿Y si un playero adultera vales de combustible en `SiCC` (*Insider* / *Data Diddling*)?**  
+   Se mitiga con captura en origen (`SiCC Móvil`), segregación de roles, pistas inalterables y **pruebas sustantivas** cruzando litros despachados vs. tanques vs. km en `GesTaller`.
+6. **¿Y si cortan la fibra principal de Sede Central el día 28 y cuestionan el beneficio negativo (-$140k) de Red VPN?**  
+   La VPN es habilitante de disponibilidad/RTO y evita consecuencias secundarias mayores a $140k. Ante corte de fibra conmuta por **ruta alternativa** (4G/5G) y **ruta diversificada** (otro trazado físico) + energía por **UPS/grupo electrógeno 8h**; si superan **> 4h**, activa DRP Nivel 3.

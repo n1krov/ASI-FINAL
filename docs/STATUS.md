@@ -6,9 +6,9 @@
 
 ## Estado Actual
 
-- **Fecha de última actualización:** 2026-12-14
+- **Fecha de última actualización:** 2026-12-15
 - **Rama activa:** `master` (integrados `origin/master` PR #1 + `n1krov/flashcards`)
-- **Fase actual:** **Fase 6 — Paquete Quirúrgico de Defensa Oral Post-Pautas 14/12 COMPLETADO** (examen oral: miércoles 16/12/2026 mañana)
+- **Fase actual:** **Fase 6 — Paquete Quirúrgico de Defensa Oral Post-Pautas 14/12 + Reescritura Pedagógica Guías 02 y 03 COMPLETADO** (examen oral: miércoles 16/12/2026 mañana)
 - **Pautas oficiales del 14/12:** `RECIBIDAS (14/12 15:27)` — 100% oral: dominio profundo de TP1/TP2 (foco en **beneficios e inversiones de la cartera de aplicaciones**), situaciones nuevas sobre DVP y unidades restantes (**Provisión**, **Seguimiento**, **Auditoría**); registradas en `docs/00-contexto-examen.md`.
 - **Directorio `estudio/`:** Contiene `guias-rapidas/` (`01..05`), `apuntes/` (`01..03`), `diagramas/` (`01..04`), `flashcards/` (mazo clásico 120 tarjetas + `entrenador/` U1) y `simulacros/` (`01-defensa-oral...`, `02-tp1-en-criollo...`).
 - **Directorio `build/`:** Ignorado en `.gitignore` y eliminado localmente tras verificar pruebas (0 bytes en disco; la compilación automática se ejecuta en GitHub Actions y publica en Releases `estudio-al-dia`).
@@ -27,6 +27,10 @@
 5. **Release `estudio-al-dia` actualizado (`.github/workflows/publicar-estudio.yml` + `toolchain/bin/mkrelease` + `docs/specs/toolchain/SPEC.md`):**
    - Compila y publica ambos HTML interactivos (`ASI-FINAL_Entrenador.html` + `ASI-FINAL_Flashcards.html`) en `Flashcards-Interactivas.zip` y descarga directa.
    - Agrega el apartado **`## 🧭 Plan de Estudio Paso a Paso`** al inicio de las notas del Release con enlaces directos Paso 1 → Paso 5 y el paquete **`Plan-de-Estudio-Oral.zip`** (5 Guías Rápidas + Simulacro 01 + 2 Apps HTML).
+6. **Reescritura pedagógica de Guías Rápidas 02 y 03 (15/12/2026):**
+   - Actualizada `docs/specs/guias-rapidas/SPEC.md` para habilitar el formato completo (*Teoría en criollo → Todas las alternativas con cuándo elegir cada una y ejemplos → Bajada a TP2 y flancos*) hasta ~200–320 líneas.
+   - Reescritas `estudio/guias-rapidas/02-guia-bloque-b-tp2-unidad-iii.md` (Unidad III + TP2: todos los modelos de Rol, las 3 Ubicaciones Centralizada/Descentralizada/Delegada, 5 enfoques estructurales, 3 modelos de diseño + V-A-S-I-R, 4 métodos DyAC, 4 discrepancias de rol, 5 etapas de equipos, 6 métodos tradicionales de evaluación + APO/360° + puente Alles, Puigjaner 3 sistemas/3 técnicas/4 niveles de carga/5 mejoras, Molero 6 niveles 0–5 y 3 técnicas de predicción + 6 escenarios *"¿Y si...?"*) y `estudio/guias-rapidas/03-guia-bloque-c-tp2-unidad-vi.md` (Unidad VI + TP2: 4 estrategias de riesgo, Controles vs. Contramedidas, Políticas Prohibitivas vs. Permisivas, Pirámide de 5 niveles, 4 grados de tolerancia, 3 situaciones de Lardent, Hot/Warm/Cold/Móvil, rutas alternativas vs. diversificadas, 7 artífices, 4 categorías, 9 técnicas de fraude de Lardent, CII/Interna/Externa, Pruebas Cumplimiento vs. Sustantivas, 3 riesgos del auditor, 4 tipos de informe, 5 áreas, Lardent vs. Piattini + 6 escenarios *"¿Y si...?"*).
+   - Verificados `0` términos externos prohibidos y compilación limpia `md2doc --all --strict-pdf` (PDF + EPUB sin avisos de maquetación).
 
 ---
 
@@ -194,4 +198,5 @@
 | 2026-12-10 | `master` | `3bbe1d6` | `Merge pull request #1 from n1krov/n1krov/fix-ci-apuntes-conversion` (`origin/master`). |
 | 2026-12-13 | `n1krov/flashcards` | `77df661` | `estudio: agregar tablero CLI (board) y entrenador multi-formato por apuntes para Unidad I + TP1` (`board.json`, `toolchain/bin/board`, `docs/specs/flashcards/SPEC-entrenador-apuntes.md`, `estudio/flashcards/entrenador/`, `docs/STATUS.md`). |
 | 2026-12-14 | `n1krov/flashcards` | `81f5288` | `estudio: incorporar pautas 14/12, Guía 05 (Provisión/Seguimiento), Simulacro 01 y Plan de Estudio en Releases` (`docs/00`, `02`, `04`, `docs/specs/simulacros/`, `Guía 05`, `Simulacro 01`, `mkrelease`, `publicar-estudio.yml`, `docs/STATUS.md`). |
-| 2026-12-14 | `master` | *(este commit)* | `merge: integrar compendios/READMEs de origin/master con paquete oral 14/12, entrenador y Plan de Estudio en Releases`. |
+| 2026-12-14 | `master` | `f256e5f` | `merge: integrar compendios/READMEs de origin/master con paquete oral 14/12, entrenador y Plan de Estudio en Releases`. |
+| 2026-12-15 | `n1krov/flashcards` | `72e40bd` | `estudio: reescribir guías 02 y 03 con teoría en criollo, todas las alternativas y ejemplos ¿Y si...?` (`docs/specs/guias-rapidas/SPEC.md`, `estudio/guias-rapidas/02-*`, `03-*`, `docs/STATUS.md`). |

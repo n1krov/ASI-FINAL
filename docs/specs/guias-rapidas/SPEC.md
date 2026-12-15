@@ -48,7 +48,7 @@ Objetivos concretos:
 
 ## 4. Reglas de Calidad, Estilo y Exclusiones
 
-- **Concisión real (~120–220 líneas por guía):** Formato escaneable (tablas, viñetas cortas, negrita en términos clave). Prohibido redactar un apunte largo o copiar párrafos literales de los PDFs (ese rol pertenece a Fase 3 `apuntes`).
+- **Concisión real (~120–220 líneas para síntesis ejecutivas, y ~200–320 líneas en guías de bloque `02` y `03`):** Formato escaneable (tablas, viñetas cortas, negrita en términos clave). Cuando la guía requiera explicar criterios de decisión para escenarios *"¿Y si...?"*, aplicar la plantilla **Teoría sencilla en criollo → Todas las alternativas (cuándo elegir cada una + ejemplo) → Bajada a TP2 y flancos**, sin copiar párrafos literales de los PDFs.
 - **Cero fuentes externas:** Prohibido citar o introducir autores, normas o modelos ausentes en `material/` (en particular, NO usar ni mencionar como marco de cátedra a Luftman, Henderson & Venkatraman, Earl, COBIT, NIST, ITIL, COSO ni TOGAF).
 - **Separación explícita TP vs. Teoría Oficial:** Siempre que un entregable (`TP1` o `TP2`) contenga un error de autoría, contradicción interna o terminología propia distinta a la oficial (ej. 3 niveles vs. 0–5 de Molero; políticas *"obligatorias"* vs. Prohibitivas/Permisivas; Cartera atribuida a Andreu vs. McFarlan/Parsons), señalarlo visualmente distinguiendo **Qué dice el TP** vs. **Qué exige la teoría oficial**.
 - **Inmutabilidad de `material/`:** Ninguna acción modifica ni renombra archivos de `material/`.
@@ -58,7 +58,7 @@ Objetivos concretos:
 ## 5. Criterios de Verificación (*Definition of Done*)
 
 La Fase 2 se considera verificada cuando se cumplen todos los puntos:
-1. Los 4 archivos existen en `estudio/guias-rapidas/` siguiendo exactamente la plantilla de la Sección 3 y con extensión ágil (~120–220 líneas cada uno).
+1. Los 4 archivos existen en `estudio/guias-rapidas/` siguiendo exactamente la plantilla de la Sección 3 y dentro del rango ágil de extensión (`~120–220 líneas`, o `~200–320 líneas` cuando incluyan desglose completo de alternativas para defensa oral *"¿Y si...?"*).
 2. Todos los autores, clasificaciones, fórmulas y nombres de sistemas/puestos de la DVP coinciden exactamente con `docs/02-inventario-fuentes.md` y `docs/03-mapa-tpi-teoria.md`.
 3. `git diff --name-only material/` no devuelve ningún cambio.
 4. La búsqueda de términos externos prohibidos (`Luftman|Venkatraman|COBIT|NIST|ITIL|COSO|TOGAF`) en `docs/specs/guias-rapidas/` y `estudio/guias-rapidas/` devuelve 0 coincidencias.
